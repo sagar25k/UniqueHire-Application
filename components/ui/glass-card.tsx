@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ChevronDown, LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 export interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
   title: string;
@@ -9,7 +9,7 @@ export interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
-  ({ className, title, description, icon: Icon, themeColor = "#ffffff", ...props }, ref) => {
+  ({ className = "", title, description, icon: Icon, themeColor = "#ffffff", ...props }, ref) => {
     return (
       <div
         ref={ref}
@@ -33,20 +33,14 @@ const GlassCard = React.forwardRef<HTMLDivElement, GlassCardProps>(
           
           <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between [transform-style:preserve-3d] [transform:translate3d(0,0,26px)] z-20">
             <div className="flex gap-2.5 [transform-style:preserve-3d]">
-              <button
+              <div
                 className="group/social grid h-[40px] w-[40px] place-content-center rounded-full border border-border bg-background shadow-sm transition-all duration-200 ease-in-out group-hover:shadow-md group-hover:[transform:translate3d(0,0,50px)] hover:bg-primary"
                 style={{ transitionDelay: "100ms" }}
               >
                 {Icon && <Icon className="h-5 w-5 stroke-foreground transition-colors group-hover/social:stroke-primary-foreground" />}
-              </button>
+              </div>
             </div>
             
-            <div className="flex w-2/5 cursor-pointer items-center justify-end transition-all duration-200 ease-in-out hover:[transform:translate3d(0,0,10px)] group/link">
-              <span className="text-xs font-bold text-foreground transition-colors group-hover/link:text-primary uppercase tracking-wider">
-                Explore
-              </span>
-              <ChevronDown className="h-4 w-4 stroke-foreground ml-1 transition-colors group-hover/link:stroke-primary" strokeWidth={3} />
-            </div>
           </div>
           
           <div className="absolute top-0 right-0 [transform-style:preserve-3d] pointer-events-none z-0">

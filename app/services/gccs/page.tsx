@@ -13,7 +13,6 @@ import {
   Rocket, 
   Target,
   CheckCircle,
-  TrendingUp,
   Building2,
   Zap
 } from "lucide-react"
@@ -109,12 +108,9 @@ const stats = [
 const challengesTimeline = challenges.map((c, i) => ({
   id: i + 1,
   title: c.title,
-  date: "Ongoing",
   content: c.description,
-  category: "Challenge",
   icon: c.icon,
   relatedIds: i < challenges.length - 1 ? [i + 2] : [1],
-  status: "in-progress" as const,
   energy: 90 - (i * 10),
 }))
 
@@ -149,16 +145,16 @@ export default function GCCsPage() {
                 approximately $35 billion annually to the economy.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                <Button asChild size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                  <Link href="/contact">
                     Partner With Us
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button size="lg" variant="outline">
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/services">
                     Explore Services
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>
@@ -195,7 +191,7 @@ export default function GCCsPage() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl font-bold sm:text-4xl">
-                Challenges in <span className="text-[#FF6B00]">Recruitment</span> for GCCs
+                Challenges in <span className="text-brand-orange-strong">Recruitment</span> for GCCs
               </h2>
               <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                 Despite their growth, GCCs face several hiring challenges that can hinder their operational goals
@@ -311,11 +307,11 @@ export default function GCCsPage() {
                 efficient, and compliant recruitment solutions.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-white text-[#043b73] hover:bg-white/90">
+                <Button asChild size="lg" className="bg-white text-[#043b73] hover:bg-white/90">
+                  <Link href="/contact">
                     Get Started Today
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>

@@ -43,11 +43,11 @@ const valuePropositions = [
 ]
 
 const staffingHighlights = [
-  "Dedicated Technical and Domains knowledge Recruiters work on account for sourcing",
+  "Dedicated recruiters with technical and domain knowledge handle sourcing for each account",
   "Strong Technical screeners for screening resume",
   "Large In-house database & Bench Resources",
   "Specialized Team for sourcing on emerging technologies like Mobile, Digital and Social Media, Cloud, Big Data and Analytics and Internet of things",
-  "Faster Turnaround, lower renege, Lower cost, better quality, lower attrition and better resource management is success key factors at UHC",
+  "Faster turnaround, fewer reneges, lower cost, better quality, lower attrition and better resource management are key success factors at UniqueHire",
   "Key Account Management team work with deployed resources at client for better delivery and experience as a program",
 ]
 
@@ -111,16 +111,16 @@ export default function ConsultingPage() {
                 and commitment to shared business outcomes. We partner with you to drive meaningful results.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                <Button asChild size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                  <Link href="/contact">
                     Start Consulting
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button size="lg" variant="outline">
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/services">
                     View All Services
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
 
@@ -134,6 +134,7 @@ export default function ConsultingPage() {
                 src="/images/png11.png" 
                 alt="Consulting Services Graphic"
                 fill
+                sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-contain drop-shadow-2xl"
                 priority
               />
@@ -193,7 +194,7 @@ export default function ConsultingPage() {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl font-bold sm:text-4xl mb-6">
-                  Staffing <span className="text-[#FF6B00]">Excellence</span>
+                  Staffing <span className="text-brand-orange-strong">Excellence</span>
                 </h2>
                 <div className="space-y-4">
                   {staffingHighlights.map((highlight, index) => (
@@ -290,7 +291,7 @@ export default function ConsultingPage() {
                 viewport={{ once: true }}
                 className="text-center text-white"
               >
-                <p className="text-4xl font-bold">15+</p>
+                <p className="text-4xl font-bold">10+</p>
                 <p className="mt-2 text-sm opacity-90">Years Experience</p>
               </motion.div>
               <motion.div
@@ -344,11 +345,11 @@ export default function ConsultingPage() {
                 Let UniqueHire be your trusted consulting partner for all your staffing and business transformation needs.
               </p>
               <div className="mt-8">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-white text-[#043b73] hover:bg-white/90">
+                <Button asChild size="lg" className="bg-white text-[#043b73] hover:bg-white/90">
+                  <Link href="/contact">
                     Contact Us Today
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>

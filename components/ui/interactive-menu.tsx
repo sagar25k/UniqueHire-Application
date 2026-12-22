@@ -4,7 +4,8 @@ import React, { useRef, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Home, Info, Briefcase, GraduationCap, Mail, User, Globe, Building2, TestTube, ShoppingCart, Server, Users } from "lucide-react";
+import { Home, Info, Briefcase, GraduationCap, Mail, Users } from "lucide-react";
+import { serviceMenuItems } from "@/lib/services";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,7 +15,7 @@ import {
 
 type IconComponentType = React.ElementType<{ className?: string }>;
 export interface InteractiveMenuSubItem {
-  label: string;
+  name: string;
   href: string;
   icon: IconComponentType;
 }
@@ -34,26 +35,11 @@ const defaultItems: InteractiveMenuItem[] = [
     label: "Services", 
     icon: Briefcase, 
     href: "/services",
-    subItems: [
-      { label: "GCCs", href: "/services/gccs", icon: Globe },
-      { label: "HTD", href: "/services/htd", icon: GraduationCap },
-      { label: "Professional Consulting", href: "/services/consulting", icon: Briefcase },
-      { label: "Banking & Financial", href: "/services/banking", icon: Building2 },
-      { label: "Testing Services", href: "/services/testing", icon: TestTube },
-      { label: "Retail & e-Commerce", href: "/services/retail", icon: ShoppingCart },
-      { label: "Infrastructure", href: "/services/infrastructure", icon: Server },
-    ]
+    subItems: serviceMenuItems,
   },
   { label: "Careers", icon: GraduationCap, href: "/careers" },
+  { label: "Team", icon: Users, href: "/team" },
   { label: "Contact", icon: Mail, href: "/contact" },
-  { 
-    label: "Profile", 
-    icon: User, 
-    href: "/team",
-    subItems: [
-      { label: "Team", href: "/team", icon: Users },
-    ]
-  },
 ];
 
 const defaultAccentColor = "#FF6B00";
@@ -97,15 +83,12 @@ export const InteractiveMenu: React.FC = () => {
     const currentIndex = defaultItems.findIndex((item) => 
       pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
     );
-    if (currentIndex !== -1) {
-      setActiveIndex(currentIndex);
-    } else {
-      setActiveIndex(0);
-    }
+    // -1 (no highlight) on routes that are not in the menu, e.g. /privacy
+    setActiveIndex(currentIndex);
   }, [pathname]);
 
   const textRefs = useRef<(HTMLElement | null)[]>([]);
-  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
     const setLineWidth = () => {
@@ -134,16 +117,16 @@ export const InteractiveMenu: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex mx-auto w-max max-w-[calc(100vw-2rem)] items-center gap-1 sm:gap-2 md:gap-8 lg:gap-14 rounded-full bg-background/80 backdrop-blur-xl border border-white/10 px-2 py-2 md:px-4 shadow-2xl dark:shadow-[0_8px_30px_rgba(11,94,215,0.15)] transition-all duration-500 hover:border-white/20 hover:shadow-[0_8px_40px_rgba(11,94,215,0.2)]">
+    <nav aria-label="Quick navigation" className="flex mx-auto w-max max-w-[calc(100vw-2rem)] items-center gap-1 sm:gap-2 md:gap-8 lg:gap-14 rounded-full bg-background/80 backdrop-blur-xl border border-white/10 px-2 py-2 md:px-4 shadow-2xl dark:shadow-[0_8px_30px_rgba(11,94,215,0.15)] transition-all duration-500 hover:border-white/20 hover:shadow-[0_8px_40px_rgba(11,94,215,0.2)]">
       {/* Primary Floating Logo integration as requested */}
       <Link href="/" className="ml-1 mr-1 md:ml-4 md:mr-4 transition-transform hover:scale-[1.02] duration-300 flex-shrink-0">
         {/* Desktop Logo */}
         <Image src="/images/logo.png" alt="UniqueHire" width={150} height={36} className="hidden md:block h-9 w-auto object-contain drop-shadow-sm" priority loading="eager" style={{ width: "auto", height: "36px" }} />
         {/* Mobile Logo */}
-        <Image src="/images/uh-logo.png" alt="UniqueHire Mobile" width={32} height={32} className="block md:hidden h-7 w-7 object-contain drop-shadow-sm" priority style={{ width: "28px", height: "28px" }} />
+        <Image src="/images/uh-logo.png" alt="UniqueHire" width={32} height={32} className="block md:hidden h-7 w-7 object-contain drop-shadow-sm" priority style={{ width: "28px", height: "28px" }} />
       </Link>
 
-      <nav className="menu gap-0.5 sm:gap-1 md:gap-4 lg:gap-6" role="navigation" style={navStyle} onMouseLeave={handleMouseLeave}>
+      <div className="menu gap-0.5 sm:gap-1 md:gap-4 lg:gap-6" style={navStyle} onMouseLeave={handleMouseLeave}>
         {defaultItems.map((item, index) => {
           const isActive = index === displayIndex;
           const IconComponent = item.icon;
@@ -166,13 +149,13 @@ export const InteractiveMenu: React.FC = () => {
 
           if (item.subItems) {
             return (
-              <DropdownMenu key={item.label} open={openDropdownIndex === index} onOpenChange={(open) => setOpenDropdownIndex(open ? index : null)}>
+              <DropdownMenu key={item.label} modal={false} open={openDropdownIndex === index} onOpenChange={(open) => setOpenDropdownIndex(open ? index : null)}>
                 <DropdownMenuTrigger asChild>
                   <button
                     className={`menu__item menu__item--mobile outline-none ${isActive ? "active shadow-inner" : ""}`}
                     onClick={() => { setActiveIndex(index); setOpenDropdownIndex(index); }}
                     onMouseEnter={() => handleMouseEnter(index)}
-                    ref={(el: any) => {
+                    ref={(el) => {
                         itemRefs.current[index] = el;
                     }}
                     style={{ "--lineWidth": "0px" } as React.CSSProperties}
@@ -189,10 +172,10 @@ export const InteractiveMenu: React.FC = () => {
                   {item.subItems.map((subItem) => {
                     const SubIcon = subItem.icon;
                     return (
-                      <DropdownMenuItem key={subItem.label} asChild className="p-3 cursor-pointer rounded-lg hover:bg-[#043b73]/10 transition-colors">
-                        <Link href={subItem.href} className="flex items-center gap-3">
+                      <DropdownMenuItem key={subItem.href} asChild className="p-3 cursor-pointer rounded-lg hover:bg-[#043b73]/10 transition-colors">
+                        <Link href={subItem.href} aria-current={pathname === subItem.href ? "page" : undefined} className="flex items-center gap-3">
                           <SubIcon className="h-4 w-4 text-[#043b73]" />
-                          <span className="font-medium text-foreground/80">{subItem.label}</span>
+                          <span className="font-medium text-foreground/80">{subItem.name}</span>
                         </Link>
                       </DropdownMenuItem>
                     );
@@ -206,10 +189,11 @@ export const InteractiveMenu: React.FC = () => {
             <Link
               href={item.href}
               key={item.label}
+              aria-current={pathname === item.href ? "page" : undefined}
               className={`menu__item menu__item--mobile ${isActive ? "active shadow-inner" : ""}`}
               onClick={() => { setActiveIndex(index); handleMouseLeave(); }}
               onMouseEnter={() => handleMouseEnter(index)}
-              ref={(el: any) => {
+              ref={(el) => {
                   itemRefs.current[index] = el;
               }}
               style={{ "--lineWidth": "0px" } as React.CSSProperties}
@@ -218,7 +202,7 @@ export const InteractiveMenu: React.FC = () => {
             </Link>
           );
         })}
-      </nav>
-    </div>
+      </div>
+    </nav>
   );
 };

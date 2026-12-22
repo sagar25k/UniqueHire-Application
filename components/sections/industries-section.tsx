@@ -83,7 +83,7 @@ export function IndustriesSection() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+          <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
             GCC &amp; Industries
           </span>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl text-balance">

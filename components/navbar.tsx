@@ -5,7 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X, ChevronDown, Users, Globe, GraduationCap, Briefcase, Building2, TestTube, ShoppingCart, Server } from "lucide-react"
+import { Menu, X, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -15,27 +15,63 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { InteractiveMenu } from "@/components/ui/interactive-menu"
 import { GetStartedButton } from "@/components/ui/get-started-button"
+import { serviceMenuItems } from "@/lib/services"
+import { cn } from "@/lib/utils"
 
 const navItems = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Careers", href: "/careers" },
+  { name: "Team", href: "/team" },
   { name: "Contact", href: "/contact" },
 ]
 
-const servicesItems = [
-  { name: "GCCs", href: "/services/gccs", icon: Globe },
-  { name: "HTD", href: "/services/htd", icon: GraduationCap },
-  { name: "Professional Consulting", href: "/services/consulting", icon: Briefcase },
-  { name: "Banking & Financial", href: "/services/banking", icon: Building2 },
-  { name: "Testing Services", href: "/services/testing", icon: TestTube },
-  { name: "Retail & e-Commerce", href: "/services/retail", icon: ShoppingCart },
-  { name: "Infrastructure", href: "/services/infrastructure", icon: Server },
-]
+const navItemClass =
+  "relative z-10 block cursor-pointer px-5 py-2 text-sm font-semibold uppercase transition-colors hover:text-white outline-none rounded-full focus-visible:ring-2 focus-visible:ring-[#043b73]"
 
-const profileItems = [
-  { name: "Team", href: "/team", icon: Users },
-]
+type HoverHandler = (e: React.MouseEvent<HTMLLIElement>) => void
+
+function NavLink({ href, onHover, children }: { href: string; onHover: HoverHandler; children: React.ReactNode }) {
+  const isCurrent = usePathname() === href
+  return (
+    <li onMouseEnter={onHover}>
+      <Link
+        href={href}
+        aria-current={isCurrent ? "page" : undefined}
+        className={cn(navItemClass, isCurrent ? "text-[#043b73]" : "text-muted-foreground")}
+      >
+        {children}
+      </Link>
+    </li>
+  )
+}
+
+function ServicesDropdown({ onHover }: { onHover: HoverHandler }) {
+  const pathname = usePathname()
+  const isCurrent = pathname.startsWith("/services")
+  return (
+    <li onMouseEnter={onHover}>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button type="button" className={cn(navItemClass, "flex items-center gap-1", isCurrent ? "text-[#043b73]" : "text-muted-foreground")}>
+            Services
+            <ChevronDown className="h-4 w-4" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="center" className="mt-2 w-56 bg-background/95 backdrop-blur-xl rounded-xl shadow-2xl border border-white/10 p-2">
+          {serviceMenuItems.map((item) => (
+            <DropdownMenuItem key={item.name} asChild className="p-3 cursor-pointer rounded-lg hover:bg-[#043b73]/10 transition-colors">
+              <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="flex items-center gap-3">
+                <item.icon className="h-4 w-4 text-[#043b73]" />
+                <span className="font-medium text-foreground/80">{item.name}</span>
+              </Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </li>
+  )
+}
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -48,21 +84,34 @@ export function Navbar() {
     opacity: 0,
   });
 
+  const movePill: HoverHandler = (e) => {
+    setPosition({
+      width: e.currentTarget.offsetWidth,
+      opacity: 1,
+      left: e.currentTarget.offsetLeft,
+    })
+  }
+
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 120)
+      const isScrolled = window.scrollY > 120
+      setScrolled(isScrolled)
+      // the bar fades out once scrolled, so an open mobile menu must close with it
+      if (isScrolled) setIsOpen(false)
     }
-    window.addEventListener("scroll", handleScroll)
+    handleScroll() // the page may load already scrolled (reload, #anchor)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   return (
     <>
       <motion.header
+        inert={scrolled}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
-        className={`fixed top-4 left-4 right-4 mx-auto max-w-7xl z-50 transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full ${
+        className={`fixed top-4 left-4 right-4 mx-auto max-w-7xl z-50 transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] ${isOpen ? "rounded-3xl md:rounded-full" : "rounded-full"} ${
           scrolled
             ? "opacity-0 pointer-events-none scale-75 -translate-y-4"
             : "border border-white/60 bg-gradient-to-r from-[#043b73]/12 via-white/45 to-[#FF6B00]/12 shadow-[0_14px_48px_-10px_rgba(4,59,115,0.35)] backdrop-blur-2xl opacity-100 scale-100 translate-y-0"
@@ -78,7 +127,7 @@ export function Navbar() {
           }}
         />
         {/* Glassy shine layer (clipped to the bar only) */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
           {/* bright top inner highlight */}
           <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
           <div className="absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
@@ -93,13 +142,10 @@ export function Navbar() {
             transition={{ duration: 2, ease: "easeInOut", repeat: Infinity, repeatDelay: 3.5 }}
           />
         </div>
-        <nav className="relative flex items-center justify-between px-6 py-3">
+        <nav aria-label="Main" className="relative flex items-center justify-between px-6 py-3">
           {/* Logo */}
         <Link href="/" className="flex items-center">
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
+          <div className="transition-transform hover:scale-105 active:scale-95">
             <Image
               src="/images/logo.png"
               alt="UniqueHire"
@@ -110,7 +156,7 @@ export function Navbar() {
               loading="eager"
               style={{ width: "auto", height: "40px" }}
             />
-          </motion.div>
+          </div>
         </Link>
 
         {/* Desktop Navigation using Framer Motion mix-blend Animated Tabs */}
@@ -118,129 +164,15 @@ export function Navbar() {
           className="hidden md:flex relative items-center"
           onMouseLeave={() => setPosition((pv) => ({ ...pv, opacity: 0 }))}
         >
-          {/* Home */}
-          <Link href="/">
-            <li
-              onMouseEnter={(e) => {
-                setPosition({
-                  width: e.currentTarget.offsetWidth,
-                  opacity: 1,
-                  left: e.currentTarget.offsetLeft,
-                });
-              }}
-              className="relative z-10 block cursor-pointer px-5 py-2 text-sm font-semibold uppercase text-muted-foreground transition-colors hover:text-white"
-            >
-              Home
-            </li>
-          </Link>
-          
-          {/* About */}
-          <Link href="/about">
-            <li
-              onMouseEnter={(e) => {
-                setPosition({
-                  width: e.currentTarget.offsetWidth,
-                  opacity: 1,
-                  left: e.currentTarget.offsetLeft,
-                });
-              }}
-              className="relative z-10 block cursor-pointer px-5 py-2 text-sm font-semibold uppercase text-muted-foreground transition-colors hover:text-white"
-            >
-              About
-            </li>
-          </Link>
-
-          {/* Services */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <li
-                onMouseEnter={(e) => {
-                  setPosition({
-                    width: e.currentTarget.offsetWidth,
-                    opacity: 1,
-                    left: e.currentTarget.offsetLeft,
-                  });
-                }}
-                className="relative z-10 flex items-center gap-1 cursor-pointer px-5 py-2 text-sm font-semibold uppercase text-muted-foreground transition-colors hover:text-white outline-none"
-              >
-                Services
-                <ChevronDown className="h-4 w-4" />
-              </li>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="center" className="w-56 mt-2 bg-background/95 backdrop-blur-xl rounded-xl shadow-2xl border border-white/10 p-2">
-              {servicesItems.map((item) => (
-                <DropdownMenuItem key={item.name} asChild className="p-3 cursor-pointer rounded-lg hover:bg-[#043b73]/10 transition-colors">
-                  <Link href={item.href} className="flex items-center gap-3">
-                    <item.icon className="h-4 w-4 text-[#043b73]" />
-                    <span className="font-medium text-foreground/80">{item.name}</span>
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          {/* Careers */}
-          <Link href="/careers">
-            <li
-              onMouseEnter={(e) => {
-                setPosition({
-                  width: e.currentTarget.offsetWidth,
-                  opacity: 1,
-                  left: e.currentTarget.offsetLeft,
-                });
-              }}
-              className="relative z-10 block cursor-pointer px-5 py-2 text-sm font-semibold uppercase text-muted-foreground transition-colors hover:text-white"
-            >
-              Careers
-            </li>
-          </Link>
-
-          {/* Profile (Team) */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <li
-                onMouseEnter={(e) => {
-                  setPosition({
-                    width: e.currentTarget.offsetWidth,
-                    opacity: 1,
-                    left: e.currentTarget.offsetLeft,
-                  });
-                }}
-                className="relative z-10 flex items-center gap-1 cursor-pointer px-5 py-2 text-sm font-semibold uppercase text-muted-foreground transition-colors hover:text-white outline-none"
-              >
-                Profile
-                <ChevronDown className="h-4 w-4" />
-              </li>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="center" className="w-40 mt-2 bg-background/95 backdrop-blur-xl rounded-xl shadow-2xl border border-white/10 p-2">
-              {profileItems.map((item) => (
-                <DropdownMenuItem key={item.name} asChild className="p-3 cursor-pointer rounded-lg hover:bg-[#043b73]/10 transition-colors">
-                  <Link href={item.href} className="flex items-center gap-3">
-                    <item.icon className="h-4 w-4 text-[#043b73]" />
-                    <span className="font-medium text-foreground/80">{item.name}</span>
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          {/* Contact */}
-          <Link href="/contact">
-            <li
-              onMouseEnter={(e) => {
-                setPosition({
-                  width: e.currentTarget.offsetWidth,
-                  opacity: 1,
-                  left: e.currentTarget.offsetLeft,
-                });
-              }}
-              className="relative z-10 block cursor-pointer px-5 py-2 text-sm font-semibold uppercase text-muted-foreground transition-colors hover:text-white"
-            >
-              Contact
-            </li>
-          </Link>
+          <NavLink href="/" onHover={movePill}>Home</NavLink>
+          <NavLink href="/about" onHover={movePill}>About</NavLink>
+          <ServicesDropdown onHover={movePill} />
+          <NavLink href="/careers" onHover={movePill}>Careers</NavLink>
+          <NavLink href="/team" onHover={movePill}>Team</NavLink>
+          <NavLink href="/contact" onHover={movePill}>Contact</NavLink>
 
           <motion.li
+            aria-hidden
             animate={position}
             className="absolute z-0 h-9 rounded-full bg-gradient-to-b from-[#FF6B00] to-[#e85d00] shadow-[0_4px_16px_rgba(255,107,0,0.45)]"
           />
@@ -253,6 +185,8 @@ export function Navbar() {
             variant="ghost"
             size="icon"
             className="md:hidden"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -268,9 +202,9 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden border-t bg-background md:hidden"
+            className="relative overflow-hidden rounded-b-3xl border-t bg-background md:hidden"
           >
-            <div className="flex flex-col px-4 py-4">
+            <div className="flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto overscroll-contain px-4 py-4">
               {navItems.slice(0, 2).map((item, index) => (
                 <motion.div
                   key={item.name}
@@ -281,6 +215,7 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     onClick={() => setIsOpen(false)}
+                    aria-current={pathname === item.href ? "page" : undefined}
                     className={`block py-3 text-lg font-medium transition-colors ${
                       pathname === item.href
                         ? "text-[#043b73]"
@@ -299,11 +234,12 @@ export function Navbar() {
                 className="border-t pt-3 mt-3"
               >
                 <p className="text-sm font-medium text-muted-foreground mb-2">Services</p>
-                {servicesItems.map((item) => (
+                {serviceMenuItems.map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
+                    aria-current={pathname === item.href ? "page" : undefined}
                     className={`flex items-center gap-2 py-2 text-base font-medium transition-colors ${
                       pathname === item.href
                         ? "text-[#043b73]"
@@ -325,6 +261,7 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     onClick={() => setIsOpen(false)}
+                    aria-current={pathname === item.href ? "page" : undefined}
                     className={`block py-3 text-lg font-medium transition-colors ${
                       pathname === item.href
                         ? "text-[#043b73]"
@@ -335,39 +272,13 @@ export function Navbar() {
                   </Link>
                 </motion.div>
               ))}
-              {/* Profile Section in Mobile */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: navItems.length * 0.1 }}
-                className="border-t pt-3 mt-3"
-              >
-                <p className="text-sm font-medium text-muted-foreground mb-2">Profile</p>
-                {profileItems.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`flex items-center gap-2 py-2 text-lg font-medium transition-colors ${
-                      pathname === item.href
-                        ? "text-[#043b73]"
-                        : "text-foreground/70"
-                    }`}
-                  >
-                    <item.icon className="h-5 w-5" />
-                    {item.name}
-                  </Link>
-                ))}
-              </motion.div>
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: navItems.length * 0.1 }}
                 className="mt-4"
               >
-                <Link href="/contact" onClick={() => setIsOpen(false)}>
-                  <GetStartedButton className="w-full" />
-                </Link>
+                <GetStartedButton href="/contact" onClick={() => setIsOpen(false)} className="w-full" />
               </motion.div>
             </div>
           </motion.div>
@@ -376,7 +287,8 @@ export function Navbar() {
       </motion.header>
 
       {/* Floating Interactive Menu (Displays when Scrolled) */}
-      <div 
+      <div
+        inert={!scrolled}
         className={`fixed top-6 left-1/2 -translate-x-1/2 z-[100] transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] ${
           scrolled 
             ? "opacity-100 translate-y-0 scale-100 pointer-events-auto" 

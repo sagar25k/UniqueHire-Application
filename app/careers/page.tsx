@@ -22,6 +22,7 @@ import { Footer } from "@/components/footer"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { TiltCard } from "@/components/ui/tilt-card"
 import { JobRailCard } from "@/components/ui/job-rail-card"
+import { jobs } from "@/lib/jobs"
 
 // WebGL hero background — load after hydration so it never blocks the
 // initial paint / navigation. Visual is unchanged; it fades in a beat later.
@@ -29,57 +30,6 @@ const ShaderBackground = dynamic(() => import("@/components/ui/shader-background
   ssr: false,
   loading: () => null,
 })
-
-const jobs = [
-  {
-    id: 1,
-    title: "Senior Full Stack Developer",
-    department: "Engineering",
-    location: "Bangalore, India",
-    type: "Full-time",
-    experience: "5+ years",
-  },
-  {
-    id: 2,
-    title: "DevOps Engineer",
-    department: "Infrastructure",
-    location: "Hyderabad, India",
-    type: "Full-time",
-    experience: "3+ years",
-  },
-  {
-    id: 3,
-    title: "Data Scientist",
-    department: "AI/ML",
-    location: "Remote",
-    type: "Full-time",
-    experience: "4+ years",
-  },
-  {
-    id: 4,
-    title: "Technical Recruiter",
-    department: "HR",
-    location: "USA",
-    type: "Full-time",
-    experience: "2+ years",
-  },
-  {
-    id: 5,
-    title: "Cloud Architect",
-    department: "Infrastructure",
-    location: "Canada",
-    type: "Full-time",
-    experience: "6+ years",
-  },
-  {
-    id: 6,
-    title: "UI/UX Designer",
-    department: "Design",
-    location: "Bangalore, India",
-    type: "Full-time",
-    experience: "3+ years",
-  },
-]
 
 const benefits = [
   {
@@ -129,7 +79,7 @@ export default function CareersPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 Join Our Team
               </span>
               <h1 className="mt-4 text-4xl font-bold sm:text-5xl lg:text-6xl text-balance">
@@ -145,15 +95,16 @@ export default function CareersPage() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="mt-8"
               >
-                <a href="#openings">
-                  <Button
+                <Button
+                    asChild
                     size="lg"
                     className="group bg-[#043b73] text-white hover:bg-[#043b73]/90"
                   >
+                  <a href="#openings">
                     View Open Positions
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               </motion.div>
             </motion.div>
           </div>
@@ -169,7 +120,7 @@ export default function CareersPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 Why Join Us
               </span>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
@@ -220,7 +171,7 @@ export default function CareersPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+                <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                   Our Culture
                 </span>
                 <h2 className="mt-4 text-3xl font-bold sm:text-4xl text-balance">
@@ -264,7 +215,7 @@ export default function CareersPage() {
                     <p className="mt-2 text-sm opacity-90">Team Members</p>
                   </div>
                   <div className="aspect-[3/2] rounded-2xl bg-gradient-to-br from-[#FF6B00]/20 to-[#FF6B00]/5 p-6">
-                    <p className="text-2xl font-bold text-[#FF6B00]">4.5/5</p>
+                    <p className="text-2xl font-bold text-brand-orange-strong">4.5/5</p>
                     <p className="mt-2 text-sm text-muted-foreground">Employee Rating</p>
                   </div>
                 </div>
@@ -273,7 +224,7 @@ export default function CareersPage() {
                     <p className="text-2xl font-bold text-[#043b73]">95%</p>
                     <p className="mt-2 text-sm text-muted-foreground">Retention Rate</p>
                   </div>
-                  <div className="aspect-square rounded-2xl bg-gradient-to-br from-[#FF6B00] to-[#FF6B00]/60 p-6 text-white">
+                  <div className="aspect-square rounded-2xl bg-gradient-to-br from-[#C24E00] to-[#A84300] p-6 text-white">
                     <p className="text-4xl font-bold">5</p>
                     <p className="mt-2 text-sm opacity-90">Countries</p>
                   </div>
@@ -293,7 +244,7 @@ export default function CareersPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 Open Positions
               </span>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
@@ -337,12 +288,12 @@ export default function CareersPage() {
                             <Badge variant="secondary">{job.experience}</Badge>
                           </div>
                         </div>
-                        <Link href="/contact">
-                          <Button className="group/btn bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                        <Button asChild className="group/btn bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                          <Link href={`/contact?job=${job.id}`}>
                             Apply Now
                             <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
-                          </Button>
-                        </Link>
+                          </Link>
+                        </Button>
                     </div>
                   </JobRailCard>
                 </motion.div>
@@ -358,7 +309,7 @@ export default function CareersPage() {
             >
               <p className="text-muted-foreground">
                 Don&apos;t see a role that fits?{" "}
-                <Link href="/contact" className="font-medium text-[#043b73] hover:underline">
+                <Link href="/contact?job=general" className="font-medium text-[#043b73] hover:underline">
                   Send us your resume
                 </Link>{" "}
                 and we&apos;ll keep you in mind for future opportunities.

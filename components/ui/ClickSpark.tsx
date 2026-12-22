@@ -30,6 +30,7 @@ const ClickSpark: React.FC<ClickSparkProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sparksRef = useRef<Spark[]>([]);
+  const startRef = useRef<() => void>(() => {});
 
   // Keep canvas sized to the full viewport
   useEffect(() => {
@@ -80,7 +81,7 @@ const ClickSpark: React.FC<ClickSparkProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationId: number;
+    let animationId = 0;
 
     const draw = (timestamp: number) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -110,10 +111,13 @@ const ClickSpark: React.FC<ClickSparkProps> = ({
         return true;
       });
 
-      animationId = requestAnimationFrame(draw);
+      // idle until the next click once every spark has burnt out
+      animationId = sparksRef.current.length ? requestAnimationFrame(draw) : 0;
     };
 
-    animationId = requestAnimationFrame(draw);
+    startRef.current = () => {
+      if (!animationId) animationId = requestAnimationFrame(draw);
+    };
 
     return () => cancelAnimationFrame(animationId);
   }, [sparkColor, sparkSize, sparkRadius, sparkCount, duration, easeFunc, extraScale]);
@@ -121,6 +125,7 @@ const ClickSpark: React.FC<ClickSparkProps> = ({
   // Global click listener — captures every click regardless of z-index stacking
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const now = performance.now();
       const newSparks: Spark[] = Array.from({ length: sparkCount }, (_, i) => ({
         x: e.clientX,
@@ -129,6 +134,7 @@ const ClickSpark: React.FC<ClickSparkProps> = ({
         startTime: now,
       }));
       sparksRef.current.push(...newSparks);
+      startRef.current();
     };
 
     window.addEventListener('click', handleClick);
@@ -137,6 +143,7 @@ const ClickSpark: React.FC<ClickSparkProps> = ({
 
   return (
     <canvas
+      aria-hidden
       ref={canvasRef}
       style={{
         position: 'fixed',

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { ArrowRight, Mail, Phone } from "lucide-react"
 import { MagneticButton } from "@/components/ui/magnetic-button"
+import { contactEmail, contactPhone, telHref } from "@/lib/site"
 
 export function CTASection() {
   return (
@@ -110,20 +111,24 @@ export function CTASection() {
             className="mt-12 flex flex-wrap items-center justify-center gap-8"
           >
             <a
-              href="mailto:info@uniquehire.com"
+              href={`mailto:${contactEmail}`}
               className="flex items-center gap-2 text-white/80 transition-colors hover:text-white"
             >
               <Mail className="h-5 w-5" />
-              <span>info@uniquehire.com</span>
+              <span>{contactEmail}</span>
             </a>
-            <div className="hidden h-6 w-px bg-white/30 sm:block" />
-            <a
-              href="tel:+918012345678"
-              className="flex items-center gap-2 text-white/80 transition-colors hover:text-white"
-            >
-              <Phone className="h-5 w-5" />
-              <span>+91 80 1234 5678</span>
-            </a>
+            {contactPhone && (
+              <>
+                <div className="hidden h-6 w-px bg-white/30 sm:block" />
+                <a
+                  href={telHref(contactPhone)}
+                  className="flex items-center gap-2 text-white/80 transition-colors hover:text-white"
+                >
+                  <Phone className="h-5 w-5" />
+                  <span>{contactPhone}</span>
+                </a>
+              </>
+            )}
           </motion.div>
         </div>
       </div>

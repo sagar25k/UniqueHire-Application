@@ -1,37 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* ── Spline section animations ──────────────────────────────────────────── */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@layer utilities {
-  .animate-fade-up {
-    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  .animate-fade-in {
-    animation: fade-in 0.5s ease-out forwards;
-  }
-  .font-sora {
-    font-family: 'Sora', sans-serif;
-  }
-}
-
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -108,6 +77,10 @@
 @theme inline {
   --font-sans: 'Inter', 'Geist', sans-serif;
   --font-mono: 'Geist Mono', monospace;
+  /* Darker shades of the brand orange (#FF6B00) for readable text on light
+     backgrounds: "strong" for large headings, "ink" for normal-size text. */
+  --color-brand-orange-strong: #E85D00;
+  --color-brand-orange-ink: #B84A00;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -183,6 +156,12 @@
   html {
     scroll-behavior: smooth;
   }
+
+  /* Sections slide in from the side; clip so they never cause sideways scroll.
+     `clip` (not `hidden`) keeps position: sticky working. */
+  main {
+    overflow-x: clip;
+  }
 }
 
 /* ─── Performance hints ─────────────────────────────────────────────────────
@@ -220,84 +199,12 @@ canvas {
   background: var(--accent);
 }
 
-/* Loading animation */
-.loader-container {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--background);
-}
-
-.loader-logo {
-  animation: pulse-scale 1.5s ease-in-out infinite;
-}
-
-@keyframes pulse-scale {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 0.8;
-  }
-}
-
-/* Globe animation styles */
-.globe-container {
-  perspective: 1000px;
-}
-
-.globe {
-  animation: rotate-globe 20s linear infinite;
-  transform-style: preserve-3d;
-}
-
-@keyframes rotate-globe {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(360deg);
-  }
-}
-
-/* Floating particles */
-.particle {
-  position: absolute;
-  border-radius: 50%;
-  animation: float-particle 3s ease-in-out infinite;
-}
-
-@keyframes float-particle {
-  0%, 100% {
-    transform: translateY(0) translateX(0);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translateY(-20px) translateX(10px);
-    opacity: 1;
-  }
-}
-
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #043b73 0%, #FF6B00 100%);
+  background: linear-gradient(135deg, #043b73 0%, #E85D00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* Glow effect */
-.glow-primary {
-  box-shadow: 0 0 20px rgba(11, 94, 215, 0.3);
-}
-
-.glow-accent {
-  box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
 }
 
 /* Interactive Menu Mapping */
@@ -387,5 +294,19 @@ canvas {
   .menu__icon {
     width: 18px;
     height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

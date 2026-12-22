@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import {
   MapPin,
@@ -18,37 +18,8 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ScrollToTop } from "@/components/scroll-to-top"
-
-const offices = [
-  {
-    city: "Bangalore",
-    country: "India",
-    address: "100 Feet Road, Indiranagar, Bangalore - 560038",
-    phone: "+91 80 1234 5678",
-    email: "bangalore@uniquehire.com",
-  },
-  {
-    city: "Hyderabad",
-    country: "India",
-    address: "Hitech City, Madhapur, Hyderabad - 500081",
-    phone: "+91 40 1234 5678",
-    email: "hyderabad@uniquehire.com",
-  },
-  {
-    city: "USA",
-    country: "United States",
-    address: "123 Tech Drive, San Francisco, CA 94105",
-    phone: "+1 415 123 4567",
-    email: "usa@uniquehire.com",
-  },
-  {
-    city: "Canada",
-    country: "Canada",
-    address: "456 Innovation Blvd, Toronto, ON M5V 1K4",
-    phone: "+1 416 123 4567",
-    email: "canada@uniquehire.com",
-  },
-]
+import { jobs } from "@/lib/jobs"
+import { contactEmail, contactPhone, locations, telHref } from "@/lib/site"
 
 const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
 
@@ -61,17 +32,48 @@ const emptyForm = {
   message: "",
 }
 
+/** Subject for visitors arriving from a careers link (/contact?job=<id>). */
+function getApplicationSubject(search: string) {
+  const id = new URLSearchParams(search).get("job")
+  if (id === "general") return "General application"
+  const job = jobs.find((j) => String(j.id) === id)
+  return job ? `Application: ${job.title} (${job.location})` : null
+}
+
 export default function ContactPage() {
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "mailto" | "error">("idle")
   const [errorMsg, setErrorMsg] = useState("")
   const [formData, setFormData] = useState(emptyForm)
+  const [isApplication, setIsApplication] = useState(false)
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  useEffect(() => {
+    // Read after mount so the page itself stays statically prerendered
+    const subject = getApplicationSubject(window.location.search)
+    if (subject) {
+      setIsApplication(true)
+      setFormData((prev) => ({ ...prev, subject }))
+    }
+    return () => clearTimeout(resetTimer.current)
+  }, [])
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    // Honeypot: people never see this field, so a ticked box means a bot
+    const botcheck = new FormData(e.currentTarget).get("botcheck") !== null
 
     if (!WEB3FORMS_ACCESS_KEY) {
-      setStatus("error")
-      setErrorMsg("Form is not configured yet. Please email us directly at info@uniquehire.com.")
+      // No form service configured: hand the message to the visitor's email app
+      const body = [
+        formData.message,
+        "",
+        formData.name,
+        formData.email,
+        formData.company,
+        formData.phone,
+      ].join("\n").trim()
+      window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`
+      setStatus("mailto")
       return
     }
 
@@ -94,6 +96,7 @@ export default function ContactPage() {
           company: formData.company,
           phone: formData.phone,
           message: formData.message,
+          botcheck,
         }),
       })
 
@@ -102,7 +105,7 @@ export default function ContactPage() {
       if (res.ok && data.success) {
         setStatus("success")
         setFormData(emptyForm)
-        setTimeout(() => setStatus("idle"), 5000)
+        resetTimer.current = setTimeout(() => setStatus("idle"), 5000)
       } else {
         setStatus("error")
         setErrorMsg(data.message || "Something went wrong. Please try again.")
@@ -135,7 +138,7 @@ export default function ContactPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 Get In Touch
               </span>
               <h1 className="mt-4 text-4xl font-bold sm:text-5xl lg:text-6xl text-balance">
@@ -166,6 +169,7 @@ export default function ContactPage() {
                 </p>
 
                 <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+                  <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div>
                       <label htmlFor="name" className="text-sm font-medium">
@@ -174,6 +178,8 @@ export default function ContactPage() {
                       <Input
                         id="name"
                         name="name"
+                        autoComplete="name"
+                        maxLength={100}
                         value={formData.name}
                         onChange={handleChange}
                         required
@@ -188,6 +194,8 @@ export default function ContactPage() {
                       <Input
                         id="email"
                         name="email"
+                        autoComplete="email"
+                        maxLength={254}
                         type="email"
                         value={formData.email}
                         onChange={handleChange}
@@ -206,6 +214,8 @@ export default function ContactPage() {
                       <Input
                         id="company"
                         name="company"
+                        autoComplete="organization"
+                        maxLength={150}
                         value={formData.company}
                         onChange={handleChange}
                         className="mt-2"
@@ -219,6 +229,9 @@ export default function ContactPage() {
                       <Input
                         id="phone"
                         name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        maxLength={30}
                         value={formData.phone}
                         onChange={handleChange}
                         className="mt-2"
@@ -234,6 +247,7 @@ export default function ContactPage() {
                     <Input
                       id="subject"
                       name="subject"
+                      maxLength={150}
                       value={formData.subject}
                       onChange={handleChange}
                       required
@@ -249,11 +263,16 @@ export default function ContactPage() {
                     <Textarea
                       id="message"
                       name="message"
+                      maxLength={5000}
                       value={formData.message}
                       onChange={handleChange}
                       required
                       className="mt-2 min-h-[150px]"
-                      placeholder="Tell us about your project or requirements..."
+                      placeholder={
+                        isApplication
+                          ? "Tell us about yourself and paste a link to your resume (Google Drive, LinkedIn...)"
+                          : "Tell us about your project or requirements..."
+                      }
                     />
                   </div>
 
@@ -282,6 +301,12 @@ export default function ContactPage() {
                     {status === "success" && (
                       <p className="text-sm font-medium text-green-600">
                         Thanks! We&apos;ve received your message and will reply within 24 hours.
+                      </p>
+                    )}
+                    {status === "mailto" && (
+                      <p className="text-sm font-medium">
+                        Your message is ready in your email app: press send there to finish. If nothing opened, write to us at{" "}
+                        <a href={`mailto:${contactEmail}`} className="underline">{contactEmail}</a>.
                       </p>
                     )}
                     {status === "error" && (
@@ -313,31 +338,33 @@ export default function ContactPage() {
                       <div>
                         <h3 className="font-semibold">Email Us</h3>
                         <a
-                          href="mailto:info@uniquehire.com"
+                          href={`mailto:${contactEmail}`}
                           className="mt-1 text-muted-foreground hover:text-[#043b73]"
                         >
-                          info@uniquehire.com
+                          {contactEmail}
                         </a>
                       </div>
                     </CardContent>
                   </Card>
 
-                  <Card>
-                    <CardContent className="flex items-start gap-4 p-6">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF6B00]/10">
-                        <Phone className="h-6 w-6 text-[#FF6B00]" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">Call Us</h3>
-                        <a
-                          href="tel:+918012345678"
-                          className="mt-1 text-muted-foreground hover:text-[#FF6B00]"
-                        >
-                          +91 80 1234 5678
-                        </a>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  {contactPhone && (
+                    <Card>
+                      <CardContent className="flex items-start gap-4 p-6">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF6B00]/10">
+                          <Phone className="h-6 w-6 text-[#FF6B00]" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold">Call Us</h3>
+                          <a
+                            href={telHref(contactPhone)}
+                            className="mt-1 text-muted-foreground hover:text-brand-orange-ink"
+                          >
+                            {contactPhone}
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
 
                   <Card>
                     <CardContent className="flex items-start gap-4 p-6">
@@ -382,16 +409,16 @@ export default function ContactPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
-                Our Offices
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
+                Where We Are
               </span>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
                 Global Locations
               </h2>
             </motion.div>
 
-            <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {offices.map((office, index) => (
+            <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3">
+              {locations.map((office, index) => (
                 <motion.div
                   key={office.city}
                   initial={{ opacity: 0, y: 30 }}
@@ -415,24 +442,27 @@ export default function ContactPage() {
                       <h3 className="mt-4 text-lg font-semibold">
                         {office.city}
                       </h3>
-                      <p className="text-sm text-muted-foreground">
-                        {office.country}
-                      </p>
-                      <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                        {office.address}
-                      </p>
+                      {office.country && (
+                        <p className="text-sm text-muted-foreground">{office.country}</p>
+                      )}
+                      {office.address && (
+                        <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{office.address}</p>
+                      )}
                       <div className="mt-4 space-y-2">
+                        {office.phone && (
+                          <a
+                            href={telHref(office.phone)}
+                            className="block text-sm text-muted-foreground hover:text-[#043b73]"
+                          >
+                            {office.phone}
+                          </a>
+                        )}
                         <a
-                          href={`tel:${office.phone}`}
-                          className="block text-sm text-muted-foreground hover:text-[#043b73]"
+                          href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Enquiry: ${office.city}`)}`}
+                          aria-label={`Email us about ${office.city}`}
+                          className="block py-1 text-sm font-medium text-[#043b73] hover:underline"
                         >
-                          {office.phone}
-                        </a>
-                        <a
-                          href={`mailto:${office.email}`}
-                          className="block text-sm text-muted-foreground hover:text-[#043b73]"
-                        >
-                          {office.email}
+                          Email us
                         </a>
                       </div>
                     </CardContent>

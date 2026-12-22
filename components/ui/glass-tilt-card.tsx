@@ -6,9 +6,8 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
-  useReducedMotion,
 } from "framer-motion"
-import { ArrowUpRight } from "lucide-react"
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 import type { LucideIcon } from "lucide-react"
 
 export interface GlassTiltCardProps {
@@ -189,18 +188,6 @@ export function GlassTiltCard({
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
-
-            {/* hover-reveal explore affordance */}
-            <div className="mt-4 flex items-center gap-1.5 overflow-hidden">
-              <span
-                className={`text-xs font-bold uppercase tracking-widest ${a.text} translate-y-5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100`}
-              >
-                Explore
-              </span>
-              <ArrowUpRight
-                className={`h-4 w-4 ${a.text} translate-y-5 opacity-0 transition-all delay-75 duration-300 group-hover:translate-y-0 group-hover:opacity-100`}
-              />
-            </div>
           </div>
         </div>
       </div>

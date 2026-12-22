@@ -12,6 +12,7 @@ export function LoadingScreen({ isLoading }: LoadingScreenProps) {
     <AnimatePresence>
       {isLoading && (
         <motion.div
+          data-loading-screen
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}

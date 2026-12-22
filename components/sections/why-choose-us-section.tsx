@@ -37,7 +37,7 @@ const reasons = [
 
 export function WhyChooseUsSection() {
   return (
-    <section className="py-24 lg:py-32">
+    <section className="overflow-clip py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Left - Content */}
@@ -47,7 +47,7 @@ export function WhyChooseUsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+            <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
               Why Choose Us
             </span>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl text-balance">
@@ -59,7 +59,8 @@ export function WhyChooseUsSection() {
             </p>
 
             {/* Visual element - Enhanced Stats Cards */}
-            <div className="mt-12 relative flex justify-center items-center min-h-[400px]">
+            <div className="relative mt-8 flex h-[400px] items-end justify-center max-lg:overflow-clip sm:h-[480px] lg:mt-12">
+              <div className="origin-bottom -translate-x-12 scale-[0.7] pb-8 sm:-translate-x-16 sm:scale-100">
               <CardSwap width={280} height={280} delay={4000}>
                 {/* Card 1 - Client Satisfaction */}
                 <Card
@@ -151,7 +152,7 @@ export function WhyChooseUsSection() {
                       <Heart className="h-6 w-6 text-[#FF6B00]" />
                     </div>
                     <div>
-                      <p className="text-6xl font-bold tracking-tight text-[#FF6B00]">
+                      <p className="text-6xl font-bold tracking-tight text-brand-orange-strong">
                         15+
                       </p>
                       <p className="mt-2 text-lg font-medium text-muted-foreground">Industries</p>
@@ -159,6 +160,7 @@ export function WhyChooseUsSection() {
                   </div>
                 </Card>
               </CardSwap>
+              </div>
             </div>
           </motion.div>
 

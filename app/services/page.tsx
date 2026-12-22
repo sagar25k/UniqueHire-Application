@@ -10,7 +10,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Zap,
-  Shield,
   Cloud,
   Database,
   Cpu,
@@ -21,10 +20,12 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ScrollToTop } from "@/components/scroll-to-top"
+import { servicePages } from "@/lib/services"
 import { CTASection } from "@/components/sections/cta-section"
 
 const services = [
   {
+    id: "product-development",
     icon: Code2,
     title: "Product Development",
     description:
@@ -40,6 +41,7 @@ const services = [
     color: "#043b73",
   },
   {
+    id: "application-management",
     icon: Layers,
     title: "Application Management",
     description:
@@ -55,6 +57,7 @@ const services = [
     color: "#FF6B00",
   },
   {
+    id: "infrastructure-services",
     icon: Server,
     title: "Infrastructure Services",
     description:
@@ -70,6 +73,7 @@ const services = [
     color: "#043b73",
   },
   {
+    id: "staffing-solutions",
     icon: Users,
     title: "Staffing Solutions",
     description:
@@ -118,7 +122,7 @@ export default function ServicesPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 Our Services
               </span>
               <h1 className="mt-4 text-4xl font-bold sm:text-5xl lg:text-6xl text-balance">
@@ -139,11 +143,12 @@ export default function ServicesPage() {
               {services.map((service, index) => (
                 <motion.div
                   key={service.title}
+                  id={service.id}
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
-                  className={`grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${
+                  className={`scroll-mt-28 grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${
                     index % 2 === 1 ? "lg:grid-flow-dense" : ""
                   }`}
                 >
@@ -172,20 +177,21 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
-                    <Link href="/contact" className="mt-8 inline-block">
-                      <Button
-                        className="group"
-                        style={{ backgroundColor: service.color }}
+                    <Button
+                        asChild
+                        className="mt-8 group"
+                        style={{ backgroundColor: service.color === "#FF6B00" ? "#C24E00" : service.color }}
                       >
+                      <Link href="/contact">
                         Get Started
                         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
 
                   <div className={index % 2 === 1 ? "lg:col-start-1" : ""}>
                     <div
-                      className="aspect-square rounded-3xl p-8"
+                      className="rounded-3xl p-6 sm:aspect-square sm:p-8"
                       style={{ backgroundColor: `${service.color}10` }}
                     >
                       <div className="relative h-full rounded-2xl bg-card p-8 shadow-xl">
@@ -216,6 +222,43 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        {/* Detail pages */}
+        <section className="pb-20 lg:pb-28">
+          <div className="mx-auto max-w-7xl px-4 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="text-center"
+            >
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
+                Specialized Services
+              </span>
+              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">Explore by Focus Area</h2>
+            </motion.div>
+
+            <ul className="mt-16 flex flex-wrap justify-center gap-6">
+              {servicePages.map((page) => (
+                <li key={page.href} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
+                  <Link
+                    href={page.href}
+                    className="group flex h-full flex-col rounded-2xl border bg-card p-6 transition-all duration-300 hover:border-[#043b73]/30 hover:shadow-xl"
+                  >
+                    <page.icon className="h-8 w-8 text-[#043b73]" />
+                    <h3 className="mt-4 text-lg font-semibold">{page.name}</h3>
+                    <p className="mt-2 flex-grow text-sm leading-relaxed text-muted-foreground">{page.description}</p>
+                    <span className="mt-4 flex items-center text-sm font-medium text-[#043b73]">
+                      View details
+                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* Technologies */}
         <section className="bg-secondary/30 py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
@@ -226,7 +269,7 @@ export default function ServicesPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 Technology Stack
               </span>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
@@ -262,7 +305,7 @@ export default function ServicesPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 Our Process
               </span>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
@@ -282,6 +325,7 @@ export default function ServicesPage() {
                   <Card className="group relative overflow-hidden border-2 border-transparent bg-card text-center transition-all duration-300 hover:border-[#043b73]/20 hover:shadow-xl">
                     <CardContent className="p-8">
                       <span
+                        aria-hidden
                         className="text-6xl font-bold"
                         style={{
                           color: index % 2 === 0 ? "#043b73" : "#FF6B00",

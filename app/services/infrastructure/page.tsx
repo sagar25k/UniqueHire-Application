@@ -93,16 +93,16 @@ export default function InfrastructurePage() {
                 manage your infrastructure seamlessly and with unmatched efficiency.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                <Button asChild size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                  <Link href="/contact">
                     Get Infrastructure Support
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button size="lg" variant="outline">
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/services">
                     All Services
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>
@@ -118,7 +118,7 @@ export default function InfrastructurePage() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl font-bold sm:text-4xl">
-                Comprehensive <span className="text-[#FF6B00]">Service Offerings</span>
+                Comprehensive <span className="text-brand-orange-strong">Service Offerings</span>
               </h2>
               <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                 Our comprehensive bouquet of infrastructure management services
@@ -252,7 +252,7 @@ export default function InfrastructurePage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-24 bg-gradient-to-br from-[#FF6B00] to-[#FF6B00]/80">
+        <section className="py-24 bg-gradient-to-br from-[#C24E00] to-[#A84300]">
           <div className="mx-auto max-w-4xl px-4 text-center lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -263,16 +263,16 @@ export default function InfrastructurePage() {
               <h2 className="text-3xl font-bold text-white sm:text-4xl">
                 Transform Your Infrastructure
               </h2>
-              <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto">
+              <p className="mt-4 text-lg text-white max-w-2xl mx-auto">
                 Partner with UniqueHire for comprehensive infrastructure services that ensure efficiency, 
                 uptime, and cost optimization.
               </p>
               <div className="mt-8">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-white text-[#FF6B00] hover:bg-white/90">
+                <Button asChild size="lg" className="bg-white text-brand-orange-ink hover:bg-white/90">
+                  <Link href="/contact">
                     Contact Us Today
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>

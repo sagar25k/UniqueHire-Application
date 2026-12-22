@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
+import { MotionProvider } from '@/components/motion-provider'
 import { ConstellationBackground } from '@/components/ui/constellation-background'
 import ClickSpark from '@/components/ui/ClickSpark'
+import { siteUrl } from '@/lib/site'
 import './globals.css'
 
 const inter = Inter({
@@ -11,14 +13,12 @@ const inter = Inter({
   variable: "--font-inter"
 })
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  style: ["italic"],
-  variable: "--font-playfair"
-})
-
 export const metadata: Metadata = {
-  title: 'UniqueHire',
+  ...(siteUrl && { metadataBase: new URL(siteUrl) }),
+  title: {
+    default: 'UniqueHire | IT Consulting & Staffing Solutions',
+    template: '%s | UniqueHire',
+  },
   description: 'UniqueHire is a digital transformation IT consulting & services company established in 2014, providing IT Consulting, Staffing Solutions, Product Development, and Infrastructure Services.',
   keywords: ['IT Consulting', 'Staffing Solutions', 'Digital Transformation', 'Product Development', 'Infrastructure Services'],
   authors: [{ name: 'UniqueHire' }],
@@ -29,6 +29,9 @@ export const metadata: Metadata = {
     title: 'UniqueHire',
     description: 'Empowering Digital Transformation with cutting-edge IT consulting and professional services.',
     type: 'website',
+    siteName: 'UniqueHire',
+    // Social image URLs must be absolute, so only emit one when the origin is known
+    ...(siteUrl && { images: ['/images/logo.png'] }),
   },
 }
 
@@ -52,19 +55,16 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
-        {/* Preconnect to external video CDN */}
-        <link rel="preconnect" href="https://assets.mixkit.co" />
-        <link rel="dns-prefetch" href="https://assets.mixkit.co" />
-        {/* Sora — used in the Spline section */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        {/* Entrance animations start at opacity 0; show everything when scripts are off */}
+        <noscript>
+          <style>{`[data-loading-screen]{display:none!important}header,[style*="opacity:0"]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+        </noscript>
       </head>
-      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} font-sans antialiased`}>
         <ThemeProvider defaultTheme="light" enableSystem>
           <ConstellationBackground />
           <ClickSpark sparkColor="#FF6B00" sparkSize={10} sparkRadius={15} sparkCount={8} duration={400} />
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

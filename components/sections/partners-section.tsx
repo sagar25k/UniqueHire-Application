@@ -52,7 +52,7 @@ export function PartnersSection() {
         <div className="flex overflow-hidden [perspective:1200px]">
           <motion.div
             className="flex gap-8 items-center w-max pr-8 [transform-style:preserve-3d]"
-            style={{ transform: "rotateX(14deg)" }}
+            style={{ rotateX: 14 }}
             animate={{
               x: ["0%", "-50%"],
             }}
@@ -102,15 +102,15 @@ export function PartnersSection() {
             <p className="text-sm text-muted-foreground mt-1">Global Partners</p>
           </div>
           <div>
-            <p className="text-3xl font-bold text-[#FF6B00]">500+</p>
+            <p className="text-3xl font-bold text-brand-orange-strong">500+</p>
             <p className="text-sm text-muted-foreground mt-1">Projects Delivered</p>
           </div>
           <div>
-            <p className="text-3xl font-bold text-[#043b73]">15+</p>
+            <p className="text-3xl font-bold text-[#043b73]">10+</p>
             <p className="text-sm text-muted-foreground mt-1">Years Experience</p>
           </div>
           <div>
-            <p className="text-3xl font-bold text-[#FF6B00]">98%</p>
+            <p className="text-3xl font-bold text-brand-orange-strong">98%</p>
             <p className="text-sm text-muted-foreground mt-1">Client Retention</p>
           </div>
         </div>

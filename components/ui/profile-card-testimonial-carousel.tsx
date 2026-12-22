@@ -6,14 +6,13 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Github,
-  Twitter,
-  Youtube,
   Linkedin,
   Mail,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export interface CarouselItem {
   name: string;
@@ -21,8 +20,6 @@ export interface CarouselItem {
   description: string;
   imageUrl: string;
   githubUrl?: string;
-  twitterUrl?: string;
-  youtubeUrl?: string;
   linkedinUrl?: string;
   mailUrl?: string;
 }
@@ -34,16 +31,18 @@ export interface TestimonialCarouselProps {
 
 export function TestimonialCarousel({ items, className }: TestimonialCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
 
   const count = items?.length ?? 0;
 
   useEffect(() => {
-    if (count === 0) return;
+    if (count === 0 || paused || reduce) return;
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % count);
     }, 4500);
     return () => clearInterval(interval);
-  }, [count]);
+  }, [count, paused, reduce]);
 
   // Fallback if empty (after hooks to preserve hook order)
   if (count === 0) return null;
@@ -64,7 +63,13 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
   ];
 
   return (
-    <div className={cn("w-full max-w-5xl mx-auto px-4", className)}>
+    <div
+      className={cn("w-full max-w-5xl mx-auto px-4", className)}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       {/* Desktop layout */}
       <div className='hidden md:flex relative items-center justify-center min-h-[470px] mt-10'>
         {/* Avatar */}
@@ -106,7 +111,7 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
                   {currentTestimonial.name}
                 </h2>
 
-                <p className='text-sm font-semibold tracking-widest uppercase text-[#FF6B00] mb-2'>
+                <p className='text-sm font-semibold tracking-widest uppercase text-brand-orange-ink mb-2'>
                   {currentTestimonial.title}
                 </p>
                 <div className="w-12 h-1 bg-[#043b73]/30 rounded-full" />
@@ -177,7 +182,7 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
                 {currentTestimonial.name}
               </h2>
               
-              <p className='text-xs font-bold tracking-widest uppercase text-[#FF6B00] mb-4'>
+              <p className='text-xs font-bold tracking-widest uppercase text-brand-orange-ink mb-4'>
                 {currentTestimonial.title}
               </p>
               
@@ -211,7 +216,7 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
         {/* Previous */}
         <button
           onClick={handlePrevious}
-          aria-label='Previous testimonial'
+          aria-label='Previous team member'
           className='w-12 h-12 rounded-full bg-gray-100 dark:bg-card border border-gray-300 dark:border-white/10 shadow-md flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-all cursor-pointer hover:scale-105'
         >
           <ChevronLeft className='w-6 h-6 text-gray-700 dark:text-white' />
@@ -224,12 +229,13 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
               key={index}
               onClick={() => setCurrentIndex(index)}
               className={cn(
-                "w-3 h-3 rounded-full transition-all duration-300 cursor-pointer",
+                "relative w-3 h-3 rounded-full transition-all duration-300 cursor-pointer after:absolute after:-inset-1.5",
                 index === currentIndex
                   ? "bg-[#043b73] scale-125 md:w-8"
                   : "bg-gray-400 dark:bg-gray-600 hover:bg-gray-500"
               )}
-              aria-label={`Go to item ${index + 1}`}
+              aria-label={`Show ${items[index].name}`}
+              aria-current={index === currentIndex}
             />
           ))}
         </div>
@@ -237,7 +243,7 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
         {/* Next */}
         <button
           onClick={handleNext}
-          aria-label='Next testimonial'
+          aria-label='Next team member'
           className='w-12 h-12 rounded-full bg-gray-100 dark:bg-card border border-gray-300 dark:border-white/10 shadow-md flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-all cursor-pointer hover:scale-105'
         >
           <ChevronRight className='w-6 h-6 text-gray-700 dark:text-white' />

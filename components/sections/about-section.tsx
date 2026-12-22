@@ -1,6 +1,7 @@
 "use client"
 
-import { motion, useReducedMotion } from "framer-motion"
+import { motion } from "framer-motion"
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -155,7 +156,7 @@ export function AboutSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+            <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
               About Us
             </span>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl text-balance">
@@ -193,15 +194,16 @@ export function AboutSection() {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="mt-10"
             >
-              <Link href="/about">
-                <Button
+              <Button
+                  asChild
                   size="lg"
                   className="group bg-[#043b73] text-white hover:bg-[#043b73]/90"
                 >
+                <Link href="/about">
                   Learn More About Us
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </motion.div>
           </motion.div>
         </div>

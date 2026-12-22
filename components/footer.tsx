@@ -3,15 +3,8 @@
 import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
+import { contactEmail, contactPhone, locations, socialLinks, telHref } from "@/lib/site"
 import { MapPin, Mail, Phone, Linkedin, Twitter, Facebook } from "lucide-react"
-
-const locations = [
-  { city: "Bangalore", country: "India" },
-  { city: "Hyderabad", country: "India" },
-  { city: "USA", country: "" },
-  { city: "Canada", country: "" },
-  { city: "UAE", country: "" },
-]
 
 const quickLinks = [
   { name: "Home", href: "/" },
@@ -21,11 +14,17 @@ const quickLinks = [
   { name: "Contact", href: "/contact" },
 ]
 
+const socials = [
+  { label: "UniqueHire on LinkedIn", href: socialLinks.linkedin, icon: Linkedin },
+  { label: "UniqueHire on Twitter", href: socialLinks.twitter, icon: Twitter },
+  { label: "UniqueHire on Facebook", href: socialLinks.facebook, icon: Facebook },
+].filter((social) => social.href)
+
 const services = [
-  "Product Development",
-  "Application Management",
-  "Infrastructure Services",
-  "Staffing Solutions",
+  { name: "Product Development", href: "/services#product-development" },
+  { name: "Application Management", href: "/services#application-management" },
+  { name: "Infrastructure Services", href: "/services#infrastructure-services" },
+  { name: "Staffing Solutions", href: "/services#staffing-solutions" },
 ]
 
 export function Footer() {
@@ -53,29 +52,22 @@ export function Footer() {
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
               A digital transformation IT consulting & services company established in 2014, helping organizations build strong teams and compete globally.
             </p>
-            <div className="mt-6 flex gap-4">
-              <a
-                href="#"
-                aria-label="UniqueHire on LinkedIn"
-                className="rounded-full bg-muted p-2 transition-colors hover:bg-[#043b73] hover:text-white"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-              <a
-                href="#"
-                aria-label="UniqueHire on Twitter"
-                className="rounded-full bg-muted p-2 transition-colors hover:bg-[#043b73] hover:text-white"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a
-                href="#"
-                aria-label="UniqueHire on Facebook"
-                className="rounded-full bg-muted p-2 transition-colors hover:bg-[#043b73] hover:text-white"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-            </div>
+            {socials.length > 0 && (
+              <div className="mt-6 flex gap-4">
+                {socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="rounded-full bg-muted p-2 transition-colors hover:bg-[#043b73] hover:text-white"
+                  >
+                    <social.icon className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
+            )}
           </motion.div>
 
           {/* Quick Links */}
@@ -85,13 +77,13 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <h3 className="text-lg font-semibold">Quick Links</h3>
-            <ul className="mt-4 space-y-3">
+            <h2 className="text-lg font-semibold">Quick Links</h2>
+            <ul className="mt-3 space-y-1">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
+                    className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
                   >
                     {link.name}
                   </Link>
@@ -107,15 +99,15 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <h3 className="text-lg font-semibold">Services</h3>
-            <ul className="mt-4 space-y-3">
+            <h2 className="text-lg font-semibold">Services</h2>
+            <ul className="mt-3 space-y-1">
               {services.map((service) => (
-                <li key={service}>
+                <li key={service.name}>
                   <Link
-                    href="/services"
-                    className="text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
+                    href={service.href}
+                    className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
                   >
-                    {service}
+                    {service.name}
                   </Link>
                 </li>
               ))}
@@ -129,23 +121,28 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <h3 className="text-lg font-semibold">Contact</h3>
+            <h2 className="text-lg font-semibold">Contact</h2>
             <ul className="mt-4 space-y-4">
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-5 w-5 text-[#043b73]" />
                 <a
-                  href="mailto:info@uniquehire.com"
-                  className="text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
+                  href={`mailto:${contactEmail}`}
+                  className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
                 >
-                  info@uniquehire.com
+                  {contactEmail}
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-5 w-5 text-[#043b73]" />
-                <span className="text-sm text-muted-foreground">
-                  +91 80 1234 5678
-                </span>
-              </li>
+              {contactPhone && (
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 text-[#043b73]" />
+                  <a
+                    href={telHref(contactPhone)}
+                    className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
+                  >
+                    {contactPhone}
+                  </a>
+                </li>
+              )}
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#043b73]" />
                 <div className="flex flex-wrap gap-2">
@@ -168,27 +165,28 @@ export function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row"
+          className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 pb-12 md:flex-row md:pr-20 md:pb-0"
         >
-          <p className="text-sm text-muted-foreground">
+          {/* pages are prerendered, so the year in the HTML can lag behind the browser */}
+          <p suppressHydrationWarning className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} UniqueHire. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6">
             <Link
               href="/developers"
-              className="text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
+              className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
             >
               Developer Team
             </Link>
             <Link
               href="/privacy"
-              className="text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
+              className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms"
-              className="text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
+              className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-[#043b73]"
             >
               Terms of Service
             </Link>

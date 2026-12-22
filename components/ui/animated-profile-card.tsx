@@ -66,7 +66,7 @@ export const IdentityCardBody = forwardRef<HTMLDivElement, IdentityCardProps>(
         ref={ref}
         style={cardCss}
         className={cn(
-          "flex flex-col rounded-3xl border-0 p-8 min-h-full h-[400px]",
+          "flex flex-col rounded-3xl border-0 p-8 min-h-full h-[460px] sm:h-[400px]",
           isAccent
             ? "text-[var(--on-accent-foreground)]"
             : "bg-card text-card-foreground",
@@ -84,7 +84,7 @@ export const IdentityCardBody = forwardRef<HTMLDivElement, IdentityCardProps>(
                 } as React.CSSProperties
               }
             >
-              <AvatarImage src={avatarUrl} />
+              <AvatarImage src={avatarUrl} alt="" />
               <AvatarFallback>{avatarText}</AvatarFallback>
             </Avatar>
           </div>
@@ -240,6 +240,7 @@ export const RevealCardContainer = forwardRef<HTMLDivElement, RevealCardProps>(
         <div>{base}</div>
         <div
           ref={overlayRef}
+          aria-hidden // repeats the base card's text
           className={cn("absolute inset-0 h-full w-full", overlayMode)}
         >
           {overlay}

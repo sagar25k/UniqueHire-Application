@@ -65,7 +65,7 @@ const services = [
 ]
 
 const stats = [
-  { value: "11+", label: "Years Experience" },
+  { value: "10+", label: "Years Experience" },
   { value: "500+", label: "Employees & Associates" },
   { value: "4+", label: "Global Geographies" },
   { value: "Fortune 500", label: "Client Portfolio" },
@@ -101,16 +101,16 @@ export default function BankingPage() {
                 opportunities with reimagined customer experiences, business models, and tech landscapes.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                <Button asChild size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                  <Link href="/contact">
                     Partner With Us
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button size="lg" variant="outline">
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/services">
                     All Services
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>
@@ -147,15 +147,15 @@ export default function BankingPage() {
                 viewport={{ once: true }}
               >
                 <h2 className="text-3xl font-bold sm:text-4xl mb-6">
-                  Trusted Partner in <span className="text-[#FF6B00]">BFSI Space</span>
+                  Trusted Partner in <span className="text-brand-orange-strong">BFSI Space</span>
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Uniquehire Services is trusted partner with leading names for its agile services right from 
+                  UniqueHire is a trusted partner to leading names for its agile services, from 
                   technology staffing (onsite / offshore) to executing advisory and consulting, application 
                   development and modernization, and implementation & integration services.
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  With over 11+ years of experience, Uniquehire is a globally trusted and highly esteemed 
+                  With over 10 years of experience, UniqueHire is a globally trusted and highly esteemed 
                   tech-enabled services partner in the BFSI space with leading Fortune 500 names in its 
                   trusted client portfolio.
                 </p>
@@ -241,7 +241,7 @@ export default function BankingPage() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl font-bold sm:text-4xl">
-                UniqueHire <span className="text-[#FF6B00]">Consulting Services</span>
+                UniqueHire <span className="text-brand-orange-strong">Consulting Services</span>
               </h2>
             </motion.div>
 
@@ -283,11 +283,11 @@ export default function BankingPage() {
                 in the banking and financial services sector.
               </p>
               <div className="mt-8">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-white text-[#043b73] hover:bg-white/90">
+                <Button asChild size="lg" className="bg-white text-[#043b73] hover:bg-white/90">
+                  <Link href="/contact">
                     Get Started Today
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>

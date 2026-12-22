@@ -73,7 +73,7 @@ export default function TeamPage() {
               >
                 Meet the <span className="text-[#043b73]">Visionaries</span>
                 <br />
-                Behind <span className="text-[#FF6B00]">UniqueHire</span>
+                Behind <span className="text-brand-orange-strong">UniqueHire</span>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -110,14 +110,12 @@ export default function TeamPage() {
                     <span className="block h-4 w-4 rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.6)] ring-2" style={{ borderColor: i % 2 === 0 ? "#043b73" : "#FF6B00", boxShadow: `0 0 0 4px #fff, 0 0 14px 2px ${i % 2 === 0 ? "rgba(4,59,115,0.6)" : "rgba(255,107,0,0.6)"}` }} />
                   </div>
                   <LeadershipCard
-                    index={i}
                     name={m.name}
                     designation={m.designation}
                     src={m.src}
                     bio={m.quote}
                     accent={i % 2 === 0 ? "blue" : "orange"}
                     reverse={i % 2 === 1}
-                    linkedinUrl="#"
                     email="info@uniquehire.com"
                   />
                 </div>
@@ -140,7 +138,7 @@ export default function TeamPage() {
                 { value: "100+", label: "Years Combined Experience" },
                 { value: "500+", label: "Team Members" },
                 { value: "4", label: "Industry Leaders" },
-                { value: "3", label: "Countries" },
+                { value: "5", label: "Countries" },
               ].map((stat, index) => (
                 <motion.div
                   key={stat.label}

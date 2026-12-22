@@ -87,16 +87,16 @@ export default function RetailPage() {
                 across multiple formats and stores - physical, kiosk, online and mobile apps.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                <Button asChild size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
+                  <Link href="/contact">
                     Start Your Project
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button size="lg" variant="outline">
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/services">
                     All Services
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>
@@ -112,7 +112,7 @@ export default function RetailPage() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl font-bold sm:text-4xl">
-                Omni Channel <span className="text-[#FF6B00]">Experience</span>
+                Omni Channel <span className="text-brand-orange-strong">Experience</span>
               </h2>
               <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                 Seamless shopping experience across multiple formats and stores
@@ -249,7 +249,7 @@ export default function RetailPage() {
                   Unify the Customer Experience
                 </p>
                 <p className="text-white/90">
-                  UniqueHire provides e-commerce solutions that helps our clients unify the customer experience 
+                  UniqueHire provides e-commerce solutions that help our clients unify the customer experience 
                   regardless of the touch point.
                 </p>
               </div>
@@ -264,21 +264,21 @@ export default function RetailPage() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-3xl bg-gradient-to-br from-[#FF6B00] to-[#FF6B00]/80 p-12"
+              className="rounded-3xl bg-gradient-to-br from-[#C24E00] to-[#A84300] p-8 sm:p-12"
             >
               <ShoppingCart className="mx-auto h-16 w-16 text-white/80 mb-6" />
               <h2 className="text-3xl font-bold text-white sm:text-4xl">
                 Transform Your Retail Business
               </h2>
-              <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto">
+              <p className="mt-4 text-lg text-white max-w-2xl mx-auto">
                 Partner with UniqueHire to create seamless omni-channel experiences for your customers.
               </p>
               <div className="mt-8">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-white text-[#FF6B00] hover:bg-white/90">
+                <Button asChild size="lg" className="bg-white text-brand-orange-ink hover:bg-white/90">
+                  <Link href="/contact">
                     Get Started Today
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>
