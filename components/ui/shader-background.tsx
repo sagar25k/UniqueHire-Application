@@ -1,8 +1,11 @@
 "use client";
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { runWhileVisible } from '@/lib/run-while-visible';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 const ShaderBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const reduce = useReducedMotion();
 
   // Vertex shader source code
   const vsSource = `
@@ -187,11 +190,9 @@ const ShaderBackground = () => {
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
-    window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    let startTime = Date.now();
-    let animationFrameId: number;
+    const startTime = Date.now();
 
     const render = () => {
       const currentTime = (Date.now() - startTime) / 1000;
@@ -217,23 +218,28 @@ const ShaderBackground = () => {
       gl.enableVertexAttribArray(programInfo.attribLocations.vertexPosition);
 
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      animationFrameId = requestAnimationFrame(render);
     };
 
+    const handleResize = () => {
+      resizeCanvas();
+      render();
+    };
+    window.addEventListener('resize', handleResize);
     render();
+    const stop = reduce ? undefined : runWhileVisible(canvas, render);
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', handleResize);
+      stop?.();
       // Release GL resources so contexts don't accumulate on remount
       gl.deleteBuffer(positionBuffer);
       gl.deleteProgram(shaderProgram);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }, [reduce]);
 
   return (
-    <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none opacity-40 z-0" />
+    <canvas aria-hidden ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none opacity-40 z-0" />
   );
 };
 

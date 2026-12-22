@@ -3,17 +3,15 @@
 import { motion } from "framer-motion"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import Image from "next/image"
 import { TestimonialCarousel } from "@/components/ui/profile-card-testimonial-carousel"
 
-const team = [
+// Add linkedinUrl / githubUrl to an entry to show its icon
+const team: { name: string; role: string; description: string; image: string; linkedinUrl?: string; githubUrl?: string; mailUrl: string }[] = [
   {
     name: "Kanithi Gunasagar",
     role: "Core Developer",
     description: "Architected and developed the core infrastructure of the UniqueHire platform. Dedicated to delivering scalable, high-performance web solutions.",
     image: "/images/Gunasagar.jpeg",
-    linkedinUrl: "#",
-    githubUrl: "#",
     mailUrl: "mailto:gunasagarkanithi@gmail.com",
   },
   {
@@ -21,8 +19,6 @@ const team = [
     role: "Core Developer",
     description: "Designed core systems and structured the technical capabilities of this website, ensuring a robust and reliable user experience.",
     image: "/images/SaikamalSuro.jpeg",
-    linkedinUrl: "#",
-    githubUrl: "#",
     mailUrl: "mailto:info@uniquehire.com",
   },
   {
@@ -30,8 +26,6 @@ const team = [
     role: "Core Developer",
     description: "Contributed to engineering essential backend services and ensuring continuous performance optimization.",
     image: "/images/SaiGaneshPadhy.jpeg",
-    linkedinUrl: "#",
-    githubUrl: "#",
     mailUrl: "mailto:info@uniquehire.com",
   },
   {
@@ -39,8 +33,6 @@ const team = [
     role: "Core Developer",
     description: "Built the advanced animations, interactive 3D elements, and modern front-end UI that power this complete digital experience.",
     image: "/images/Saivardhan.jpeg",
-    linkedinUrl: "#",
-    githubUrl: "#",
     mailUrl: "mailto:info@uniquehire.com",
   }
 ]
@@ -68,7 +60,7 @@ export default function DevelopersPage() {
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
             The Developers Behind <br/>
-            <span className="bg-gradient-to-r from-blue-600 to-[#FF6B00] bg-clip-text text-transparent">UniqueHire</span>
+            <span className="gradient-text">UniqueHire</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
             Get to know the dedicated individuals who designed, architected, and brought this entire platform to life.

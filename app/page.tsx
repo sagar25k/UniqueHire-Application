@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 import { LoadingScreen } from "@/components/loading-screen"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -14,18 +14,27 @@ import { WhyChooseUsSection } from "@/components/sections/why-choose-us-section"
 import { PartnersSection } from "@/components/sections/partners-section"
 import { CTASection } from "@/components/sections/cta-section"
 
+const VISITED_KEY = "uh_visited"
+const noopSubscribe = () => () => {}
+
+function hasVisited() {
+  try {
+    return sessionStorage.getItem(VISITED_KEY) !== null
+  } catch {
+    return true // storage blocked: never hold the page back
+  }
+}
+
 export default function HomePage() {
-  const [isLoading, setIsLoading] = useState(true)
+  const [introDone, setIntroDone] = useState(false)
+  const visited = useSyncExternalStore(noopSubscribe, hasVisited, () => false)
+  const isLoading = !introDone && !visited
 
   useEffect(() => {
-    const alreadyVisited = sessionStorage.getItem("uh_visited")
-    if (alreadyVisited) {
-      setIsLoading(false)
-      return
-    }
+    if (hasVisited()) return
     const timer = setTimeout(() => {
-      setIsLoading(false)
-      sessionStorage.setItem("uh_visited", "1")
+      sessionStorage.setItem(VISITED_KEY, "1")
+      setIntroDone(true)
     }, 1200)
     return () => clearTimeout(timer)
   }, [])

@@ -1,7 +1,7 @@
 "use client"
 
-import React from "react"
-import { motion, useReducedMotion, type Variants } from "framer-motion"
+import { motion, type Variants } from "framer-motion"
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 interface WordRevealProps {
   text: string
@@ -40,7 +40,7 @@ export function WordReveal({ text, shimmerWords = 0, className = "" }: WordRevea
       <h1 className={className}>
         {words.map((w, i) =>
           i >= shimmerStart && shimmerWords > 0 ? (
-            <span key={i} className="text-[#FF6B00]">
+            <span key={i} className="text-brand-orange-strong">
               {w}{i < words.length - 1 ? " " : ""}
             </span>
           ) : (

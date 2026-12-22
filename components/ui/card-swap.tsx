@@ -11,6 +11,7 @@ import React, {
   useRef
 } from 'react';
 import gsap from 'gsap';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import './CardSwap.css';
 
 export interface CardSwapProps {
@@ -75,6 +76,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
   easing = 'elastic',
   children
 }) => {
+  const reduce = useReducedMotion();
   const config =
     easing === 'elastic'
       ? {
@@ -108,7 +110,9 @@ const CardSwap: React.FC<CardSwapProps> = ({
     refs.forEach((r, i) => placeNow(r.current!, makeSlot(i, cardDistance, verticalDistance, total), skewAmount));
 
     const swap = () => {
-      if (order.current.length < 2) return;
+      // Timers keep firing in background tabs while GSAP is asleep; starting a
+      // second swap before the first finishes would scramble the stack.
+      if (order.current.length < 2 || document.hidden || tlRef.current?.isActive()) return;
 
       const [front, ...rest] = order.current;
       const elFront = refs[front].current!;
@@ -165,6 +169,8 @@ const CardSwap: React.FC<CardSwapProps> = ({
       });
     };
 
+    if (reduce) return;
+
     swap();
     intervalRef.current = window.setInterval(swap, delay);
 
@@ -192,7 +198,7 @@ const CardSwap: React.FC<CardSwapProps> = ({
       clearInterval(intervalRef.current);
       tlRef.current?.kill();
     };
-  }, [cardDistance, verticalDistance, delay, pauseOnHover, skewAmount, easing]);
+  }, [cardDistance, verticalDistance, delay, pauseOnHover, skewAmount, easing, reduce]);
 
   const rendered = childArr.map((child, i) =>
     isValidElement<CardProps>(child)

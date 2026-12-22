@@ -14,7 +14,7 @@ const AnimatedGlobe = dynamic(
 
 const stats = [
   { value: "500+", label: "Employees", accent: "#043b73" },
-  { value: "10+", label: "Years Exp.", accent: "#FF6B00" },
+  { value: "10+", label: "Years Exp.", accent: "#E85D00" },
   { value: "5", label: "Global Loc.", accent: "#043b73" },
 ]
 
@@ -131,7 +131,7 @@ export function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 lg:block"
       >
         <motion.div
           animate={{ y: [0, 10, 0] }}

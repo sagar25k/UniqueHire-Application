@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 import { ScrollToTop } from "@/components/scroll-to-top"
 
 export const metadata: Metadata = {
-  title: "Terms of Service | UniqueHire",
+  title: "Terms of Service",
   description:
     "The terms and conditions governing your use of the UniqueHire website and services.",
 }
@@ -66,7 +66,7 @@ export default function TermsPage() {
       <Navbar />
       <main className="min-h-screen pt-32 pb-24">
         <div className="mx-auto max-w-3xl px-4 lg:px-8">
-          <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+          <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
             Legal
           </span>
           <h1 className="mt-4 text-4xl font-bold sm:text-5xl">

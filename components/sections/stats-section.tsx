@@ -1,7 +1,6 @@
 "use client"
 
-import { useEffect, useState, useRef } from "react"
-import { motion, useInView } from "framer-motion"
+import { motion } from "framer-motion"
 import { Building2, Globe2, Users2, Calendar } from "lucide-react"
 import ScrollCardLayout from "@/components/ui/scroll-card"
 
@@ -21,7 +20,7 @@ const stats = [
     suffix: "+",
     label: "Employees",
     description: "Growing team worldwide",
-    color: "#FF6B00",
+    color: "#C24E00",
     isYear: false,
   },
   {
@@ -39,67 +38,24 @@ const stats = [
     suffix: "+",
     label: "Clients",
     description: "Trusted partnerships",
-    color: "#FF6B00",
+    color: "#C24E00",
     isYear: false,
   },
 ]
-
-function AnimatedCounter({
-  value,
-  suffix,
-  isYear,
-}: {
-  value: number
-  suffix: string
-  isYear: boolean
-}) {
-  const [count, setCount] = useState(0)
-  const ref = useRef<HTMLSpanElement>(null)
-  const isInView = useInView(ref, { once: true })
-
-  useEffect(() => {
-    if (isInView) {
-      const duration = 2000
-      const steps = 60
-      const stepValue = value / steps
-      const stepDuration = duration / steps
-
-      let current = 0
-      const timer = setInterval(() => {
-        current += stepValue
-        if (current >= value) {
-          setCount(value)
-          clearInterval(timer)
-        } else {
-          setCount(Math.floor(current))
-        }
-      }, stepDuration)
-
-      return () => clearInterval(timer)
-    }
-  }, [isInView, value])
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {isYear ? value : count}
-      {suffix}
-    </span>
-  )
-}
 
 export function StatsSection() {
   return (
     <section className="py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
-        {/* Header */}
+        {/* Header (small screens; on lg the sticky panel in ScrollCardLayout shows it) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center"
+          className="text-center lg:hidden"
         >
-          <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+          <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
             Our Impact
           </span>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl text-balance">

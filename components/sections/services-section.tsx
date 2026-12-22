@@ -10,6 +10,7 @@ const services = [
   {
     icon: Code2,
     title: "Product Development",
+    href: "/services#product-development",
     description:
       "End-to-end product development services from ideation to deployment, using cutting-edge technologies and agile methodologies.",
     color: "#043b73",
@@ -17,6 +18,7 @@ const services = [
   {
     icon: Layers,
     title: "Application Management",
+    href: "/services#application-management",
     description:
       "Comprehensive application lifecycle management, maintenance, and modernization services to keep your systems running smoothly.",
     color: "#FF6B00",
@@ -24,6 +26,7 @@ const services = [
   {
     icon: Server,
     title: "Infrastructure Services",
+    href: "/services#infrastructure-services",
     description:
       "Robust cloud and on-premise infrastructure solutions designed for scalability, security, and optimal performance.",
     color: "#043b73",
@@ -31,6 +34,7 @@ const services = [
   {
     icon: Users,
     title: "Staffing Solutions",
+    href: "/services#staffing-solutions",
     description:
       "Access top-tier IT talent through our specialized recruitment services, tailored to your unique business needs.",
     color: "#FF6B00",
@@ -70,7 +74,7 @@ export function ServicesSection() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+          <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
             What We Do
           </span>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl text-balance">
@@ -129,9 +133,9 @@ export function ServicesSection() {
                       {service.description}
                     </p>
                     <Link
-                      href="/services"
+                      href={service.href}
                       className="mt-6 inline-flex w-full items-center justify-center rounded-lg py-3 text-sm font-bold text-white transition-all hover:opacity-90 shadow-md"
-                      style={{ backgroundColor: service.color }}
+                      style={{ backgroundColor: service.color === "#FF6B00" ? "#C24E00" : service.color }}
                     >
                       Learn more
                       <ArrowRight className="ml-2 h-4 w-4" />
@@ -151,16 +155,17 @@ export function ServicesSection() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mt-16 text-center"
         >
-          <Link href="/services">
-            <Button
+          <Button
+              asChild
               size="lg"
               variant="outline"
               className="group border-[#043b73] text-[#043b73] hover:bg-[#043b73] hover:text-white"
             >
+            <Link href="/services">
               View All Services
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </motion.div>
       </div>
     </section>

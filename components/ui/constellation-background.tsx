@@ -73,7 +73,11 @@ export function ConstellationBackground() {
 
     let raf = 0
     const loop = (t: number) => { draw(t); raf = requestAnimationFrame(loop) }
-    const onResize = () => build()
+    const onResize = () => {
+      build()
+      // resizing clears the canvas; without the loop we must repaint by hand
+      if (reduce) draw(0)
+    }
     const onMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect()
       mouse.x = e.clientX - rect.left
@@ -90,13 +94,13 @@ export function ConstellationBackground() {
     else raf = requestAnimationFrame(loop)
     window.addEventListener("resize", onResize)
     window.addEventListener("mousemove", onMove)
-    window.addEventListener("mouseout", onLeave)
+    document.documentElement.addEventListener("mouseleave", onLeave)
     document.addEventListener("visibilitychange", onVis)
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener("resize", onResize)
       window.removeEventListener("mousemove", onMove)
-      window.removeEventListener("mouseout", onLeave)
+      document.documentElement.removeEventListener("mouseleave", onLeave)
       document.removeEventListener("visibilitychange", onVis)
     }
   }, [])

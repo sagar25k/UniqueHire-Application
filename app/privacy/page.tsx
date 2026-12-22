@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 import { ScrollToTop } from "@/components/scroll-to-top"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | UniqueHire",
+  title: "Privacy Policy",
   description:
     "How UniqueHire collects, uses, and protects the personal information you share with us.",
 }
@@ -14,7 +14,7 @@ const sections = [
     heading: "1. Information We Collect",
     body: [
       "When you contact us, apply for a role, or otherwise interact with this website, we may collect information you provide directly — such as your name, email address, phone number, company, and the contents of your message.",
-      "We also collect limited technical information automatically, including IP address, browser type, and pages visited, through standard analytics.",
+      "We also collect limited technical information automatically, such as browser type, device type, approximate location, and pages visited, through our analytics provider. Our hosting provider also processes IP addresses in order to deliver the site.",
     ],
   },
   {
@@ -27,13 +27,13 @@ const sections = [
   {
     heading: "3. Form Submissions",
     body: [
-      "Messages sent through our contact form are delivered to us via a third-party form-handling service. Your data is transmitted securely and used solely to respond to your request.",
+      "Messages sent through our contact form are delivered to us by Web3Forms, a third-party form-handling service, over an encrypted connection. We use them to respond to your enquiry or application.",
     ],
   },
   {
     heading: "4. Cookies & Analytics",
     body: [
-      "This site stores a small cookie to remember your theme preference and uses privacy-respecting analytics to understand aggregate traffic. You can disable cookies in your browser settings.",
+      "This site uses Vercel Web Analytics, which does not set cookies, to understand aggregate traffic. Your browser's session storage is used to remember that you have already seen the loading screen; it is cleared when you close the tab.",
     ],
   },
   {
@@ -62,12 +62,12 @@ export default function PrivacyPage() {
       <Navbar />
       <main className="min-h-screen pt-32 pb-24">
         <div className="mx-auto max-w-3xl px-4 lg:px-8">
-          <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+          <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
             Legal
           </span>
           <h1 className="mt-4 text-4xl font-bold sm:text-5xl">Privacy Policy</h1>
           <p className="mt-4 text-muted-foreground">
-            Last updated: June 2026
+            Last updated: December 2026
           </p>
 
           <div className="mt-12 space-y-10">

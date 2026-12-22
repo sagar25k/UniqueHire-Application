@@ -62,9 +62,9 @@ const benefits = [
 ]
 
 const technicalSkills = [
-  "JAVA Full Stack",
+  "Java Full Stack",
   "Mobile Application Development",
-  "Angular & Reactive Native",
+  "Angular & React Native",
   "IBM Mainframes",
   "Storage & Infrastructure",
   "No Code Low Code Platform",
@@ -101,10 +101,10 @@ export default function HTDPage() {
             >
               <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#FF6B00]/10 px-4 py-2">
                 <GraduationCap className="h-5 w-5 text-[#FF6B00]" />
-                <span className="text-sm font-medium text-[#FF6B00]">Hire Train Deploy</span>
+                <span className="text-sm font-medium text-brand-orange-ink">Hire Train Deploy</span>
               </div>
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                Empowering Businesses with <span className="text-[#FF6B00]">Ready-to-Perform</span> Talent
+                Empowering Businesses with <span className="text-brand-orange-strong">Ready-to-Perform</span> Talent
               </h1>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
                 In today&apos;s fast-paced market, finding skilled, job-ready candidates is a challenge. Our Hire, Train, 
@@ -112,16 +112,16 @@ export default function HTDPage() {
                 your skill requirements but are also trained specifically to fit your organization&apos;s culture, processes, and needs.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-[#FF6B00] text-white hover:bg-[#FF6B00]/90">
+                <Button asChild size="lg" className="bg-[#C24E00] text-white hover:bg-[#C24E00]/90">
+                  <Link href="/contact">
                     Start HTD Program
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button size="lg" variant="outline">
-                    Learn More
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/services">
+                    All Services
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>
@@ -172,9 +172,9 @@ export default function HTDPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.2 }}
-                    className="relative"
+                    className="relative h-full"
                   >
-                    <div className="relative z-10 rounded-3xl border bg-card p-8 shadow-lg transition-all hover:shadow-xl">
+                    <div className="relative z-10 h-full rounded-3xl border bg-card p-8 shadow-lg transition-all hover:shadow-xl">
                       <div 
                         className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full text-white shadow-lg"
                         style={{ backgroundColor: step.color }}
@@ -182,7 +182,7 @@ export default function HTDPage() {
                         <step.icon className="h-10 w-10" />
                       </div>
                       <div className="text-center">
-                        <span className="text-5xl font-bold text-muted-foreground/20">{step.step}</span>
+                        <span aria-hidden className="text-5xl font-bold text-muted-foreground/20">{step.step}</span>
                         <h3 className="mt-2 text-2xl font-bold">{step.title}</h3>
                         <p className="mt-4 text-muted-foreground leading-relaxed">{step.description}</p>
                       </div>
@@ -209,7 +209,7 @@ export default function HTDPage() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl font-bold sm:text-4xl">
-                Why Choose Our <span className="text-[#FF6B00]">HTD Model</span>?
+                Why Choose Our <span className="text-brand-orange-strong">HTD Model</span>?
               </h2>
             </motion.div>
 
@@ -250,7 +250,7 @@ export default function HTDPage() {
                 Training <span className="text-[#043b73]">Modules</span>
               </h2>
               <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                Have successfully covered the below trainings with our customers. Our training programs cover 
+                We have successfully delivered the following trainings with our customers. Our training programs cover 
                 a wide range of skills, including but not limited to:
               </p>
             </motion.div>
@@ -310,7 +310,7 @@ export default function HTDPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-24 bg-gradient-to-br from-[#FF6B00] to-[#FF6B00]/80">
+        <section className="py-24 bg-gradient-to-br from-[#C24E00] to-[#A84300]">
           <div className="mx-auto max-w-4xl px-4 text-center lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -321,15 +321,15 @@ export default function HTDPage() {
               <h2 className="text-3xl font-bold text-white sm:text-4xl">
                 Ready to Transform Your Workforce?
               </h2>
-              <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto">
+              <p className="mt-4 text-lg text-white max-w-2xl mx-auto">
                 Partner with UniqueHire&apos;s HTD program and get access to talent that&apos;s ready to perform from day one.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-white text-[#FF6B00] hover:bg-white/90">
+                <Button asChild size="lg" className="bg-white text-brand-orange-ink hover:bg-white/90">
+                  <Link href="/contact">
                     Get Started Today
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>

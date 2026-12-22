@@ -7,8 +7,8 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
-  useReducedMotion,
 } from "framer-motion"
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 import { Linkedin, Mail, Check, ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -20,7 +20,6 @@ export interface LeadershipCardProps {
   accent?: "blue" | "orange"
   linkedinUrl?: string
   email?: string
-  index?: number
   /** photo on the right (text on the left) for the zig-zag chain */
   reverse?: boolean
   className?: string
@@ -28,7 +27,7 @@ export interface LeadershipCardProps {
 
 const ACCENT = {
   blue: { hex: "#043b73", rgb: "4, 59, 115", text: "text-[#043b73]", chip: "bg-[#043b73]/10 text-[#043b73]" },
-  orange: { hex: "#FF6B00", rgb: "255, 107, 0", text: "text-[#FF6B00]", chip: "bg-[#FF6B00]/10 text-[#FF6B00]" },
+  orange: { hex: "#FF6B00", rgb: "255, 107, 0", text: "text-brand-orange-ink", chip: "bg-[#FF6B00]/10 text-brand-orange-ink" },
 } as const
 
 export function LeadershipCard({
@@ -37,9 +36,8 @@ export function LeadershipCard({
   src,
   bio,
   accent = "blue",
-  linkedinUrl = "#",
+  linkedinUrl,
   email = "info@uniquehire.com",
-  index = 0,
   reverse = false,
   className,
 }: LeadershipCardProps) {
@@ -97,7 +95,7 @@ export function LeadershipCard({
           style={{ rotateX: reduce ? 0 : rotateX, rotateY: reduce ? 0 : rotateY, transformPerspective: 1200 }}
           whileHover={reduce ? undefined : { scale: 1.02 }}
           transition={{ type: "spring", stiffness: 260, damping: 22 }}
-          className="relative w-full max-w-sm [transform-style:preserve-3d]"
+          className="group relative w-full max-w-sm [transform-style:preserve-3d]"
         >
           {/* thicker gradient border */}
           <div className="relative overflow-hidden rounded-[26px] p-[4px]">
@@ -140,25 +138,27 @@ export function LeadershipCard({
         <span className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide", a.chip)}>
           Leadership
         </span>
-        <h3 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{name}</h3>
+        <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{name}</h2>
         <p className={cn("mt-1 text-base font-semibold", a.text)}>{designation}</p>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground lg:inline-block">{bio}</p>
 
         <div className={cn("mt-6 flex flex-wrap items-center gap-3", reverse && "lg:justify-end")}>
-          <a
-            href={linkedinUrl}
-            target={linkedinUrl !== "#" ? "_blank" : undefined}
-            rel="noreferrer"
-            aria-label={`${name} on LinkedIn`}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5"
-            style={{ backgroundColor: a.hex }}
-          >
-            <Linkedin className="h-4 w-4" /> Connect <ArrowUpRight className="h-4 w-4 opacity-70" />
-          </a>
+          {linkedinUrl && (
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Connect with ${name} on LinkedIn`}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5"
+              style={{ backgroundColor: a.hex }}
+            >
+              <Linkedin className="h-4 w-4" /> Connect <ArrowUpRight className="h-4 w-4 opacity-70" />
+            </a>
+          )}
           <button
             type="button"
             onClick={copyEmail}
-            aria-label={`Copy email for ${name}`}
+            aria-label={copied ? "Copied" : `Email address for ${name}: copy to clipboard`}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-black/10 bg-white/70 px-5 text-sm font-semibold text-foreground/80 backdrop-blur-sm transition-colors hover:bg-white"
           >
             {copied ? <Check className="h-4 w-4 text-green-600" /> : <Mail className="h-4 w-4" />}

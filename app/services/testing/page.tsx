@@ -81,28 +81,27 @@ export default function TestingPage() {
             >
               <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#FF6B00]/10 px-4 py-2">
                 <TestTube className="h-5 w-5 text-[#FF6B00]" />
-                <span className="text-sm font-medium text-[#FF6B00]">Testing Services</span>
+                <span className="text-sm font-medium text-brand-orange-ink">Testing Services</span>
               </div>
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                <span className="text-[#FF6B00]">Testing</span> Services
+                <span className="text-brand-orange-strong">Testing</span> Services
               </h1>
               <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-                The financial services industry is undergoing a disruption cycle. Now surge in technology, 
+                The financial services industry is undergoing a disruption cycle. A surge in technology, 
                 sector dynamism, regulatory initiatives, and behavioural shifts across customer demographics 
-                are sparking a new landscape. All this means, a need to transform the technology infrastructure 
-                and application ecosystem.
+                are creating a new landscape, and technology infrastructure and applications need to transform with it.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-[#FF6B00] text-white hover:bg-[#FF6B00]/90">
+                <Button asChild size="lg" className="bg-[#C24E00] text-white hover:bg-[#C24E00]/90">
+                  <Link href="/contact">
                     Get Testing Support
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button size="lg" variant="outline">
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/services">
                     View All Services
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>
@@ -187,7 +186,7 @@ export default function TestingPage() {
               className="text-center mb-16"
             >
               <h2 className="text-3xl font-bold sm:text-4xl">
-                Services <span className="text-[#FF6B00]">Rendered</span>
+                Services <span className="text-brand-orange-strong">Rendered</span>
               </h2>
             </motion.div>
 
@@ -249,7 +248,7 @@ export default function TestingPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-24 bg-gradient-to-br from-[#FF6B00] to-[#FF6B00]/80">
+        <section className="py-24 bg-gradient-to-br from-[#C24E00] to-[#A84300]">
           <div className="mx-auto max-w-4xl px-4 text-center lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -260,16 +259,16 @@ export default function TestingPage() {
               <h2 className="text-3xl font-bold text-white sm:text-4xl">
                 Ensure Quality at Every Stage
               </h2>
-              <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto">
+              <p className="mt-4 text-lg text-white max-w-2xl mx-auto">
                 Partner with UniqueHire for comprehensive testing services that push the boundaries 
                 of what&apos;s possible with cutting-edge technologies.
               </p>
               <div className="mt-8">
-                <Link href="/contact">
-                  <Button size="lg" className="bg-white text-[#FF6B00] hover:bg-white/90">
+                <Button asChild size="lg" className="bg-white text-brand-orange-ink hover:bg-white/90">
+                  <Link href="/contact">
                     Start Testing Project
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </motion.div>
           </div>

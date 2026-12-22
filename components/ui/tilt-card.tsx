@@ -6,8 +6,8 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
-  useReducedMotion,
 } from "framer-motion"
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 interface TiltCardProps {
   children: React.ReactNode
@@ -74,7 +74,7 @@ export function TiltCard({
       }}
       whileHover={reduce ? undefined : { scale: 1.02 }}
       transition={{ type: "spring", stiffness: 260, damping: 20 }}
-      className={`group relative h-full overflow-hidden rounded-2xl border border-white/50 bg-white/60 shadow-[0_8px_30px_rgba(2,23,53,0.08)] backdrop-blur-xl transition-shadow duration-500 [transform-style:preserve-3d] group-hover:shadow-[0_18px_50px_rgba(2,23,53,0.16)] ${className}`}
+      className={`group relative h-full overflow-hidden rounded-2xl border border-white/50 bg-white/60 shadow-[0_8px_30px_rgba(2,23,53,0.08)] backdrop-blur-xl transition-shadow duration-500 [transform-style:preserve-3d] hover:shadow-[0_18px_50px_rgba(2,23,53,0.16)] ${className}`}
     >
       {/* accent corner wash */}
       <div

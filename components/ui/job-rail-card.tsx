@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useRef, useState } from "react"
-import { motion, useMotionValue, useReducedMotion } from "framer-motion"
+import { motion, useMotionValue } from "framer-motion"
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 interface JobRailCardProps {
   children: React.ReactNode

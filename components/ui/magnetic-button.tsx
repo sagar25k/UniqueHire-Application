@@ -6,8 +6,8 @@ import {
   motion,
   useMotionValue,
   useSpring,
-  useReducedMotion,
 } from "framer-motion"
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 interface MagneticButtonProps {
   children: React.ReactNode

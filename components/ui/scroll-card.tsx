@@ -1,8 +1,10 @@
 "use client";
 
 import { ReactLenis } from "lenis/react";
-import React, { useRef, forwardRef } from "react";
-import { LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState, forwardRef } from "react";
+import { useInView } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+import type { LucideIcon } from "lucide-react";
 
 export interface ScrollCardData {
   title: string;
@@ -17,6 +19,32 @@ export interface ScrollCardData {
 
 export interface ScrollCardLayoutProps {
   cards: ScrollCardData[];
+}
+
+const COUNT_DURATION = 2000;
+
+/** Counts up from 0 the first time it scrolls into view. */
+function AnimatedCounter({ value }: { value: number }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true });
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (!isInView) return;
+    let raf = 0;
+    let start: number | null = null;
+    const tick = (now: number) => {
+      start ??= now;
+      const progress = reduce ? 1 : Math.min((now - start) / COUNT_DURATION, 1);
+      setCount(Math.round(value * progress));
+      if (progress < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [isInView, reduce, value]);
+
+  return <span ref={ref} className="tabular-nums">{count}</span>;
 }
 
 const ScrollCardLayout = forwardRef<HTMLElement, ScrollCardLayoutProps>(   
@@ -42,11 +70,16 @@ const ScrollCardLayout = forwardRef<HTMLElement, ScrollCardLayoutProps>(
                     <div className="text-center mt-4">
                       {card.value && (
                         <p className="text-6xl font-bold text-white drop-shadow-sm">
-                          {card.value}{card.suffix}
+                          {typeof card.value === "number" && !card.isYear ? (
+                            <AnimatedCounter value={card.value} />
+                          ) : (
+                            card.value
+                          )}
+                          {card.suffix}
                         </p>
                       )}
-                      <h1 className="text-3xl font-bold text-white mt-4 drop-shadow-sm">{card.title}</h1>
-                      <p className="mt-3 text-lg text-white/90 font-medium leading-relaxed drop-shadow-sm bg-white/20 p-4 rounded-xl">
+                      <h3 className="text-3xl font-bold text-white mt-4 drop-shadow-sm">{card.title}</h3>
+                      <p className="mt-3 text-lg text-white font-medium leading-relaxed drop-shadow-sm bg-black/10 p-4 rounded-xl">
                         {card.description}
                       </p>
                     </div>
@@ -59,16 +92,16 @@ const ScrollCardLayout = forwardRef<HTMLElement, ScrollCardLayoutProps>(
             </div>
 
             {/* The sticky right side context */}
-            <div className="sticky top-[20vh] h-[30vh] lg:h-screen grid place-content-start lg:place-content-center w-full lg:w-1/2 lg:pl-16">
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00] mb-4">
+            <div className="hidden lg:grid sticky top-[20vh] h-screen place-content-center w-1/2 pl-16">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink mb-4">
                 Our Impact
               </span>
-              <h1 className="text-4xl lg:text-5xl lg:px-0 font-bold tracking-tight leading-[1.2] text-foreground text-balance">
+              <h2 className="text-4xl lg:text-5xl lg:px-0 font-bold tracking-tight leading-[1.2] text-foreground text-balance">
                 Numbers That Speak <br />
                 <span className="text-muted-foreground mt-4 block text-3xl font-medium tracking-normal text-balance">
                   A decade of excellence in digital transformation.
                 </span>
-              </h1>
+              </h2>
             </div>
           </div>
         </section>

@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface FlippingCardProps {
@@ -16,8 +18,18 @@ export function FlippingCard({
   height = 300,
   width = "100%",
 }: FlippingCardProps) {
+  const [flipped, setFlipped] = useState(false);
+
+  // Tailwind only applies hover styles on devices that can hover, so on touch
+  // screens a tap flips the card. Taps on a link must still follow it.
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" || (e.target as Element).closest("a")) return;
+    setFlipped((prev) => !prev);
+  };
+
   return (
     <div
+      onPointerUp={handlePointerUp}
       className="group/flipping-card [perspective:1000px] w-full"
       style={
         {
@@ -28,8 +40,9 @@ export function FlippingCard({
     >
       <div
         className={cn(
-          "relative rounded-xl border border-neutral-200 bg-white shadow-lg transition-all duration-700 [transform-style:preserve-3d] group-hover/flipping-card:[transform:rotateY(180deg)] dark:border-white/10 dark:bg-background",
+          "relative rounded-xl border border-neutral-200 bg-white shadow-lg transition-all duration-700 [transform-style:preserve-3d] group-hover/flipping-card:[transform:rotateY(180deg)] group-has-[:focus-visible]/flipping-card:[transform:rotateY(180deg)] dark:border-white/10 dark:bg-background",
           "h-[var(--height)] w-[var(--width)]",
+          flipped && "[transform:rotateY(180deg)]",
           className
         )}
       >

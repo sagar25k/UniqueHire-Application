@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
+import { runWhileVisible } from "@/lib/run-while-visible"
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 interface Node {
   x: number
@@ -13,6 +15,7 @@ interface Node {
 
 export function AnimatedGlobe() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -21,7 +24,6 @@ export function AnimatedGlobe() {
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    let animationId: number
     let rotation = 0
 
     // Set canvas size
@@ -34,7 +36,6 @@ export function AnimatedGlobe() {
       ctx.scale(dpr, dpr)
     }
     resize()
-    window.addEventListener("resize", resize)
 
     // Generate nodes on a sphere
     const nodeCount = 50
@@ -68,7 +69,7 @@ export function AnimatedGlobe() {
       })
     })
 
-    const animate = () => {
+    const draw = () => {
       const rect = canvas.getBoundingClientRect()
       ctx.clearRect(0, 0, rect.width, rect.height)
       
@@ -76,7 +77,7 @@ export function AnimatedGlobe() {
       const centerY = rect.height / 2
       const radius = Math.min(rect.width, rect.height) * 0.35
 
-      rotation += 0.003
+      if (!reduce) rotation += 0.003
 
       // Transform and project nodes
       const projectedNodes = nodes.map((node) => {
@@ -141,17 +142,21 @@ export function AnimatedGlobe() {
       ctx.strokeStyle = "rgba(11, 94, 215, 0.1)"
       ctx.lineWidth = 2
       ctx.stroke()
-
-      animationId = requestAnimationFrame(animate)
     }
 
-    animate()
+    const handleResize = () => {
+      resize()
+      draw()
+    }
+    window.addEventListener("resize", handleResize)
+    draw()
+    const stop = reduce ? undefined : runWhileVisible(canvas, draw)
 
     return () => {
-      window.removeEventListener("resize", resize)
-      cancelAnimationFrame(animationId)
+      window.removeEventListener("resize", handleResize)
+      stop?.()
     }
-  }, [])
+  }, [reduce])
 
   return (
     <motion.div
@@ -187,6 +192,7 @@ export function AnimatedGlobe() {
             src="/images/uh-logo.png"
             alt="UniqueHire"
             fill
+            sizes="180px"
             className="object-contain drop-shadow-2xl"
           />
         </motion.div>

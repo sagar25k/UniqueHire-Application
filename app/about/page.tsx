@@ -55,7 +55,7 @@ export default function AboutPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 About UniqueHire
               </span>
               <h1 className="mt-4 text-4xl font-bold sm:text-5xl lg:text-6xl text-balance">
@@ -76,7 +76,7 @@ export default function AboutPage() {
               <RevealCardContainer
                 accent="#043b73" // UniqueHire Blue
                 textOnAccent="#ffffff"
-                mutedOnAccent="rgba(255,255,255,0.7)"
+                mutedOnAccent="#ffffff"
                 base={
                   <IdentityCardBody
                     fullName="Our Mission"
@@ -103,9 +103,9 @@ export default function AboutPage() {
               />
 
               <RevealCardContainer
-                accent="#FF6B00" // UniqueHire Orange
+                accent="#B84A00" // darker brand orange, so the white text is readable
                 textOnAccent="#ffffff"
-                mutedOnAccent="rgba(255,255,255,0.7)"
+                mutedOnAccent="#ffffff"
                 base={
                   <IdentityCardBody
                     fullName="Our Vision"
@@ -144,7 +144,7 @@ export default function AboutPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+                <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                   Our Story
                 </span>
                 <h2 className="mt-4 text-3xl font-bold sm:text-4xl text-balance">
@@ -162,7 +162,7 @@ export default function AboutPage() {
                     <p className="text-sm text-muted-foreground">Years of Excellence</p>
                   </div>
                   <div>
-                    <p className="text-4xl font-bold text-[#FF6B00]">500+</p>
+                    <p className="text-4xl font-bold text-brand-orange-strong">500+</p>
                     <p className="text-sm text-muted-foreground">Team Members</p>
                   </div>
                   <div>
@@ -179,7 +179,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.5 }}
                 className="relative"
               >
-                <div className="aspect-square rounded-3xl bg-gradient-to-br from-[#043b73]/10 to-[#FF6B00]/10 p-8">
+                <div className="rounded-3xl bg-gradient-to-br from-[#043b73]/10 to-[#FF6B00]/10 p-6 sm:aspect-square sm:p-8">
                   <div className="relative h-full rounded-2xl bg-card p-6 shadow-xl">
                     <Globe2 className="mx-auto h-32 w-32 text-[#043b73]/20" />
                     <div className="mt-6 space-y-4">
@@ -214,7 +214,7 @@ export default function AboutPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 Our Journey
               </span>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
@@ -263,7 +263,7 @@ export default function AboutPage() {
               transition={{ duration: 0.5 }}
               className="text-center"
             >
-              <span className="text-sm font-medium uppercase tracking-wider text-[#FF6B00]">
+              <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                 Our Values
               </span>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
