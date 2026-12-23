@@ -13,6 +13,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Loop } from "@/components/ui/loop"
 import { InteractiveMenu } from "@/components/ui/interactive-menu"
 import { GetStartedButton } from "@/components/ui/get-started-button"
 import { serviceMenuItems } from "@/lib/services"
@@ -135,11 +136,11 @@ export function Navbar() {
           <div className="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-[#043b73]/15 to-transparent" />
           <div className="absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-[#FF6B00]/15 to-transparent" />
           {/* periodic shine sweep */}
-          <motion.div
+          <Loop
             className="absolute top-0 h-full w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/60 to-transparent"
-            initial={{ x: "-200%" }}
-            animate={{ x: ["-200%", "500%"] }}
-            transition={{ duration: 2, ease: "easeInOut", repeat: Infinity, repeatDelay: 3.5 }}
+            x={["-200%", "500%"]}
+            duration={2}
+            pause={3.5}
           />
         </div>
         <nav aria-label="Main" className="relative flex items-center justify-between px-6 py-3">

@@ -82,7 +82,7 @@ export default function AboutPage() {
                     fullName="Our Mission"
                     place="Transforming Organizations"
                     about="To empower organizations worldwide with transformative technology solutions and exceptional talent, enabling them to achieve their business objectives and stay ahead in the digital age."
-                    avatarUrl="/images/uh-logo.png"
+                    avatarUrl="/images/uh-logo-256.webp"
                     avatarText="UM"
                     scheme="plain"
                     displayAvatar={false}
@@ -93,7 +93,7 @@ export default function AboutPage() {
                     fullName="Our Mission"
                     place="Transforming Organizations"
                     about="To empower organizations worldwide with transformative technology solutions and exceptional talent, enabling them to achieve their business objectives and stay ahead in the digital age."
-                    avatarUrl="/images/uh-logo.png"
+                    avatarUrl="/images/uh-logo-256.webp"
                     avatarText="UM"
                     scheme="accented"
                     displayAvatar={true}
@@ -111,7 +111,7 @@ export default function AboutPage() {
                     fullName="Our Vision"
                     place="Trusted Global Partner"
                     about="To be the most trusted global partner for digital transformation, recognized for our innovative solutions, world-class talent network, and unwavering commitment to client success."
-                    avatarUrl="/images/uh-logo.png"
+                    avatarUrl="/images/uh-logo-256.webp"
                     avatarText="UV"
                     scheme="plain"
                     displayAvatar={false}
@@ -122,7 +122,7 @@ export default function AboutPage() {
                     fullName="Our Vision"
                     place="Trusted Global Partner"
                     about="To be the most trusted global partner for digital transformation, recognized for our innovative solutions, world-class talent network, and unwavering commitment to client success."
-                    avatarUrl="/images/uh-logo.png"
+                    avatarUrl="/images/uh-logo-256.webp"
                     avatarText="UV"
                     scheme="accented"
                     displayAvatar={true}

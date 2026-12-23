@@ -125,7 +125,6 @@ const ClickSpark: React.FC<ClickSparkProps> = ({
   // Global click listener — captures every click regardless of z-index stacking
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const now = performance.now();
       const newSparks: Spark[] = Array.from({ length: sparkCount }, (_, i) => ({
         x: e.clientX,

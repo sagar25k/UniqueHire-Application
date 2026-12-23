@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
+import { Loop } from "@/components/ui/loop"
 import { runWhileVisible } from "@/lib/run-while-visible"
 import { useReducedMotion } from "@/lib/use-reduced-motion"
 
@@ -25,17 +26,18 @@ export function AnimatedGlobe() {
     if (!ctx) return
 
     let rotation = 0
+    let width = 0
+    let height = 0
 
     // Set canvas size
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1
-      const rect = canvas.getBoundingClientRect()
-      canvas.width = rect.width * dpr
-      canvas.height = rect.height * dpr
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
-      ctx.scale(dpr, dpr)
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      width = canvas.clientWidth
+      height = canvas.clientHeight
+      canvas.width = width * dpr
+      canvas.height = height * dpr
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
-    resize()
 
     // Generate nodes on a sphere
     const nodeCount = 50
@@ -70,12 +72,12 @@ export function AnimatedGlobe() {
     })
 
     const draw = () => {
-      const rect = canvas.getBoundingClientRect()
-      ctx.clearRect(0, 0, rect.width, rect.height)
+      // uses the stored size: measuring here would make the browser re-check the whole page every frame
+      ctx.clearRect(0, 0, width, height)
       
-      const centerX = rect.width / 2
-      const centerY = rect.height / 2
-      const radius = Math.min(rect.width, rect.height) * 0.35
+      const centerX = width / 2
+      const centerY = height / 2
+      const radius = Math.min(width, height) * 0.35
 
       if (!reduce) rotation += 0.003
 
@@ -144,16 +146,16 @@ export function AnimatedGlobe() {
       ctx.stroke()
     }
 
-    const handleResize = () => {
+    // also fires once straight away, which sizes and paints the first frame
+    const sizeObserver = new ResizeObserver(() => {
       resize()
       draw()
-    }
-    window.addEventListener("resize", handleResize)
-    draw()
+    })
+    sizeObserver.observe(canvas)
     const stop = reduce ? undefined : runWhileVisible(canvas, draw)
 
     return () => {
-      window.removeEventListener("resize", handleResize)
+      sizeObserver.disconnect()
       stop?.()
     }
   }, [reduce])
@@ -162,7 +164,7 @@ export function AnimatedGlobe() {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 1, delay: 0.3 }}
+      transition={{ duration: 0.9, delay: 2.6 }} // after the logo in the background (tile-scene.ts)
       className="relative h-full w-full"
     >
       {/* Glow effect */}
@@ -173,19 +175,13 @@ export function AnimatedGlobe() {
 
       {/* Central Logo Background - 3D Holographic View */}
       <div className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none" style={{ perspective: "1000px" }}>
-        <motion.div 
+        <Loop
           className="relative w-[45%] h-[45%] max-w-[180px] max-h-[180px] opacity-60 drop-shadow-[0_0_25px_rgba(11,94,215,0.8)]"
-          animate={{
-            rotateY: [15, -15],
-            rotateX: [-5, 5],
-            scale: [0.95, 1.05],
-          }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            repeatType: "reverse",
-            ease: "easeInOut"
-          }}
+          rotateY={[15, -15]}
+          rotateX={[-5, 5]}
+          scale={[0.95, 1.05]}
+          duration={6}
+          alternate
           style={{ transformStyle: "preserve-3d" }}
         >
           <Image
@@ -195,7 +191,7 @@ export function AnimatedGlobe() {
             sizes="180px"
             className="object-contain drop-shadow-2xl"
           />
-        </motion.div>
+        </Loop>
       </div>
       
       <canvas
@@ -215,7 +211,7 @@ export function AnimatedGlobe() {
         { left: 35, top: 45, color: "#043b73", duration: 3.6 },
         { left: 55, top: 75, color: "#FF6B00", duration: 4.3 },
       ].map((particle, i) => (
-        <motion.div
+        <Loop
           key={i}
           className="absolute h-2 w-2 rounded-full"
           style={{
@@ -223,17 +219,11 @@ export function AnimatedGlobe() {
             top: `${particle.top}%`,
             backgroundColor: particle.color,
           }}
-          animate={{
-            y: [-10, 10, -10],
-            x: [-5, 5, -5],
-            opacity: [0.3, 0.8, 0.3],
-          }}
-          transition={{
-            duration: particle.duration,
-            repeat: Infinity,
-            delay: i * 0.3,
-            ease: "easeInOut",
-          }}
+          x={[-5, 5, -5]}
+          y={[-10, 10, -10]}
+          opacity={[0.3, 0.8, 0.3]}
+          duration={particle.duration}
+          delay={i * 0.3}
         />
       ))}
     </motion.div>

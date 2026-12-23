@@ -7,7 +7,9 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion"
+import { Loop } from "@/components/ui/loop"
 import { useReducedMotion } from "@/lib/use-reduced-motion"
+import { ArrowUpRight } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 export interface GlassTiltCardProps {
@@ -106,13 +108,13 @@ export function GlassTiltCard({
         style={{ clipPath: CLIP }}
       >
         {/* rotating beam layer */}
-        <motion.div
+        <Loop
           aria-hidden
           className="absolute -inset-[60%]"
           style={{ background: beam }}
-          initial={false}
-          animate={reduceMotion ? {} : { rotate: 360 }}
-          transition={{ duration: hovered ? 4 : 9, ease: "linear", repeat: Infinity }}
+          rotate={[0, 360]}
+          duration={9}
+          ease="linear"
         />
         {/* static soft frame tint so the beam reads even at rest */}
         <div
@@ -167,15 +169,16 @@ export function GlassTiltCard({
           >
             {/* icon in a glowing well with a rotating conic ring */}
             <div className="relative mb-5 h-14 w-14">
-              <motion.div
+              <Loop
                 aria-hidden
                 className="absolute inset-0 rounded-2xl"
                 style={{
                   background: `conic-gradient(from 0deg, transparent, ${a.hex}, transparent 60%)`,
                   opacity: 0.7,
                 }}
-                animate={reduceMotion ? {} : { rotate: 360 }}
-                transition={{ duration: hovered ? 3 : 8, ease: "linear", repeat: Infinity }}
+                rotate={[0, 360]}
+                duration={8}
+                ease="linear"
               />
               <div
                 className="absolute inset-[2px] flex items-center justify-center rounded-2xl border border-white/70 bg-white/85 shadow-sm backdrop-blur-sm"
@@ -188,6 +191,18 @@ export function GlassTiltCard({
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
+
+            {/* hover-reveal explore affordance */}
+            <div aria-hidden className="mt-4 flex items-center gap-1.5 overflow-hidden">
+              <span
+                className={`text-xs font-bold uppercase tracking-widest ${a.text} translate-y-5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100`}
+              >
+                Explore
+              </span>
+              <ArrowUpRight
+                className={`h-4 w-4 ${a.text} translate-y-5 opacity-0 transition-all delay-75 duration-300 group-hover:translate-y-0 group-hover:opacity-100`}
+              />
+            </div>
           </div>
         </div>
       </div>

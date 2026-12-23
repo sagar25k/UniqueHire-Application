@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import dynamic from "next/dynamic"
 import { ArrowRight, Play } from "lucide-react"
+import { Loop } from "@/components/ui/loop"
 import { WordReveal } from "@/components/ui/word-reveal"
 import { MagneticButton } from "@/components/ui/magnetic-button"
 
@@ -133,20 +134,20 @@ export function HeroSection() {
         transition={{ delay: 1 }}
         className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 lg:block"
       >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
+        <Loop
+          y={[0, 10, 0]}
+          duration={1.5}
           className="flex flex-col items-center gap-2"
         >
           <span className="text-xs text-muted-foreground">Scroll to explore</span>
           <div className="h-10 w-6 rounded-full border-2 border-muted-foreground/30 p-1">
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
+            <Loop
+              y={[0, 12, 0]}
+              duration={1.5}
               className="h-2 w-2 rounded-full bg-[#043b73]"
             />
           </div>
-        </motion.div>
+        </Loop>
       </motion.div>
     </section>
   )
