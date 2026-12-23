@@ -80,7 +80,7 @@
   /* Darker shades of the brand orange (#FF6B00) for readable text on light
      backgrounds: "strong" for large headings, "ink" for normal-size text. */
   --color-brand-orange-strong: #E85D00;
-  --color-brand-orange-ink: #B84A00;
+  --color-brand-orange-ink: var(--brand-orange-ink, #B84A00);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -207,6 +207,16 @@ canvas {
   background-clip: text;
 }
 
+/* Moving highlight in the hero headline */
+.animate-text-shimmer {
+  animation: text-shimmer 6s linear infinite;
+}
+
+@keyframes text-shimmer {
+  from { background-position: 200% 0%; }
+  to { background-position: -200% 0%; }
+}
+
 /* Interactive Menu Mapping */
 .menu {
   display: flex;
@@ -294,19 +304,5 @@ canvas {
   .menu__icon {
     width: 18px;
     height: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

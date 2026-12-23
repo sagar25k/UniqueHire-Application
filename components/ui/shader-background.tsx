@@ -4,7 +4,7 @@ import { runWhileVisible } from '@/lib/run-while-visible';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 const ShaderBackground = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
 
   // Vertex shader source code
@@ -144,18 +144,28 @@ const ShaderBackground = () => {
   };
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    // A new canvas for every start: cleanup below gives up the GPU context, and a
+    // canvas can never get another one. React restarts effects in development.
+    const canvas = document.createElement('canvas');
+    canvas.className = 'h-full w-full';
+    container.append(canvas);
 
     // 'alpha: true' ensures the transparent background renders transparently over DOM
     const gl = canvas.getContext('webgl', { alpha: true });
     if (!gl) {
       console.warn('WebGL not supported.');
+      canvas.remove();
       return;
     }
 
     const shaderProgram = initShaderProgram(gl, vsSource, fsSource);
-    if (!shaderProgram) return;
+    if (!shaderProgram) {
+      canvas.remove();
+      return;
+    }
 
     const positionBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
@@ -179,14 +189,8 @@ const ShaderBackground = () => {
     };
 
     const resizeCanvas = () => {
-      const parent = canvas.parentElement;
-      if (parent) {
-        canvas.width = parent.clientWidth;
-        canvas.height = parent.clientHeight;
-      } else {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
@@ -235,11 +239,12 @@ const ShaderBackground = () => {
       gl.deleteBuffer(positionBuffer);
       gl.deleteProgram(shaderProgram);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
+      canvas.remove();
     };
   }, [reduce]);
 
   return (
-    <canvas aria-hidden ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none opacity-40 z-0" />
+    <div aria-hidden ref={containerRef} className="absolute inset-0 w-full h-full pointer-events-none opacity-40 z-0" />
   );
 };
 

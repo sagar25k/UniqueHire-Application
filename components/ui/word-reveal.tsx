@@ -70,18 +70,16 @@ export function WordReveal({ text, shimmerWords = 0, className = "" }: WordRevea
             style={{ marginRight: i < words.length - 1 ? "0.25em" : 0 }}
           >
             {isShimmer ? (
-              <motion.span
-                className="inline-block bg-clip-text text-transparent"
+              <span
+                className="animate-text-shimmer inline-block bg-clip-text text-transparent"
                 style={{
                   backgroundImage:
                     "linear-gradient(110deg, #043b73 0%, #043b73 30%, #FF6B00 50%, #043b73 70%, #043b73 100%)",
                   backgroundSize: "200% 100%",
                 }}
-                animate={{ backgroundPosition: ["200% 0%", "-200% 0%"] }}
-                transition={{ duration: 6, ease: "linear", repeat: Infinity }}
               >
                 {w}
-              </motion.span>
+              </span>
             ) : (
               w
             )}

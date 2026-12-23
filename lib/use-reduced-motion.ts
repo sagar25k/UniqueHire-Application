@@ -1,22 +1,11 @@
-import { useSyncExternalStore } from 'react'
-
-const QUERY = '(prefers-reduced-motion: reduce)'
-
-function subscribe(onChange: () => void) {
-  const mq = window.matchMedia(QUERY)
-  mq.addEventListener('change', onChange)
-  return () => mq.removeEventListener('change', onChange)
-}
-
 /**
- * Hydration-safe replacement for framer-motion's hook of the same name.
- * That one returns the real preference on the very first client render, so any
- * component that branches its markup on it mismatches the prerendered HTML.
+ * Whether components should hold their animations still.
+ *
+ * Always false: UniqueHire wants its animations shown to every visitor. Windows
+ * reports "reduce motion" whenever its "Animation effects" setting is off, which
+ * used to freeze the site on those PCs. To respect that preference again, return
+ * the `(prefers-reduced-motion: reduce)` media query from here.
  */
 export function useReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(QUERY).matches,
-    () => false,
-  )
+  return false
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { Loop } from "@/components/ui/loop"
 import { motion } from "framer-motion"
 
 const partners = [
@@ -50,20 +51,12 @@ export function PartnersSection() {
 
         {/* Scrolling Track — tilted into 3D for depth */}
         <div className="flex overflow-hidden [perspective:1200px]">
-          <motion.div
+          <Loop
             className="flex gap-8 items-center w-max pr-8 [transform-style:preserve-3d]"
-            style={{ rotateX: 14 }}
-            animate={{
-              x: ["0%", "-50%"],
-            }}
-            transition={{
-              x: {
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 30,
-                ease: "linear",
-              },
-            }}
+            x={["0%", "-50%"]}
+            rotateX={[14, 14]}
+            duration={30}
+            ease="linear"
           >
             {/* Two identical copies; animating to -50% loops seamlessly */}
             {[...partners, ...partners].map((partner, index) => (
@@ -84,7 +77,7 @@ export function PartnersSection() {
                 </div>
               </div>
             ))}
-          </motion.div>
+          </Loop>
         </div>
       </div>
 

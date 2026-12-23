@@ -1,0 +1,20 @@
+/* Plain CSS, so the loader shows and moves before any JavaScript has loaded. */
+.screen { transition: opacity 0.4s ease-in-out; }
+.leaving { opacity: 0; pointer-events: none; }
+.logoIn { animation: logo-in 0.5s ease-out backwards; }
+.breathe { animation: breathe 2s ease-in-out infinite; }
+.glow { animation: glow 1.5s ease-in-out infinite; }
+.tagline { animation: tagline 0.5s ease-out 0.4s backwards; }
+.track { animation: appear 0.3s ease-out 0.5s backwards; }
+.bar { animation: slide 1s ease-in-out infinite; }
+.orbit { animation: orbit 8s linear infinite; }
+.dot { animation: dot 1.5s ease-in-out infinite; }
+
+@keyframes logo-in { from { transform: scale(0.5); opacity: 0; } }
+@keyframes breathe { 50% { transform: scale(1.05); } }
+@keyframes glow { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.6; } }
+@keyframes tagline { from { transform: translateY(10px); opacity: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes dot { 50% { transform: scale(1.5); } }

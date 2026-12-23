@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { ArrowRight, Mail, Phone } from "lucide-react"
+import { Loop } from "@/components/ui/loop"
 import { MagneticButton } from "@/components/ui/magnetic-button"
 import { contactEmail, contactPhone, telHref } from "@/lib/site"
 
@@ -23,24 +24,24 @@ export function CTASection() {
       </div>
 
       {/* Floating elements */}
-      <motion.div
-        animate={{ y: [-20, 20, -20] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      <Loop
+        y={[-20, 20, -20]}
+        duration={6}
         className="absolute left-10 top-10 h-20 w-20 rounded-full bg-white/10"
       />
-      <motion.div
-        animate={{ y: [20, -20, 20] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      <Loop
+        y={[20, -20, 20]}
+        duration={5}
         className="absolute right-20 top-20 h-16 w-16 rounded-full bg-[#FF6B00]/30"
       />
-      <motion.div
-        animate={{ y: [-15, 15, -15] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      <Loop
+        y={[-15, 15, -15]}
+        duration={4}
         className="absolute bottom-20 left-1/4 h-12 w-12 rounded-full bg-white/10"
       />
-      <motion.div
-        animate={{ y: [15, -15, 15] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+      <Loop
+        y={[15, -15, 15]}
+        duration={7}
         className="absolute right-1/4 bottom-10 h-24 w-24 rounded-full bg-[#FF6B00]/20"
       />
 

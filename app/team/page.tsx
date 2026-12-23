@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { Loop } from "@/components/ui/loop"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ScrollToTop } from "@/components/scroll-to-top"
@@ -94,12 +95,9 @@ export default function TeamPage() {
             {/* central connector line (desktop) with flowing pulse */}
             <div aria-hidden className="absolute left-1/2 top-0 bottom-0 hidden w-[2px] -translate-x-1/2 lg:block">
               <div className="absolute inset-0 bg-gradient-to-b from-[#043b73]/30 via-[#FF6B00]/30 to-[#043b73]/30" />
-              <motion.div
-                className="absolute left-0 h-28 w-full bg-gradient-to-b from-transparent via-[#FF6B00] to-transparent"
-                initial={{ top: "-15%" }}
-                animate={{ top: ["-15%", "115%"] }}
-                transition={{ duration: 5, ease: "linear", repeat: Infinity }}
-              />
+              <Loop className="absolute inset-0" y={["-15%", "115%"]} duration={5} ease="linear">
+                <div className="h-28 w-full bg-gradient-to-b from-transparent via-[#FF6B00] to-transparent" />
+              </Loop>
             </div>
 
             <div className="space-y-16 lg:space-y-24">

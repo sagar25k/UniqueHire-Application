@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
-import { MotionProvider } from '@/components/motion-provider'
 import { ConstellationBackground } from '@/components/ui/constellation-background'
 import ClickSpark from '@/components/ui/ClickSpark'
 import { siteUrl } from '@/lib/site'
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
   keywords: ['IT Consulting', 'Staffing Solutions', 'Digital Transformation', 'Product Development', 'Infrastructure Services'],
   authors: [{ name: 'UniqueHire' }],
   icons: {
-    icon: '/images/uh-logo.png',
+    icon: '/images/favicon.png',
   },
   openGraph: {
     title: 'UniqueHire',
@@ -64,7 +63,7 @@ export default function RootLayout({
         <ThemeProvider defaultTheme="light" enableSystem>
           <ConstellationBackground />
           <ClickSpark sparkColor="#FF6B00" sparkSize={10} sparkRadius={15} sparkCount={8} duration={400} />
-          <MotionProvider>{children}</MotionProvider>
+          {children}
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

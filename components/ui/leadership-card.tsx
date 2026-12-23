@@ -8,6 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion"
+import { Loop } from "@/components/ui/loop"
 import { useReducedMotion } from "@/lib/use-reduced-motion"
 import { Linkedin, Mail, Check, ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -45,7 +46,6 @@ export function LeadershipCard({
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const [copied, setCopied] = useState(false)
-  const [hovered, setHovered] = useState(false)
 
   const px = useMotionValue(0.5)
   const py = useMotionValue(0.5)
@@ -61,7 +61,7 @@ export function LeadershipCard({
     px.set((e.clientX - r.left) / r.width)
     py.set((e.clientY - r.top) / r.height)
   }
-  const onLeave = () => { setHovered(false); px.set(0.5); py.set(0.5) }
+  const onLeave = () => { px.set(0.5); py.set(0.5) }
 
   const copyEmail = async () => {
     try {
@@ -90,7 +90,6 @@ export function LeadershipCard({
         <motion.div
           ref={ref}
           onMouseMove={onMove}
-          onMouseEnter={() => setHovered(true)}
           onMouseLeave={onLeave}
           style={{ rotateX: reduce ? 0 : rotateX, rotateY: reduce ? 0 : rotateY, transformPerspective: 1200 }}
           whileHover={reduce ? undefined : { scale: 1.02 }}
@@ -99,12 +98,13 @@ export function LeadershipCard({
         >
           {/* thicker gradient border */}
           <div className="relative overflow-hidden rounded-[26px] p-[4px]">
-            <motion.div
+            <Loop
               aria-hidden
               className="absolute -inset-[45%]"
               style={{ background: `conic-gradient(from 0deg, transparent, ${a.hex}, rgba(${a.rgb},0.2), ${a.hex}, transparent 55%)` }}
-              animate={reduce ? {} : { rotate: 360 }}
-              transition={reduce ? {} : { duration: hovered ? 5 : 13, ease: "linear", repeat: Infinity }}
+              rotate={[0, 360]}
+              duration={13}
+              ease="linear"
             />
             <div className="relative overflow-hidden rounded-[22px] bg-neutral-900">
               <div className="relative aspect-[4/5] w-full">
