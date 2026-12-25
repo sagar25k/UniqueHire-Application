@@ -87,11 +87,7 @@ export default function HTDPage() {
       <Navbar />
       <main className="min-h-screen pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#FF6B00]/10 via-background to-[#043b73]/5 py-24">
-          <div className="absolute inset-0 opacity-30">
-            <div className="absolute top-20 right-10 h-72 w-72 rounded-full bg-[#FF6B00]/20 blur-3xl" />
-            <div className="absolute bottom-20 left-10 h-72 w-72 rounded-full bg-[#043b73]/20 blur-3xl" />
-          </div>
+        <section className="relative overflow-hidden py-24">
           <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -99,7 +95,7 @@ export default function HTDPage() {
               transition={{ duration: 0.6 }}
               className="max-w-3xl"
             >
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#FF6B00]/10 px-4 py-2">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#fff0e6] px-4 py-2">
                 <GraduationCap className="h-5 w-5 text-[#FF6B00]" />
                 <span className="text-sm font-medium text-brand-orange-ink">Hire Train Deploy</span>
               </div>
@@ -200,7 +196,7 @@ export default function HTDPage() {
         </section>
 
         {/* Why Choose Section */}
-        <section className="py-24 bg-muted/30">
+        <section className="py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -223,9 +219,9 @@ export default function HTDPage() {
                   transition={{ delay: index * 0.1 }}
                   className="group relative overflow-hidden rounded-2xl border bg-card p-8 transition-all hover:shadow-xl hover:border-[#FF6B00]/30"
                 >
-                  <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#FF6B00]/5 transition-transform group-hover:scale-150" />
+                  <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#fff8f2] transition-transform group-hover:scale-150" />
                   <div className="relative">
-                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FF6B00]/10">
+                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fff0e6]">
                       <benefit.icon className="h-7 w-7 text-[#FF6B00]" />
                     </div>
                     <h3 className="text-xl font-semibold mb-3">{benefit.title}</h3>
@@ -264,7 +260,7 @@ export default function HTDPage() {
                 className="rounded-2xl border bg-card p-8"
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#043b73]/10">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e6ebf1]">
                     <Code className="h-6 w-6 text-[#043b73]" />
                   </div>
                   <h3 className="text-xl font-semibold">Technical Skills</h3>
@@ -287,7 +283,7 @@ export default function HTDPage() {
                 className="rounded-2xl border bg-card p-8"
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FF6B00]/10">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff0e6]">
                     <MessageSquare className="h-6 w-6 text-[#FF6B00]" />
                   </div>
                   <h3 className="text-xl font-semibold">Soft Skills</h3>

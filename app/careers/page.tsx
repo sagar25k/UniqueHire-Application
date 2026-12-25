@@ -1,7 +1,6 @@
 "use client"
 
 import { motion } from "framer-motion"
-import dynamic from "next/dynamic"
 import Link from "next/link"
 import {
   MapPin,
@@ -24,12 +23,6 @@ import { TiltCard } from "@/components/ui/tilt-card"
 import { JobRailCard } from "@/components/ui/job-rail-card"
 import { jobs } from "@/lib/jobs"
 
-// WebGL hero background — load after hydration so it never blocks the
-// initial paint / navigation. Visual is unchanged; it fades in a beat later.
-const ShaderBackground = dynamic(() => import("@/components/ui/shader-background"), {
-  ssr: false,
-  loading: () => null,
-})
 
 const benefits = [
   {
@@ -70,8 +63,7 @@ export default function CareersPage() {
       <Navbar />
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-background via-background to-secondary/30 pt-32 pb-20">
-          <ShaderBackground />
+        <section className="relative overflow-hidden pt-32 pb-20">
           <div className="relative z-10 mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -143,7 +135,7 @@ export default function CareersPage() {
                   <TiltCard accent={index % 2 === 0 ? "blue" : "orange"} className="h-full">
                     <div
                       className={`flex h-14 w-14 items-center justify-center rounded-xl border border-white/60 ${
-                        index % 2 === 0 ? "bg-[#043b73]/10" : "bg-[#FF6B00]/10"
+                        index % 2 === 0 ? "bg-[#e6ebf1]" : "bg-[#fff0e6]"
                       }`}
                     >
                       <benefit.icon
@@ -162,7 +154,7 @@ export default function CareersPage() {
         </section>
 
         {/* Culture */}
-        <section className="bg-secondary/30 py-20 lg:py-28">
+        <section className="py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
               <motion.div
@@ -170,6 +162,7 @@ export default function CareersPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
+                className="soft-glow"
               >
                 <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                   Our Culture
@@ -210,17 +203,17 @@ export default function CareersPage() {
                 className="grid grid-cols-2 gap-4"
               >
                 <div className="space-y-4">
-                  <div className="aspect-square rounded-2xl bg-gradient-to-br from-[#043b73] to-[#043b73]/60 p-6 text-white">
+                  <div className="aspect-square rounded-2xl bg-gradient-to-br from-[#043b73] to-[#366296] p-6 text-white">
                     <p className="text-4xl font-bold">500+</p>
                     <p className="mt-2 text-sm opacity-90">Team Members</p>
                   </div>
-                  <div className="aspect-[3/2] rounded-2xl bg-gradient-to-br from-[#FF6B00]/20 to-[#FF6B00]/5 p-6">
+                  <div className="aspect-[3/2] rounded-2xl bg-gradient-to-br from-[#ffe1cc] to-[#fff8f2] p-6">
                     <p className="text-2xl font-bold text-brand-orange-strong">4.5/5</p>
                     <p className="mt-2 text-sm text-muted-foreground">Employee Rating</p>
                   </div>
                 </div>
                 <div className="space-y-4 pt-8">
-                  <div className="aspect-[3/2] rounded-2xl bg-gradient-to-br from-[#043b73]/20 to-[#043b73]/5 p-6">
+                  <div className="aspect-[3/2] rounded-2xl bg-gradient-to-br from-[#cdd8e3] to-[#f2f5f8] p-6">
                     <p className="text-2xl font-bold text-[#043b73]">95%</p>
                     <p className="mt-2 text-sm text-muted-foreground">Retention Rate</p>
                   </div>

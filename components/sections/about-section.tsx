@@ -1,202 +1,100 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useEffect, useRef, useState, type RefObject } from "react"
+import { motion, useInView, useMotionValue, useTransform, type MotionValue } from "framer-motion"
 import Link from "next/link"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
-import { Loop } from "@/components/ui/loop"
-import { Button } from "@/components/ui/button"
+import { ArrowRight } from "lucide-react"
+import { mountScene } from "@/lib/mount-scene"
 
-const highlights = [
-  "Digital Transformation Experts",
-  "Global Talent Network",
-  "AI-Driven Solutions",
-  "Agile Methodologies",
+/** Printed on the ribbon (ribbon-scene.ts). */
+const strengths = ["Digital Transformation Experts", "Global Talent Network", "AI-Driven Solutions", "Agile Methodologies"]
+const text = [
+  "UniqueHire is a digital transformation IT consulting & services company established in 2014 by recruitment leaders with strong corporate and consulting experience.",
+  "We help organizations build strong teams, scale globally, and compete in modern markets through technology and talent solutions.",
 ]
 
-// continuous confetti — paper pieces falling from the top.
-// shape: "paper" (rect) | "ribbon" (tall thin) | "dot" | "tri" (triangle)
-const CONFETTI_COLORS = ["#043b73", "#FF6B00", "#3b82f6", "#fdba74", "#93c5fd", "#ffffff"]
-const confetti = Array.from({ length: 18 }, (_, i) => {
-  const shapes = ["paper", "ribbon", "dot", "tri"] as const
-  return {
-    left: (i * 37) % 100,                 // spread across width, deterministic
-    shape: shapes[i % shapes.length],
-    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-    duration: 3.6 + (i % 5) * 0.6,        // 3.6 - 6.0s
-    delay: (i % 13) * 0.45,               // staggered start
-    drift: (i % 2 === 0 ? 1 : -1) * (8 + (i % 4) * 6), // horizontal sway px
-    spin: i % 2 === 0 ? 360 : -360,
-  }
-})
-
-function confettiClass(shape: string) {
-  switch (shape) {
-    case "ribbon":
-      return "h-4 w-1 rounded-sm"
-    case "dot":
-      return "h-1.5 w-1.5 rounded-full"
-    case "tri":
-      return "h-2.5 w-2.5 [clip-path:polygon(50%_0,100%_100%,0_100%)]"
-    default:
-      return "h-2.5 w-1.5 rounded-[1px]" // paper
-  }
+function Word({ children, from, to, lit }: { children: string; from: number; to: number; lit: MotionValue<number> }) {
+  const opacity = useTransform(lit, [from, to], [0.22, 1])
+  return <motion.span style={{ opacity }}>{children} </motion.span>
 }
 
-export function AboutSection() {
+/** 0 when the top of `ref` enters the lower part of the window, 1 when it is a little above the middle. */
+function useLit(ref: RefObject<HTMLElement | null>) {
+  const lit = useMotionValue(0)
+  useEffect(() => {
+    const read = () => {
+      if (ref.current) lit.set(Math.max(0, Math.min(1, (window.innerHeight * 0.88 - ref.current.getBoundingClientRect().top) / (window.innerHeight * 0.42))))
+    }
+    read()
+    window.addEventListener("scroll", read, { passive: true })
+    window.addEventListener("resize", read)
+    return () => {
+      window.removeEventListener("scroll", read)
+      window.removeEventListener("resize", read)
+    }
+  }, [ref, lit])
+  return lit
+}
+
+/** The words light up one after the other as the page scrolls. */
+function Story() {
+  const ref = useRef<HTMLDivElement>(null)
+  const lit = useLit(ref)
+  const total = text.join(" ").split(" ").length
   return (
-    <section className="relative bg-secondary/30 py-24 lg:py-32 overflow-hidden">
+    <div ref={ref} className="max-w-xl space-y-5 text-lg font-medium leading-relaxed text-[#06264a] sm:text-xl sm:leading-relaxed">
+      {text.map((part, p) => {
+        const before = p ? text[0].split(" ").length : 0
+        return <p key={p}>{part.split(" ").map((word, i) => <Word key={i} lit={lit} from={((before + i) / total) * 0.85} to={((before + i) / total) * 0.85 + 0.15}>{word}</Word>)}</p>
+      })}
+    </div>
+  )
+}
 
-      <div className="mx-auto max-w-7xl px-4 lg:px-8">
-        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          {/* Left - Image/Visual */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative"
-          >
-            <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/40 bg-gradient-to-br from-[#043b73]/10 to-[#FF6B00]/10 p-8 shadow-[0_20px_60px_-22px_rgba(4,59,115,0.4)] lg:p-12">
-              {/* Abstract shapes — gentle continuous float + rotate */}
-              <Loop
-                className="absolute left-8 top-8 h-32 w-32 rounded-2xl bg-gradient-to-br from-[#043b73] to-[#0a4f8f] opacity-90 shadow-lg"
-                y={[0, -14, 0]}
-                x={[0, 8, 0]}
-                rotate={[0, 7, 0]}
-                duration={7}
-              />
-              <Loop
-                className="absolute right-12 top-16 h-24 w-24 rounded-full bg-gradient-to-br from-[#FF6B00] to-[#ff8a33] opacity-90 shadow-lg"
-                y={[0, 12, 0]}
-                x={[0, -10, 0]}
-                duration={8.5}
-              />
-              <Loop
-                className="absolute bottom-16 left-16 h-20 w-20 rounded-xl bg-gradient-to-br from-[#3f6796] to-[#5b7fa8] shadow-md"
-                y={[0, 10, 0]}
-                rotate={[0, 10, 0]}
-                duration={9.5}
-              />
-              <Loop
-                className="absolute bottom-8 right-8 h-28 w-28 rounded-3xl bg-gradient-to-br from-[#FF6B00] to-[#ffa05c] opacity-90 shadow-lg"
-                y={[0, -12, 0]}
-                x={[0, -8, 0]}
-                rotate={[0, -8, 0]}
-                duration={7.8}
-              />
+/** A word of the page that the ribbon can pass behind and in front of. */
+const Ink = ({ children }: { children: string }) => <span data-ink className="inline-block">{children}</span>
 
-              {/* continuous confetti falling from the top */}
-              {confetti.map((c, i) => (
-                <Loop
-                  key={i}
-                  aria-hidden
-                  className={`absolute top-0 z-20 ${confettiClass(c.shape)}`}
-                  style={{ left: `${c.left}%`, background: c.color }}
-                  x={[0, c.drift, 0, -c.drift, 0]}
-                  y={[-40, 720]}
-                  rotate={[0, c.spin]}
-                  opacity={[0, 1, 1, 1, 0]}
-                  duration={c.duration}
-                  delay={c.delay}
-                  ease="linear"
-                />
-              ))}
+export function AboutSection() {
+  const section = useRef<HTMLElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const near = useInView(section, { margin: "700px", once: true })
+  // "page": the words of the page show; "ribbon": the 3D scene draws them; "plain": no 3D on this device
+  const [look, setLook] = useState<"page" | "ribbon" | "plain">("page")
+  useEffect(() => {
+    const el = section.current
+    if (!near || !el || !box.current) return
+    return mountScene(box.current, async (canvas) => (await import("@/components/ui/ribbon-scene")).startRibbon(canvas, el, strengths), {
+      ready: () => setLook("ribbon"),
+      failed: () => setLook("plain"),
+    })
+  }, [near])
+  const ink = look === "ribbon" ? "opacity-0" : ""
 
-              {/* Center glass card with glossy shine + glow pulse */}
-              <div className="relative z-10 flex h-full items-center justify-center">
-                {/* compositor-friendly glow: two blurred layers cross-fading (opacity only) */}
-                <Loop
-                  aria-hidden
-                  className="pointer-events-none absolute h-44 w-60 rounded-full bg-[#043b73]/40 blur-3xl"
-                  opacity={[0.5, 0.15, 0.5]}
-                  duration={4}
-                />
-                <Loop
-                  aria-hidden
-                  className="pointer-events-none absolute h-44 w-60 rounded-full bg-[#FF6B00]/40 blur-3xl"
-                  opacity={[0.15, 0.5, 0.15]}
-                  duration={4}
-                />
-                <div
-                  className="relative overflow-hidden rounded-2xl border border-white/70 bg-white/70 p-8 text-center shadow-xl backdrop-blur-md"
-                >
-                  {/* glossy top sheen */}
-                  <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
-                  <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/55 to-transparent" />
-                  {/* sweeping shine */}
-                  <Loop
-                    aria-hidden
-                    className="pointer-events-none absolute top-0 h-full w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/55 to-transparent"
-                    x={["-200%", "400%"]}
-                    duration={2.2}
-                    pause={2.5}
-                  />
-                  <p className="relative text-6xl font-black text-[#043b73]">10+</p>
-                  <p className="relative mt-2 text-lg font-semibold text-muted-foreground">
-                    Years of Excellence
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right - Content */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
-              About Us
-            </span>
-            <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl text-balance">
-              Building the Future of{" "}
-              <span className="text-[#043b73]">Digital Excellence</span>
-            </h2>
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              UniqueHire is a digital transformation IT consulting & services company established in 2014 by recruitment leaders with strong corporate and consulting experience.
-            </p>
-            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-              We help organizations build strong teams, scale globally, and compete in modern markets through technology and talent solutions.
-            </p>
-
-            {/* Highlights */}
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {highlights.map((item, index) => (
-                <motion.div
-                  key={item}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: index * 0.1 }}
-                  className="flex items-center gap-3"
-                >
-                  <CheckCircle2 className="h-5 w-5 text-[#043b73]" />
-                  <span className="font-medium">{item}</span>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="mt-10"
-            >
-              <Button
-                  asChild
-                  size="lg"
-                  className="group bg-[#043b73] text-white hover:bg-[#043b73]/90"
-                >
-                <Link href="/about">
-                  Learn More About Us
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-            </motion.div>
-          </motion.div>
+  return (
+    <section data-nav="About Us" ref={section} className="relative overflow-clip pb-28 pt-32 text-[#06264a] lg:pb-40 lg:pt-44">
+      {/* the coloured floor fades to white here, so the type and the ribbon stand alone */}
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent,rgb(255_255_255/0.94)_12%,rgb(255_255_255/0.94)_88%,transparent)]" />
+      <div ref={box} aria-hidden className="pointer-events-none absolute inset-0" />
+      <div className="relative mx-auto max-w-[1500px] px-6 sm:px-10 lg:px-16">
+        <p className="font-semibold text-brand-orange-ink sm:text-lg">About Us</p>
+        <h2 className={`mt-3 text-[clamp(2.7rem,14vw,7.5rem)] font-extrabold leading-[0.98] tracking-[-0.055em] lg:text-[clamp(6rem,9.6vw,9.6rem)] ${ink}`}>
+          <span className="block"><Ink>Building</Ink> <Ink>the</Ink></span>
+          <span className="block lg:text-center"><Ink>Future</Ink> <Ink>of</Ink> <br className="lg:hidden" /><Ink>Digital</Ink></span>
+          <span className="block lg:text-right"><Ink>Excellence</Ink></span>
+        </h2>
+        <div className="mt-32 grid items-center gap-x-16 gap-y-20 sm:mt-40 lg:mt-36 lg:grid-cols-[1fr_1.05fr]">
+          <div className="text-center lg:order-last">
+            <p className={`text-[clamp(10rem,46vw,20rem)] font-extrabold leading-[0.95] tracking-[-0.07em] lg:text-[clamp(16rem,25vw,24rem)] ${ink}`}><Ink>10+</Ink></p>
+            <p className="mt-10 text-2xl font-extrabold tracking-[-0.03em] sm:text-4xl lg:mt-14">Years of Excellence</p>
+          </div>
+          <div>
+            <Story />
+            <ul className={look === "plain" ? "mt-6 list-disc space-y-1 pl-5 text-lg font-bold" : "sr-only"}>{strengths.map((s) => <li key={s}>{s}</li>)}</ul>
+            <Link href="/about" className="group mt-9 inline-flex min-h-14 items-center gap-4 rounded-full bg-[#06264a] py-2 pl-7 pr-2 text-lg font-bold text-white outline-offset-4 transition-colors duration-300 hover:bg-[#1466d8]">
+              Learn More About Us
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-[#ff7a1a] text-[#06264a] transition-transform duration-500 group-hover:-rotate-45"><ArrowRight className="h-5 w-5" /></span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

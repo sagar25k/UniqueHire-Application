@@ -74,7 +74,7 @@ export default function TermsPage() {
           </h1>
           <p className="mt-4 text-muted-foreground">Last updated: June 2026</p>
 
-          <div className="mt-12 space-y-10">
+          <div className="soft-glow mt-12 space-y-10">
             {sections.map((s) => (
               <section key={s.heading}>
                 <h2 className="text-xl font-semibold">{s.heading}</h2>

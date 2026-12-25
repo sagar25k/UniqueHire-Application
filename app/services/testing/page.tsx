@@ -67,11 +67,7 @@ export default function TestingPage() {
       <Navbar />
       <main className="min-h-screen pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#FF6B00]/10 via-background to-[#043b73]/5 py-24">
-          <div className="absolute inset-0 opacity-30">
-            <div className="absolute top-20 right-10 h-72 w-72 rounded-full bg-[#FF6B00]/20 blur-3xl" />
-            <div className="absolute bottom-20 left-10 h-72 w-72 rounded-full bg-[#043b73]/20 blur-3xl" />
-          </div>
+        <section className="relative overflow-hidden py-24">
           <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -79,7 +75,7 @@ export default function TestingPage() {
               transition={{ duration: 0.6 }}
               className="max-w-3xl"
             >
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#FF6B00]/10 px-4 py-2">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#fff0e6] px-4 py-2">
                 <TestTube className="h-5 w-5 text-[#FF6B00]" />
                 <span className="text-sm font-medium text-brand-orange-ink">Testing Services</span>
               </div>
@@ -134,6 +130,7 @@ export default function TestingPage() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
+                className="soft-glow"
               >
                 <h2 className="text-3xl font-bold sm:text-4xl mb-6">
                   Quality Engineering <span className="text-[#043b73]">Expertise</span>
@@ -165,7 +162,7 @@ export default function TestingPage() {
                     whileHover={{ y: -4 }}
                     className="rounded-2xl border bg-card p-5 text-center transition-all hover:shadow-lg hover:border-[#043b73]/30"
                   >
-                    <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#043b73]/10">
+                    <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e6ebf1]">
                       <item.icon className="h-6 w-6 text-[#043b73]" />
                     </div>
                     <p className="font-semibold text-sm">{item.title}</p>
@@ -177,7 +174,7 @@ export default function TestingPage() {
         </section>
 
         {/* Services Section */}
-        <section className="py-24 bg-muted/30">
+        <section className="py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -201,7 +198,7 @@ export default function TestingPage() {
                   whileHover={{ scale: 1.02 }}
                   className="group relative overflow-hidden rounded-2xl border bg-card p-6 transition-all hover:shadow-xl hover:border-[#FF6B00]/30"
                 >
-                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-[#FF6B00]/5 transition-transform group-hover:scale-150" />
+                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-[#fff8f2] transition-transform group-hover:scale-150" />
                   <div className="relative flex items-center gap-4">
                     <div className="flex-shrink-0">
                       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF6B00] to-[#FF6B00]/70 text-white shadow-lg">
@@ -238,7 +235,7 @@ export default function TestingPage() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="rounded-full border-2 border-[#043b73]/20 bg-[#043b73]/5 px-8 py-4 text-lg font-semibold text-[#043b73] transition-all hover:bg-[#043b73] hover:text-white hover:border-[#043b73]"
+                  className="rounded-full border-2 border-[#043b73]/20 bg-[#f2f5f8] px-8 py-4 text-lg font-semibold text-[#043b73] transition-all hover:bg-[#043b73] hover:text-white hover:border-[#043b73]"
                 >
                   {domain}
                 </motion.div>

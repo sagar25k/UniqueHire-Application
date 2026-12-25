@@ -8,7 +8,7 @@ import { contactEmail, contactPhone, telHref } from "@/lib/site"
 
 export function CTASection() {
   return (
-    <section className="relative overflow-hidden py-24 lg:py-32">
+    <section data-nav="Let’s Work Together" className="relative overflow-hidden py-24 lg:py-32">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#043b73] to-[#043b73]/80" />
       

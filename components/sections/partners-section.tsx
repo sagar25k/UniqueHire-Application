@@ -21,7 +21,7 @@ const partners = [
 
 export function PartnersSection() {
   return (
-    <section className="py-16 md:py-24 overflow-hidden bg-muted/30">
+    <section data-nav="Trusted Partners" className="py-16 md:py-24 overflow-hidden bg-muted/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div

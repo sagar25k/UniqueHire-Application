@@ -27,8 +27,8 @@ export interface LeadershipCardProps {
 }
 
 const ACCENT = {
-  blue: { hex: "#043b73", rgb: "4, 59, 115", text: "text-[#043b73]", chip: "bg-[#043b73]/10 text-[#043b73]" },
-  orange: { hex: "#FF6B00", rgb: "255, 107, 0", text: "text-brand-orange-ink", chip: "bg-[#FF6B00]/10 text-brand-orange-ink" },
+  blue: { hex: "#043b73", rgb: "4, 59, 115", text: "text-[#043b73]", chip: "bg-[#e6ebf1] text-[#043b73]" },
+  orange: { hex: "#FF6B00", rgb: "255, 107, 0", text: "text-brand-orange-ink", chip: "bg-[#fff0e6] text-brand-orange-ink" },
 } as const
 
 export function LeadershipCard({
@@ -133,7 +133,7 @@ export function LeadershipCard({
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.7, delay: 0.12, ease: [0.21, 0.47, 0.32, 0.98] }}
-        className={cn("lg:[direction:ltr]", reverse ? "lg:text-right" : "lg:text-left")}
+        className={cn("soft-glow lg:[direction:ltr]", reverse ? "lg:text-right" : "lg:text-left")}
       >
         <span className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide", a.chip)}>
           Leadership
@@ -155,11 +155,11 @@ export function LeadershipCard({
               <Linkedin className="h-4 w-4" /> Connect <ArrowUpRight className="h-4 w-4 opacity-70" />
             </a>
           )}
-          <button
+          <button suppressHydrationWarning
             type="button"
             onClick={copyEmail}
             aria-label={copied ? "Copied" : `Email address for ${name}: copy to clipboard`}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-black/10 bg-white/70 px-5 text-sm font-semibold text-foreground/80 backdrop-blur-sm transition-colors hover:bg-white"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-black/10 bg-white px-5 text-sm font-semibold text-foreground/80 transition-colors hover:bg-white"
           >
             {copied ? <Check className="h-4 w-4 text-green-600" /> : <Mail className="h-4 w-4" />}
             {copied ? "Copied" : "Email"}

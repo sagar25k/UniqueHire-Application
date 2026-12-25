@@ -91,10 +91,10 @@ export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTim
             className="absolute w-24 h-24 rounded-full border border-[#FF6B00]/30 animate-ping opacity-50"
             style={{ animationDelay: "0.5s" }}
           />
-          <div className="w-8 h-8 rounded-full bg-background backdrop-blur-md shadow-sm" />
+          <div className="w-8 h-8 rounded-full bg-background shadow-sm" />
         </div>
 
-        <div aria-hidden className="absolute w-96 h-96 rounded-full border border-border/60" />
+        <div aria-hidden className="absolute w-96 h-96 rounded-full border border-[#043b73]/20 bg-white/80" />
 
         {timelineData.map((item, index) => {
           const radian = (((baseAngle(index) + rotationAngle) % 360) * Math.PI) / 180;
@@ -126,7 +126,7 @@ export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTim
                 }}
               />
 
-              <button
+              <button suppressHydrationWarning
                 type="button"
                 aria-expanded={isExpanded}
                 onClick={() => toggleItem(item.id, index)}
@@ -137,7 +137,7 @@ export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTim
                     isExpanded
                       ? "scale-150 border-[#043b73] bg-[#043b73] text-white shadow-lg shadow-[#043b73]/20"
                       : isRelated
-                        ? "animate-pulse border-[#FF6B00] bg-[#043b73]/10 text-[#043b73]"
+                        ? "animate-pulse border-[#FF6B00] bg-[#e6ebf1] text-[#043b73]"
                         : "border-border bg-card text-foreground hover:border-[#043b73]/50"
                   }`}
                 >
@@ -153,7 +153,7 @@ export default function RadialOrbitalTimeline({ timelineData }: RadialOrbitalTim
               </button>
 
               {isExpanded && (
-                <Card className="absolute top-20 left-1/2 -translate-x-1/2 w-72 bg-card/95 backdrop-blur-lg border border-[#043b73]/20 shadow-xl shadow-black/5 overflow-visible z-50">
+                <Card className="absolute top-20 left-1/2 -translate-x-1/2 w-72 bg-card border border-[#043b73]/20 shadow-xl shadow-black/5 overflow-visible z-50">
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-px h-3 bg-[#043b73]/50" />
                   <CardHeader className="pb-2 text-center">
                     <CardTitle className="text-lg mt-2 text-[#043b73]">{item.title}</CardTitle>

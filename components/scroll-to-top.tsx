@@ -10,11 +10,9 @@ export function ScrollToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
-      }
+      // the footer has its own button
+      const footer = document.querySelector("footer")
+      setIsVisible(window.scrollY > 300 && (!footer || footer.getBoundingClientRect().top > window.innerHeight - 90))
     }
 
     toggleVisibility()

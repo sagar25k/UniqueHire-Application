@@ -120,11 +120,7 @@ export default function GCCsPage() {
       <Navbar />
       <main className="min-h-screen pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#043b73]/10 via-background to-[#FF6B00]/5 py-24">
-          <div className="absolute inset-0 opacity-30">
-            <div className="absolute top-20 left-10 h-72 w-72 rounded-full bg-[#043b73]/20 blur-3xl" />
-            <div className="absolute bottom-20 right-10 h-72 w-72 rounded-full bg-[#FF6B00]/20 blur-3xl" />
-          </div>
+        <section className="relative overflow-hidden py-24">
           <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -132,7 +128,7 @@ export default function GCCsPage() {
               transition={{ duration: 0.6 }}
               className="max-w-3xl"
             >
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#043b73]/10 px-4 py-2">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#e6ebf1] px-4 py-2">
                 <Globe className="h-5 w-5 text-[#043b73]" />
                 <span className="text-sm font-medium text-[#043b73]">Global Capability Centers</span>
               </div>
@@ -205,7 +201,7 @@ export default function GCCsPage() {
         </section>
 
         {/* Offerings Section */}
-        <section className="py-24 bg-muted/30">
+        <section className="py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -269,7 +265,7 @@ export default function GCCsPage() {
               </h2>
             </motion.div>
 
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <div className="soft-glow grid gap-8 md:grid-cols-2 lg:grid-cols-4">
               {whyUs.map((item, index) => (
                 <motion.div
                   key={item.title}
@@ -279,7 +275,7 @@ export default function GCCsPage() {
                   transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#043b73]/10">
+                  <div className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#e6ebf1]">
                     <item.icon className="h-8 w-8 text-[#043b73]" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
@@ -291,7 +287,7 @@ export default function GCCsPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-24 bg-gradient-to-br from-[#043b73] to-[#043b73]/80">
+        <section className="py-24 bg-gradient-to-br from-[#043b73] to-[#366296]">
           <div className="mx-auto max-w-4xl px-4 text-center lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

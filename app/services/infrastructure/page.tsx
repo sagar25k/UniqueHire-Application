@@ -68,11 +68,7 @@ export default function InfrastructurePage() {
       <Navbar />
       <main className="min-h-screen pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#043b73]/10 via-background to-[#FF6B00]/5 py-24">
-          <div className="absolute inset-0 opacity-30">
-            <div className="absolute top-20 left-10 h-72 w-72 rounded-full bg-[#043b73]/20 blur-3xl" />
-            <div className="absolute bottom-20 right-10 h-72 w-72 rounded-full bg-[#FF6B00]/20 blur-3xl" />
-          </div>
+        <section className="relative overflow-hidden py-24">
           <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -80,7 +76,7 @@ export default function InfrastructurePage() {
               transition={{ duration: 0.6 }}
               className="max-w-3xl"
             >
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#043b73]/10 px-4 py-2">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#e6ebf1] px-4 py-2">
                 <Server className="h-5 w-5 text-[#043b73]" />
                 <span className="text-sm font-medium text-[#043b73]">Infrastructure Services</span>
               </div>
@@ -136,7 +132,7 @@ export default function InfrastructurePage() {
                   whileHover={{ y: -4 }}
                   className="group relative overflow-hidden rounded-2xl border bg-card p-6 transition-all hover:shadow-xl hover:border-[#043b73]/30"
                 >
-                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-[#043b73]/5 transition-transform group-hover:scale-150" />
+                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-[#f2f5f8] transition-transform group-hover:scale-150" />
                   <div className="relative">
                     <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#043b73] to-[#043b73]/70 text-white shadow-lg">
                       <service.icon className="h-7 w-7" />
@@ -151,7 +147,7 @@ export default function InfrastructurePage() {
         </section>
 
         {/* Benefits Section */}
-        <section className="py-24 bg-muted/30">
+        <section className="py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -167,7 +163,7 @@ export default function InfrastructurePage() {
               </p>
             </motion.div>
 
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <div className="soft-glow grid gap-8 md:grid-cols-2 lg:grid-cols-4">
               {benefits.map((benefit, index) => (
                 <motion.div
                   key={benefit.title}
@@ -177,7 +173,7 @@ export default function InfrastructurePage() {
                   transition={{ delay: index * 0.1 }}
                   className="text-center"
                 >
-                  <div className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#FF6B00]/10">
+                  <div className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#fff0e6]">
                     <benefit.icon className="h-8 w-8 text-[#FF6B00]" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{benefit.title}</h3>
@@ -196,6 +192,7 @@ export default function InfrastructurePage() {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
+                className="soft-glow"
               >
                 <h2 className="text-3xl font-bold sm:text-4xl mb-6">
                   Your Dedicated <span className="text-[#043b73]">Technology Partner</span>
@@ -228,7 +225,7 @@ export default function InfrastructurePage() {
                 viewport={{ once: true }}
                 className="relative"
               >
-                <div className="rounded-3xl bg-gradient-to-br from-[#043b73] to-[#043b73]/80 p-8 text-white">
+                <div className="rounded-3xl bg-gradient-to-br from-[#043b73] to-[#366296] p-8 text-white">
                   <Server className="h-16 w-16 mb-6 opacity-80" />
                   <h3 className="text-2xl font-bold mb-4">Seamless Infrastructure Management</h3>
                   <p className="text-white/90 leading-relaxed">
