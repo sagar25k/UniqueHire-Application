@@ -13,7 +13,6 @@ import { StatsSection } from "@/components/sections/stats-section"
 import { IndustriesSection } from "@/components/sections/industries-section"
 import { WhyChooseUsSection } from "@/components/sections/why-choose-us-section"
 import { PartnersSection } from "@/components/sections/partners-section"
-import { CTASection } from "@/components/sections/cta-section"
 
 /** How long the logo stays before fading; with the fade it is gone in under 2 seconds. */
 const LOADER_MS = 1150
@@ -65,17 +64,15 @@ export default function HomePage() {
       {intro !== "done" && <LoadingScreen leaving={intro === "leaving"} />}
       <Navbar />
 
-      {/* darker small text here: it sits on coloured tiles, not on white */}
-      <main className="[--brand-orange-ink:#8f3800] [--muted-foreground:#3d4650]">
+      <main className="[--brand-orange-strong:#e85d00]">
         {/* a new key replays the hero entrance once the loader clears */}
-        <HeroSection key={intro === "loading" ? "behind-loader" : "live"} />
+        <HeroSection key={intro === "loading" ? "behind-loader" : "live"} live={intro !== "loading"} />
         <ServicesSection />
         <AboutSection />
         <StatsSection />
         <IndustriesSection />
         <WhyChooseUsSection />
         <PartnersSection />
-        <CTASection />
       </main>
 
       <Footer />

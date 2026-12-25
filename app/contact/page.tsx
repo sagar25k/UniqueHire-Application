@@ -130,7 +130,7 @@ export default function ContactPage() {
       <Navbar />
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-background via-background to-secondary/30 pt-32 pb-20">
+        <section className="relative overflow-hidden pt-32 pb-20">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -162,6 +162,7 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
+                className="soft-glow"
               >
                 <h2 className="text-2xl font-bold">Send Us a Message</h2>
                 <p className="mt-2 text-muted-foreground">
@@ -169,7 +170,7 @@ export default function ContactPage() {
                 </p>
 
                 <form onSubmit={handleSubmit} className="mt-8 space-y-6">
-                  <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                  <input suppressHydrationWarning type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div>
                       <label htmlFor="name" className="text-sm font-medium">
@@ -322,6 +323,7 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
+                className="soft-glow"
               >
                 <h2 className="text-2xl font-bold">Contact Information</h2>
                 <p className="mt-2 text-muted-foreground">
@@ -332,7 +334,7 @@ export default function ContactPage() {
                 <div className="mt-8 space-y-6">
                   <Card>
                     <CardContent className="flex items-start gap-4 p-6">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#043b73]/10">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e6ebf1]">
                         <Mail className="h-6 w-6 text-[#043b73]" />
                       </div>
                       <div>
@@ -350,7 +352,7 @@ export default function ContactPage() {
                   {contactPhone && (
                     <Card>
                       <CardContent className="flex items-start gap-4 p-6">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF6B00]/10">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff0e6]">
                           <Phone className="h-6 w-6 text-[#FF6B00]" />
                         </div>
                         <div>
@@ -368,7 +370,7 @@ export default function ContactPage() {
 
                   <Card>
                     <CardContent className="flex items-start gap-4 p-6">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#043b73]/10">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e6ebf1]">
                         <Clock className="h-6 w-6 text-[#043b73]" />
                       </div>
                       <div>
@@ -382,7 +384,7 @@ export default function ContactPage() {
 
                   <Card>
                     <CardContent className="flex items-start gap-4 p-6">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF6B00]/10">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff0e6]">
                         <Globe className="h-6 w-6 text-[#FF6B00]" />
                       </div>
                       <div>
@@ -400,7 +402,7 @@ export default function ContactPage() {
         </section>
 
         {/* Office Locations */}
-        <section className="bg-secondary/30 py-20 lg:py-28">
+        <section className="py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -430,7 +432,7 @@ export default function ContactPage() {
                     <CardContent className="p-6">
                       <div
                         className={`flex h-12 w-12 items-center justify-center rounded-xl ${
-                          index % 2 === 0 ? "bg-[#043b73]/10" : "bg-[#FF6B00]/10"
+                          index % 2 === 0 ? "bg-[#e6ebf1]" : "bg-[#fff0e6]"
                         }`}
                       >
                         <MapPin

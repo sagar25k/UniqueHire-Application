@@ -43,7 +43,7 @@ export function JobRailCard({ children, accent = "blue", className = "" }: JobRa
       onMouseLeave={() => setHovered(false)}
       whileHover={reduce ? undefined : { y: -4 }}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
-      className={`group relative overflow-hidden rounded-2xl border border-white/50 bg-white/60 shadow-[0_8px_24px_rgba(2,23,53,0.06)] backdrop-blur-xl transition-shadow duration-300 hover:shadow-[0_18px_46px_rgba(2,23,53,0.15)] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border border-white/50 bg-white/90 shadow-[0_8px_24px_rgba(2,23,53,0.06)] transition-shadow duration-300 hover:shadow-[0_18px_46px_rgba(2,23,53,0.15)] ${className}`}
     >
       {/* left accent rail — grows from top on hover */}
       <span aria-hidden className="pointer-events-none absolute left-0 top-0 h-full w-[3px] bg-black/5" />

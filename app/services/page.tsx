@@ -114,7 +114,7 @@ export default function ServicesPage() {
       <Navbar />
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-background via-background to-secondary/30 pt-32 pb-20">
+        <section className="relative overflow-hidden pt-32 pb-20">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -152,10 +152,10 @@ export default function ServicesPage() {
                     index % 2 === 1 ? "lg:grid-flow-dense" : ""
                   }`}
                 >
-                  <div className={index % 2 === 1 ? "lg:col-start-2" : ""}>
+                  <div className={`soft-glow ${index % 2 === 1 ? "lg:col-start-2" : ""}`}>
                     <div
                       className="flex h-16 w-16 items-center justify-center rounded-2xl"
-                      style={{ backgroundColor: `${service.color}15` }}
+                      style={{ backgroundColor: `color-mix(in srgb, ${service.color} 8%, white)` }}
                     >
                       <service.icon
                         className="h-8 w-8"
@@ -192,7 +192,7 @@ export default function ServicesPage() {
                   <div className={index % 2 === 1 ? "lg:col-start-1" : ""}>
                     <div
                       className="rounded-3xl p-6 sm:aspect-square sm:p-8"
-                      style={{ backgroundColor: `${service.color}10` }}
+                      style={{ backgroundColor: `color-mix(in srgb, ${service.color} 6%, white)` }}
                     >
                       <div className="relative h-full rounded-2xl bg-card p-8 shadow-xl">
                         <service.icon
@@ -260,7 +260,7 @@ export default function ServicesPage() {
         </section>
 
         {/* Technologies */}
-        <section className="bg-secondary/30 py-20 lg:py-28">
+        <section className="py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

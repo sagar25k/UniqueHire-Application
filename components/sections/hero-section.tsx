@@ -1,17 +1,11 @@
 "use client"
 
 import { motion } from "framer-motion"
-import dynamic from "next/dynamic"
 import { ArrowRight, Play } from "lucide-react"
+import { Globe } from "@/components/ui/globe"
 import { Loop } from "@/components/ui/loop"
 import { WordReveal } from "@/components/ui/word-reveal"
 import { MagneticButton } from "@/components/ui/magnetic-button"
-
-// Lazy-load the canvas globe so it doesn't block the hero text from painting
-const AnimatedGlobe = dynamic(
-  () => import("@/components/animated-globe").then((m) => ({ default: m.AnimatedGlobe })),
-  { ssr: false, loading: () => <div className="h-full w-full" /> }
-)
 
 const stats = [
   { value: "500+", label: "Employees", accent: "#043b73" },
@@ -19,7 +13,8 @@ const stats = [
   { value: "5", label: "Global Loc.", accent: "#043b73" },
 ]
 
-export function HeroSection() {
+/** `live` is false while the loader still covers the page. */
+export function HeroSection({ live }: { live: boolean }) {
   return (
     <section className="relative min-h-screen overflow-hidden pt-28 sm:pt-32">
       {/* Perspective grid floor (global aurora background shows through) */}
@@ -121,9 +116,9 @@ export function HeroSection() {
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="h-[400px] w-full flex-1 lg:h-[600px]"
+          className="h-[380px] w-full lg:flex-1 lg:h-[600px] lg:-translate-y-[90px]"
         >
-          <AnimatedGlobe />
+          <Globe live={live} />
         </motion.div>
       </div>
 

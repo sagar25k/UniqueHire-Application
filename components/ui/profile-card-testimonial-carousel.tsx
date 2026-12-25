@@ -214,7 +214,7 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
       {/* Bottom navigation */}
       <div className='flex justify-center items-center gap-6 mt-12 mb-8'>
         {/* Previous */}
-        <button
+        <button suppressHydrationWarning
           onClick={handlePrevious}
           aria-label='Previous team member'
           className='w-12 h-12 rounded-full bg-gray-100 dark:bg-card border border-gray-300 dark:border-white/10 shadow-md flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-all cursor-pointer hover:scale-105'
@@ -225,7 +225,7 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
         {/* Dots */}
         <div className='flex gap-3'>
           {items.map((_, index) => (
-            <button
+            <button suppressHydrationWarning
               key={index}
               onClick={() => setCurrentIndex(index)}
               className={cn(
@@ -241,7 +241,7 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
         </div>
 
         {/* Next */}
-        <button
+        <button suppressHydrationWarning
           onClick={handleNext}
           aria-label='Next team member'
           className='w-12 h-12 rounded-full bg-gray-100 dark:bg-card border border-gray-300 dark:border-white/10 shadow-md flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-all cursor-pointer hover:scale-105'

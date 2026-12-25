@@ -45,12 +45,6 @@ export default function TeamPage() {
       <main className="min-h-screen pt-24">
         {/* Hero Section */}
         <section className="relative overflow-hidden py-20 lg:py-28">
-          <div className="absolute inset-0 -z-10">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#043b73]/5 via-transparent to-[#FF6B00]/5" />
-            <div className="absolute top-20 right-10 h-72 w-72 rounded-full bg-[#043b73]/10 blur-3xl" />
-            <div className="absolute bottom-20 left-10 h-72 w-72 rounded-full bg-[#FF6B00]/10 blur-3xl" />
-          </div>
-
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -62,7 +56,7 @@ export default function TeamPage() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.1 }}
-                className="inline-block rounded-full bg-[#043b73]/10 px-4 py-1.5 text-sm font-medium text-[#043b73]"
+                className="inline-block rounded-full bg-[#e6ebf1] px-4 py-1.5 text-sm font-medium text-[#043b73]"
               >
                 Our Leadership
               </motion.span>
@@ -123,14 +117,14 @@ export default function TeamPage() {
         </section>
 
         {/* Stats Section */}
-        <section className="border-t bg-muted/30 py-16">
+        <section className="py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="grid grid-cols-2 gap-8 md:grid-cols-4"
+              className="soft-glow grid grid-cols-2 gap-8 md:grid-cols-4"
             >
               {[
                 { value: "100+", label: "Years Combined Experience" },

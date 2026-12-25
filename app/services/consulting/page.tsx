@@ -84,13 +84,6 @@ export default function ConsultingPage() {
       <main className="min-h-screen pt-20">
         {/* Hero Section */}
         <section className="relative overflow-hidden py-24 min-h-[600px] flex items-center">
-          <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary/30 z-0" />
-          
-          <div className="absolute inset-0 opacity-40 z-0">
-            <div className="absolute top-20 left-10 h-72 w-72 rounded-full bg-[#043b73]/20 blur-3xl" />
-            <div className="absolute bottom-20 right-10 h-72 w-72 rounded-full bg-[#FF6B00]/20 blur-3xl" />
-          </div>
-          
           <div className="relative z-10 mx-auto max-w-7xl px-4 lg:px-8 w-full">
             <div className="grid gap-12 lg:grid-cols-2 items-center">
               <motion.div
@@ -99,7 +92,7 @@ export default function ConsultingPage() {
                 transition={{ duration: 0.6 }}
                 className="max-w-3xl lg:max-w-none"
               >
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#043b73]/10 px-4 py-2">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#e6ebf1] px-4 py-2">
                 <Briefcase className="h-5 w-5 text-[#043b73]" />
                 <span className="text-sm font-medium text-[#043b73]">Professional Consulting</span>
               </div>
@@ -170,9 +163,9 @@ export default function ConsultingPage() {
                   transition={{ delay: index * 0.1 }}
                   className="group relative overflow-hidden rounded-2xl border bg-card p-6 text-center transition-all hover:shadow-xl hover:border-[#043b73]/30"
                 >
-                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-[#043b73]/5 transition-transform group-hover:scale-150" />
+                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-[#f2f5f8] transition-transform group-hover:scale-150" />
                   <div className="relative">
-                    <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#043b73]/10">
+                    <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e6ebf1]">
                       <prop.icon className="h-7 w-7 text-[#043b73]" />
                     </div>
                     <h3 className="text-lg font-semibold mb-2">{prop.title}</h3>
@@ -185,13 +178,14 @@ export default function ConsultingPage() {
         </section>
 
         {/* Staffing Section */}
-        <section className="py-24 bg-muted/30">
+        <section className="py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-2 items-center">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
+                className="soft-glow"
               >
                 <h2 className="text-3xl font-bold sm:text-4xl mb-6">
                   Staffing <span className="text-brand-orange-strong">Excellence</span>
@@ -229,7 +223,7 @@ export default function ConsultingPage() {
                     whileHover={{ scale: 1.05 }}
                     className="rounded-2xl border bg-card p-6 text-center transition-all hover:shadow-lg"
                   >
-                    <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#043b73]/10">
+                    <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e6ebf1]">
                       <tech.icon className="h-6 w-6 text-[#043b73]" />
                     </div>
                     <p className="font-semibold">{tech.name}</p>
@@ -266,7 +260,7 @@ export default function ConsultingPage() {
                 >
                   <div className="flex items-start gap-4">
                     <div className="flex-shrink-0">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#043b73]/10">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e6ebf1]">
                         <CheckCircle className="h-6 w-6 text-[#043b73]" />
                       </div>
                     </div>
@@ -335,7 +329,7 @@ export default function ConsultingPage() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-3xl bg-gradient-to-br from-[#043b73] to-[#043b73]/80 p-12"
+              className="rounded-3xl bg-gradient-to-br from-[#043b73] to-[#366296] p-12"
             >
               <Briefcase className="mx-auto h-16 w-16 text-white/80 mb-6" />
               <h2 className="text-3xl font-bold text-white sm:text-4xl">

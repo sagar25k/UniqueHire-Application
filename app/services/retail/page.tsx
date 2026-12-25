@@ -63,11 +63,7 @@ export default function RetailPage() {
       <Navbar />
       <main className="min-h-screen pt-20">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#043b73]/10 via-background to-[#FF6B00]/5 py-24">
-          <div className="absolute inset-0 opacity-30">
-            <div className="absolute top-20 left-10 h-72 w-72 rounded-full bg-[#043b73]/20 blur-3xl" />
-            <div className="absolute bottom-20 right-10 h-72 w-72 rounded-full bg-[#FF6B00]/20 blur-3xl" />
-          </div>
+        <section className="relative overflow-hidden py-24">
           <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -75,7 +71,7 @@ export default function RetailPage() {
               transition={{ duration: 0.6 }}
               className="max-w-3xl"
             >
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#043b73]/10 px-4 py-2">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#e6ebf1] px-4 py-2">
                 <ShoppingCart className="h-5 w-5 text-[#043b73]" />
                 <span className="text-sm font-medium text-[#043b73]">Retail & e-Commerce</span>
               </div>
@@ -130,7 +126,7 @@ export default function RetailPage() {
                   whileHover={{ y: -8 }}
                   className="group relative overflow-hidden rounded-2xl border bg-card p-8 text-center transition-all hover:shadow-xl"
                 >
-                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-[#FF6B00]/5 transition-transform group-hover:scale-150" />
+                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-[#fff8f2] transition-transform group-hover:scale-150" />
                   <div className="relative">
                     <div className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF6B00] to-[#FF6B00]/70 text-white shadow-lg">
                       <channel.icon className="h-8 w-8" />
@@ -144,13 +140,14 @@ export default function RetailPage() {
         </section>
 
         {/* Market Transformation */}
-        <section className="py-24 bg-muted/30">
+        <section className="py-24">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-2 items-center">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
+                className="soft-glow"
               >
                 <h2 className="text-3xl font-bold sm:text-4xl mb-6">
                   The E-Commerce <span className="text-[#043b73]">Revolution</span>
@@ -223,7 +220,7 @@ export default function RetailPage() {
                   transition={{ delay: index * 0.1 }}
                   className="group relative overflow-hidden rounded-2xl border bg-card p-6 transition-all hover:shadow-xl hover:border-[#043b73]/30"
                 >
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#043b73]/10">
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e6ebf1]">
                     <innovation.icon className="h-6 w-6 text-[#043b73]" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{innovation.title}</h3>

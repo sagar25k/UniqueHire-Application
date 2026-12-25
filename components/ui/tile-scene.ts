@@ -11,7 +11,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 const RADIUS = 25 // of the floor, in tiles
 const PAGE = "#f7faff"
 const MATCHES = 4 // pearls in the air at most
-/** Seconds the logo stays before the rings carry it away. The globe fades in after this (animated-globe.tsx). */
+/** Seconds the logo stays before the rings carry it away. The globe appears after this (globe.tsx). */
 export const LOGO_SECONDS = 1.7
 const { smoothstep, lerp } = THREE.MathUtils
 
@@ -31,11 +31,14 @@ type Options = {
   veil: HTMLElement
   /** When the opening may play, from performance.now(); undefined while the loader covers the page. */
   readyAt: () => number | undefined
+  /** Every page but home: no logo opening, colour spreads from the middle, text sits in the centre. */
+  inner?: boolean
 }
 
 /** Draws the floor into `container`. Returns a function that stops it and frees the GPU. Throws without WebGL. */
-export function startTiles(container: HTMLElement, { veil, readyAt }: Options) {
+export function startTiles(container: HTMLElement, { veil, readyAt, inner = false }: Options) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" })
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production" // the check makes the page wait for the GPU
   renderer.shadowMap.enabled = true
   const canvas = renderer.domElement
   canvas.style.cssText = "display:block;width:100%;height:100%;opacity:0;transition:opacity .5s"
@@ -212,7 +215,8 @@ export function startTiles(container: HTMLElement, { veil, readyAt }: Options) {
 
     // the rings start behind the globe, then from the middle further down the page
     const down = smoothstep(scroll, 0, 1)
-    under(lerp(wide ? 0.475 : 0, 0, down), lerp(wide ? -0.18 : -0.5, 0, down), centre)
+    if (inner) under(0, 0, centre)
+    else under(lerp(wide ? 0.475 : 0, 0, down), lerp(wide ? -0.18 : -0.5, 0, down), centre)
     const found = under(x, y, pointer)
     if (clicked) {
       if (under(cursor.x, cursor.y, spot)) ring(spot, 1, 0)
@@ -223,7 +227,7 @@ export function startTiles(container: HTMLElement, { veil, readyAt }: Options) {
 
     const calm = 1 - down * (wide ? 0.56 : 0.68) // softer colours behind the text-heavy sections
     // no glow over the logo; the floor around it is still white
-    veil.style.opacity = String((1 - down * 0.7) * smoothstep(age, -0.3, 0.5))
+    veil.style.opacity = String((1 - down * (inner ? 0.35 : 0.7)) * smoothstep(age, -0.3, 0.5))
 
     const atX = wide ? 0.475 : 0, atY = wide ? -0.16 : -0.45, tall = wide ? 0.68 : 0.4
     logo.uAt.value.set(atX, atY)
@@ -286,8 +290,10 @@ export function startTiles(container: HTMLElement, { veil, readyAt }: Options) {
         f.wait -= dt
         // only while the hero is showing: further down they would pass behind text
         if (f.wait <= 0 && scroll < 0.35) {
-          const left = wide ? -0.05 : -0.9 // beside the text on wide screens
-          const somewhere = (out: THREE.Vector3) => under(lerp(left, 0.92, Math.random()), lerp(-0.85, 0.6, Math.random()), out)
+          // beside the text on wide screens: right of it on home, either side elsewhere
+          const side = inner && wide ? (Math.random() < 0.5 ? -1 : 1) : 0
+          const left = side ? 0.55 : wide ? -0.05 : -0.9
+          const somewhere = (out: THREE.Vector3) => under(lerp(left, 0.92, Math.random()) * (side || 1), lerp(-0.85, 0.6, Math.random()), out)
           somewhere(f.from)
           for (let tries = 0; tries < 8; tries++) {
             somewhere(f.to)
@@ -362,7 +368,7 @@ export function startTiles(container: HTMLElement, { veil, readyAt }: Options) {
     draw(dt, width / high)
     if (canvas.style.opacity === "0" && !renderer.getContext().isContextLost()) canvas.style.opacity = "1"
   }
-  const texture = new THREE.TextureLoader().loadAsync("/images/uh-logo-512.webp").then((t) => {
+  const texture = inner ? null : new THREE.TextureLoader().loadAsync("/images/uh-logo-512.webp").then((t) => {
     if (stopped) return t.dispose()
     t.colorSpace = THREE.SRGBColorSpace
     t.anisotropy = 4

@@ -41,13 +41,7 @@ export default function DevelopersPage() {
   return (
     <>
       <Navbar />
-      <main className="relative min-h-screen pt-32 pb-24 bg-gradient-to-b from-background to-secondary/20">
-      {/* Background glow integration */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-40">
-         <div className="absolute top-0 right-1/4 h-1/2 w-1/3 blur-[120px] bg-[#043b73]/20 rounded-full" />
-         <div className="absolute bottom-1/4 left-1/4 h-1/3 w-1/3 blur-[120px] bg-[#FF6B00]/10 rounded-full" />
-      </div>
-
+      <main className="relative min-h-screen pt-32 pb-24">
       <div className="relative z-10 mx-auto max-w-7xl px-4 lg:px-8">
         <motion.div
            initial={{ opacity: 0, y: 30 }}
@@ -55,7 +49,7 @@ export default function DevelopersPage() {
            transition={{ duration: 0.8 }}
            className="text-center max-w-3xl mx-auto mb-20"
         >
-          <span className="inline-block rounded-full border border-[#043b73]/20 bg-[#043b73]/10 px-4 py-1.5 text-sm font-semibold text-[#043b73] mb-6">
+          <span className="inline-block rounded-full border border-[#043b73]/20 bg-[#e6ebf1] px-4 py-1.5 text-sm font-semibold text-[#043b73] mb-6">
             Meet the Engineering Team
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">

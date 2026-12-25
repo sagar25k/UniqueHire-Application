@@ -47,7 +47,7 @@ export default function AboutPage() {
       <Navbar />
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-background via-background to-secondary/30 pt-32 pb-20">
+        <section className="relative overflow-hidden pt-32 pb-20">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -135,7 +135,7 @@ export default function AboutPage() {
         </section>
 
         {/* Story Section */}
-        <section className="bg-secondary/30 py-20 lg:py-28">
+        <section className="py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
               <motion.div
@@ -143,6 +143,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
+                className="soft-glow"
               >
                 <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
                   Our Story
@@ -179,7 +180,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.5 }}
                 className="relative"
               >
-                <div className="rounded-3xl bg-gradient-to-br from-[#043b73]/10 to-[#FF6B00]/10 p-6 sm:aspect-square sm:p-8">
+                <div className="rounded-3xl bg-gradient-to-br from-[#e6ebf1] to-[#fff0e6] p-6 sm:aspect-square sm:p-8">
                   <div className="relative h-full rounded-2xl bg-card p-6 shadow-xl">
                     <Globe2 className="mx-auto h-32 w-32 text-[#043b73]/20" />
                     <div className="mt-6 space-y-4">
@@ -254,7 +255,7 @@ export default function AboutPage() {
         </section>
 
         {/* Values */}
-        <section className="bg-secondary/30 py-20 lg:py-28">
+        <section className="py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
