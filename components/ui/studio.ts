@@ -5,13 +5,20 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 export const breathe = () => new Promise<void>((next) => setTimeout(next, 16))
 
 /** A renderer and a scene with soft room reflections, set up in small steps so the page never freezes. */
-export async function openStudio(canvas: HTMLCanvasElement, reflections: number) {
+export async function openStudio(canvas: HTMLCanvasElement | OffscreenCanvas, reflections: number, ratio = window.devicePixelRatio || 1) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" })
   renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production" // the check makes the page wait for the GPU
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
+  renderer.setPixelRatio(Math.min(ratio, 1.75))
   renderer.toneMapping = THREE.NeutralToneMapping
   await breathe()
   const scene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment()
+  // the browser prepares the room's drawing programs on its own time; without this the page stands still for them
+  const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType })
+  renderer.setRenderTarget(target)
+  const prepared = renderer.compileAsync(room, new THREE.PerspectiveCamera())
+  renderer.setRenderTarget(null)
+  await prepared.catch(() => {})
+  target.dispose()
   const light = pmrem.fromScene(room, 0.04)
   scene.environment = light.texture
   scene.environmentIntensity = reflections

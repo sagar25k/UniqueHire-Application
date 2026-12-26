@@ -1,7 +1,9 @@
 /* The six worlds of the Technology Expertise section, each with its own moving picture. The movements (.tp-…) are in globals.css. */
 import type { CSSProperties, ReactNode } from "react"
 
-const NAVY = "#06264a", BLUE = "#1466d8", SKY = "#7fc0ff", ORANGE = "#ff7a1a", PEACH = "#ffc9a1", WHITE = "#fff"
+import { BLUE, NAVY, ORANGE, PEACH, WHITE } from "@/lib/look"
+
+const SKY = "#7fc0ff" // a little darker than the usual one
 const wait = (s: number, more: Record<string, string> = {}) => ({ animationDelay: `${s}s`, ...more }) as CSSProperties
 const Frame = ({ children }: { children: ReactNode }) => <svg aria-hidden viewBox="0 0 800 600" className="h-full w-full overflow-visible">{children}</svg>
 

@@ -1,0 +1,56 @@
+/* Opening of the team page: four leaders stepping out of living portals. */
+.title { animation: drop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.line { --w: min(35vw, 18.5svh); }
+
+.gate {
+  position: relative;
+  display: block;
+  width: var(--w);
+  aspect-ratio: 741 / 999;
+  cursor: pointer;
+  border-radius: 40% 40% 50% 50%;
+  transform-origin: 50% 90%;
+}
+.gate:focus-visible { outline: 4px solid #06264a; outline-offset: 1.2rem; }
+
+/* The portal: a disc a little wider than the person, with everything round it. */
+.hole { position: absolute; left: -9%; right: -9%; bottom: -6.7%; aspect-ratio: 1; animation: open 1s cubic-bezier(0.3, 1.5, 0.5, 1) var(--wait) both; }
+.disc { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: var(--back); }
+
+/* Circles inside circles, each following the cursor a bit more, so the disc reads as a tunnel. */
+.depth { position: absolute; border-radius: 50%; opacity: var(--deep, 1); }
+.depth:nth-child(1) { inset: 7.6%; background: var(--ring); translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 14px); }
+.depth:nth-child(2) { inset: 16%; background: var(--back); translate: calc(var(--mx, 0) * 38px) calc(var(--my, 0) * 38px); }
+.depth:nth-child(3) { inset: 25%; background: #fff; translate: calc(var(--mx, 0) * 66px) calc(var(--my, 0) * 66px); }
+
+.wave { position: absolute; inset: 0; border: 3px solid var(--mark); border-radius: 50%; opacity: 0; animation: ripple 4s ease-out calc(var(--wait) + 1s) infinite; }
+.wave:nth-child(2) { animation-delay: calc(var(--wait) + 3s); }
+
+.orbit { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; animation: turn 14s linear infinite; }
+.orbit circle { fill: none; stroke: var(--mark); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 30 12 4 54; }
+.gate:nth-child(even) .orbit { animation-direction: reverse; }
+
+/* The round lower edge hides the person until they have risen through it. */
+.stand { position: absolute; inset: 0; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 37% 37%; }
+.stand img { position: absolute; bottom: 0; left: 0; width: 100%; animation: rise 1.1s cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--wait) + 0.45s) both; }
+
+.label { position: absolute; left: 50%; bottom: -11%; translate: -50% 0; opacity: var(--tag, 1); }
+.label > span {
+  display: block; padding: 0.3rem 0.65rem 0.4rem; border-radius: 1.2rem; background: #fff; color: #06264a;
+  white-space: nowrap; text-align: center; font-size: 0.7rem; font-weight: 600; line-height: 1.2;
+  animation: drop 0.7s ease-out calc(var(--wait) + 1s) both;
+}
+.label b { display: block; font-size: 0.84rem; font-weight: 800; letter-spacing: -0.02em; }
+
+@media (min-width: 1024px) {
+  .line { --w: min(19vw, 38.5svh); }
+  .label { bottom: -10%; }
+  .label > span { padding: 0.6rem 1.6rem 0.7rem; border-radius: 2rem; font-size: 1rem; }
+  .label b { font-size: 1.35rem; }
+}
+
+@keyframes open { from { transform: scale(0); } }
+@keyframes rise { from { transform: translateY(102%); } }
+@keyframes drop { from { transform: translateY(24px); opacity: 0; } }
+@keyframes ripple { 0% { transform: scale(1); opacity: 0.9; } 60%, 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes turn { to { transform: rotate(360deg); } }

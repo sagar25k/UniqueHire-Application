@@ -3,9 +3,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { LOADER_FADE_MS, LoadingScreen } from "@/components/loading-screen"
 import { TileBackground } from "@/components/ui/tile-background"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { ScrollToTop } from "@/components/scroll-to-top"
 import { HeroSection } from "@/components/sections/hero-section"
 import { ServicesSection } from "@/components/sections/services-section"
 import { AboutSection } from "@/components/sections/about-section"
@@ -62,7 +59,6 @@ export default function HomePage() {
       <TileBackground playing={intro !== "loading"} />
 
       {intro !== "done" && <LoadingScreen leaving={intro === "leaving"} />}
-      <Navbar />
 
       <main className="[--brand-orange-strong:#e85d00]">
         {/* a new key replays the hero entrance once the loader clears */}
@@ -74,9 +70,6 @@ export default function HomePage() {
         <WhyChooseUsSection />
         <PartnersSection />
       </main>
-
-      <Footer />
-      <ScrollToTop />
     </>
   )
 }

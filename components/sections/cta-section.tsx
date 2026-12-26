@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { Reveal } from "@/components/reveal"
 import { ArrowRight, Mail, Phone } from "lucide-react"
 import { Loop } from "@/components/ui/loop"
 import { MagneticButton } from "@/components/ui/magnetic-button"
@@ -47,45 +47,22 @@ export function CTASection() {
 
       <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
         <div className="flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+          <Reveal y={20}>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#FF6B00]" />
               Let&apos;s Work Together
             </span>
-          </motion.div>
+          </Reveal>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-6 text-3xl font-bold text-white sm:text-4xl lg:text-5xl text-balance"
-          >
+          <Reveal as="h2" y={20} delay={0.1} className="mt-6 text-3xl font-bold text-white sm:text-4xl lg:text-5xl text-balance">
             Let Us Power Your Talent Strategy
-          </motion.h2>
+          </Reveal>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-6 max-w-2xl text-lg text-white/80 leading-relaxed"
-          >
+          <Reveal as="p" y={20} delay={0.2} className="mt-6 max-w-2xl text-lg text-white/80 leading-relaxed">
             Ready to transform your business with cutting-edge technology and world-class talent? Get in touch with our team today.
-          </motion.p>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
-          >
+          <Reveal y={20} delay={0.3} className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
             <MagneticButton
               href="/contact"
               variant="primary"
@@ -101,16 +78,10 @@ export function CTASection() {
             >
               Explore Careers
             </MagneticButton>
-          </motion.div>
+          </Reveal>
 
           {/* Contact info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-12 flex flex-wrap items-center justify-center gap-8"
-          >
+          <Reveal y={20} delay={0.4} className="mt-12 flex flex-wrap items-center justify-center gap-8">
             <a
               href={`mailto:${contactEmail}`}
               className="flex items-center gap-2 text-white/80 transition-colors hover:text-white"
@@ -130,7 +101,7 @@ export function CTASection() {
                 </a>
               </>
             )}
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

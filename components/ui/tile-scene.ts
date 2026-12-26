@@ -1,4 +1,6 @@
 import * as THREE from "three"
+import type { Part } from "@/lib/scene-thread"
+import { loadTexture } from "./texture"
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
 
 /*
@@ -26,23 +28,32 @@ function brand(out: THREE.Color, tone: number) {
   return out.lerpColors(stops[i], stops[i + 1], p - i)
 }
 
-type Options = {
-  /** White glow behind the hero text; fades as the page scrolls to calmer colours. */
-  veil: HTMLElement
-  /** When the opening may play, from performance.now(); undefined while the loader covers the page. */
-  readyAt: () => number | undefined
+export type TileData = {
   /** Every page but home: no logo opening, colour spreads from the middle, text sits in the centre. */
-  inner?: boolean
+  inner: boolean
+  /** Screen pixels per CSS pixel. */
+  ratio: number
+  /** Scrolled part of the page, in window heights. */
+  scroll: number
+  logo: string
 }
+export type TileIn =
+  | { size: [width: number, height: number] }
+  | { scroll: number }
+  /** The opening may play: when that was, from Date.now(). Until then the loader covers the page. */
+  | { play: number }
+  /** -1..1 from the left and from the bottom. */
+  | { pointer: [x: number, y: number]; on: boolean }
+  | { click: [x: number, y: number] }
+  | { left: true }
+/** `veil`: strength of the white glow behind the hero text; it fades as the page scrolls to calmer colours. */
+export type TileOut = { shown: boolean } | { veil: number }
 
-/** Draws the floor into `container`. Returns a function that stops it and frees the GPU. Throws without WebGL. */
-export function startTiles(container: HTMLElement, { veil, readyAt, inner = false }: Options) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" })
-  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production" // the check makes the page wait for the GPU
+/** Draws the floor on `canvas`. It knows nothing of the page, so it can run in a worker (tile-worker.ts). Throws without WebGL. */
+export function startTiles(canvas: HTMLCanvasElement | OffscreenCanvas, { inner, ratio, scroll, logo: logoUrl }: TileData, say: (message: TileOut) => void): Part<TileIn> {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" })
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production" // the check makes the drawing wait for the GPU
   renderer.shadowMap.enabled = true
-  const canvas = renderer.domElement
-  canvas.style.cssText = "display:block;width:100%;height:100%;opacity:0;transition:opacity .5s"
-  container.append(canvas)
 
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(PAGE)
@@ -170,32 +181,31 @@ export function startTiles(container: HTMLElement, { veil, readyAt, inner = fals
   }
 
   /* Input */
-  const cursor = { x: 0, y: 0, on: 0 }, smooth = { x: 0, y: 0, on: 0, scroll: window.scrollY / window.innerHeight }
-  let clicked = false
-  const listeners = new AbortController()
-  const { signal } = listeners
-  const place = (e: MouseEvent) => {
-    cursor.x = (e.clientX / window.innerWidth) * 2 - 1
-    cursor.y = 1 - (e.clientY / window.innerHeight) * 2
+  const cursor = { x: 0, y: 0, on: 0 }, smooth = { x: 0, y: 0, on: 0, scroll }
+  let clicked = false, playing: number | undefined, boxWide = 0, boxHigh = 0
+  const tell = (m: TileIn) => {
+    if ("size" in m) [boxWide, boxHigh] = m.size
+    else if ("scroll" in m) scroll = m.scroll
+    else if ("play" in m) playing ??= performance.now() - (Date.now() - m.play)
+    else if ("left" in m) cursor.on = 0
+    else {
+      [cursor.x, cursor.y] = "click" in m ? m.click : m.pointer
+      if ("click" in m) clicked = true
+      else cursor.on = m.on ? 1 : 0
+    }
   }
-  window.addEventListener("pointermove", (e) => {
-    place(e)
-    cursor.on = e.pointerType === "touch" ? 0 : 1
-  }, { passive: true, signal })
-  window.addEventListener("click", (e) => {
-    place(e)
-    clicked = true
-  }, { signal })
-  document.documentElement.addEventListener("pointerleave", () => { cursor.on = 0 }, { signal })
   // if the browser takes the GPU away, the plain gradient behind the canvas takes over
-  canvas.addEventListener("webglcontextlost", () => { canvas.style.opacity = "0" }, { signal })
+  let shown = false
+  const show = (on: boolean) => { if (on !== shown) say({ shown: (shown = on) }) }
+  canvas.addEventListener("webglcontextlost", () => show(false))
+  let veil = -1
 
   /* Frame */
   const centre = new THREE.Vector3(), pointer = new THREE.Vector3()
   let age = 0 // of the rings; below zero while the logo shows
   let opened = false
   const draw = (dt: number, aspect: number) => {
-    const since = readyAt()
+    const since = playing
     if (since !== undefined) {
       if (!opened) {
         opened = true
@@ -227,7 +237,8 @@ export function startTiles(container: HTMLElement, { veil, readyAt, inner = fals
 
     const calm = 1 - down * (wide ? 0.56 : 0.68) // softer colours behind the text-heavy sections
     // no glow over the logo; the floor around it is still white
-    veil.style.opacity = String((1 - down * (inner ? 0.35 : 0.7)) * smoothstep(age, -0.3, 0.5))
+    const glow = Math.round((1 - down * (inner ? 0.35 : 0.7)) * smoothstep(age, -0.3, 0.5) * 200) / 200
+    if (glow !== veil) say({ veil: (veil = glow) })
 
     const atX = wide ? 0.475 : 0, atY = wide ? -0.16 : -0.45, tall = wide ? 0.68 : 0.4
     logo.uAt.value.set(atX, atY)
@@ -331,29 +342,28 @@ export function startTiles(container: HTMLElement, { veil, readyAt, inner = fals
     renderer.render(scene, camera)
   }
 
-  let raf = 0, stopped = false, last = performance.now(), width = 0, high = 0
-  let sharpness = Math.min(window.devicePixelRatio || 1, 1.5), frames = 0, spent = 0
-  const loop = (now: number) => {
-    raf = requestAnimationFrame(loop)
+  let ready = false, stopped = false, last = performance.now(), width = 0, high = 0
+  let sharpness = Math.min(ratio, 1.5), frames = 0, slow = 0
+  const frame = (now: number) => {
+    if (!ready || !boxWide || !boxHigh) return
     const gap = Math.max(now - last, 0)
     last = now
-    if (readyAt() === undefined && canvas.style.opacity === "1") return // drawn once, waiting behind the loader
+    if (playing === undefined && shown) return // drawn once, waiting behind the loader
 
-    // slow computer: draw fewer pixels
+    // slow computer: draw fewer pixels. A few long frames while something loads do not count as slow
     if (age > 1 && gap < 250) {
-      spent += gap
+      if (gap > 24) slow++
       if (++frames === 60) {
-        if (spent / frames > 24 && sharpness > 0.6) {
+        if (slow > 36 && sharpness > 0.6) {
           sharpness *= 0.8
           width = 0
         }
-        frames = spent = 0
+        frames = slow = 0
       }
     }
-    if (container.clientWidth !== width || container.clientHeight !== high) {
-      width = container.clientWidth
-      high = container.clientHeight
-      if (!width || !high) return
+    if (boxWide !== width || boxHigh !== high) {
+      width = boxWide
+      high = boxHigh
       renderer.setPixelRatio(sharpness)
       renderer.setSize(width, high, false)
       camera.aspect = width / high
@@ -364,24 +374,19 @@ export function startTiles(container: HTMLElement, { veil, readyAt, inner = fals
     smooth.x += (cursor.x - smooth.x) * follow
     smooth.y += (cursor.y - smooth.y) * follow
     smooth.on += (cursor.on - smooth.on) * follow
-    smooth.scroll += (window.scrollY / window.innerHeight - smooth.scroll) * follow
+    smooth.scroll += (scroll - smooth.scroll) * follow
     draw(dt, width / high)
-    if (canvas.style.opacity === "0" && !renderer.getContext().isContextLost()) canvas.style.opacity = "1"
+    if (!shown && !renderer.getContext().isContextLost()) show(true)
   }
-  const texture = inner ? null : new THREE.TextureLoader().loadAsync("/images/uh-logo-512.webp").then((t) => {
+  const texture = inner ? null : loadTexture(logoUrl).then((t) => {
     if (stopped) return t.dispose()
-    t.colorSpace = THREE.SRGBColorSpace
     t.anisotropy = 4
     logo.uLogo.value = t
   }).catch(() => {}) // no logo: the rings start straight away
-  // let the GPU prepare in the background, so the loader's animation never stalls
-  const begin = () => { if (!stopped) raf = requestAnimationFrame(loop) }
-  Promise.allSettled([renderer.compileAsync(scene, camera), texture]).then(begin)
+  Promise.allSettled([renderer.compileAsync(scene, camera), texture]).then(() => { ready = true })
 
-  return () => {
+  const stop = () => {
     stopped = true
-    cancelAnimationFrame(raf)
-    listeners.abort()
     for (const o of [tiles, casters, pearls, trails]) {
       o.geometry.dispose()
       o.material.dispose()
@@ -390,6 +395,6 @@ export function startTiles(container: HTMLElement, { veil, readyAt, inner = fals
     logo.uLogo.value?.dispose()
     renderer.dispose()
     renderer.forceContextLoss()
-    canvas.remove()
   }
+  return { tell, frame, stop }
 }

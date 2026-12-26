@@ -25,7 +25,10 @@ const land: Outline[] = [
 // Black Sea, Caspian Sea
 const seas: Outline[] = [[[28, 43], [31, 46.5], [38, 46.5], [41, 42], [35, 42], [29, 41.2]], [[47, 45], [53, 46.5], [53, 37], [49.5, 37.5], [50, 41]]]
 
+const edges = new Map([...land, ...seas].map((s) => [s, [Math.min(...s.map((p) => p[0])), Math.max(...s.map((p) => p[0])), Math.min(...s.map((p) => p[1])), Math.max(...s.map((p) => p[1]))]]))
 const inside = (shape: Outline, x: number, y: number) => {
+  const [west, east, south, north] = edges.get(shape)!
+  if (x < west || x > east || y < south || y > north) return false
   let hit = false
   for (let i = 0, j = shape.length - 1; i < shape.length; j = i++) {
     const [ax, ay] = shape[i], [bx, by] = shape[j]
@@ -34,6 +37,8 @@ const inside = (shape: Outline, x: number, y: number) => {
   return hit
 }
 
+export const onLand = (lon: number, lat: number) => land.some((s) => inside(s, lon, lat)) && !seas.some((s) => inside(s, lon, lat))
+
 /** Evenly spread points on land, `step` degrees apart. */
 export function landPoints(step: number) {
   const points: [number, number][] = []
@@ -41,7 +46,7 @@ export function landPoints(step: number) {
     const around = Math.max(1, Math.round((360 * Math.cos((lat * Math.PI) / 180)) / step))
     for (let i = 0; i < around; i++) {
       const lon = -180 + ((i + 0.5) * 360) / around
-      if (lat < -74 || (land.some((s) => inside(s, lon, lat)) && !seas.some((s) => inside(s, lon, lat)))) points.push([lon, lat])
+      if (lat < -74 || onLand(lon, lat)) points.push([lon, lat])
     }
   }
   return points

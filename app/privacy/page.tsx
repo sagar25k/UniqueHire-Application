@@ -1,7 +1,4 @@
 import type { Metadata } from "next"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { ScrollToTop } from "@/components/scroll-to-top"
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -58,37 +55,32 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen pt-32 pb-24">
-        <div className="mx-auto max-w-3xl px-4 lg:px-8">
-          <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
-            Legal
-          </span>
-          <h1 className="mt-4 text-4xl font-bold sm:text-5xl">Privacy Policy</h1>
-          <p className="mt-4 text-muted-foreground">
-            Last updated: December 2026
-          </p>
+    <main className="min-h-screen pt-32 pb-24">
+      <div className="mx-auto max-w-3xl px-4 lg:px-8">
+        <span className="text-sm font-medium uppercase tracking-wider text-brand-orange-ink">
+          Legal
+        </span>
+        <h1 className="mt-4 text-4xl font-bold sm:text-5xl">Privacy Policy</h1>
+        <p className="mt-4 text-muted-foreground">
+          Last updated: December 2026
+        </p>
 
-          <div className="soft-glow mt-12 space-y-10">
-            {sections.map((s) => (
-              <section key={s.heading}>
-                <h2 className="text-xl font-semibold">{s.heading}</h2>
-                {s.body.map((p, i) => (
-                  <p
-                    key={i}
-                    className="mt-3 text-muted-foreground leading-relaxed"
-                  >
-                    {p}
-                  </p>
-                ))}
-              </section>
-            ))}
-          </div>
+        <div className="soft-glow mt-12 space-y-10">
+          {sections.map((s) => (
+            <section key={s.heading}>
+              <h2 className="text-xl font-semibold">{s.heading}</h2>
+              {s.body.map((p, i) => (
+                <p
+                  key={i}
+                  className="mt-3 text-muted-foreground leading-relaxed"
+                >
+                  {p}
+                </p>
+              ))}
+            </section>
+          ))}
         </div>
-      </main>
-      <Footer />
-      <ScrollToTop />
-    </>
+      </div>
+    </main>
   )
 }

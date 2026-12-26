@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { worlds } from "@/components/ui/technology-worlds"
+import { placeOf } from "@/lib/place"
 import { runWhileVisible } from "@/lib/run-while-visible"
 
 // where the picture and the words stand in each world, so no two screens look the same
@@ -53,27 +54,36 @@ export function IndustriesSection() {
     observer.observe(box)
     lay()
 
+    // the pictures only move while they can be seen
+    const play = (world: HTMLElement, on: boolean) => {
+      if (on !== world.hasAttribute("data-rest")) return
+      world.toggleAttribute("data-rest", !on)
+      world.querySelectorAll("svg").forEach((s) => (on ? s.unpauseAnimations() : s.pauseAnimations()))
+    }
+
     let now = -1, last = 0, before = 0, lean = 0, face = 1
     const stop = runWhileVisible(el, (time) => {
-      const at = el.getBoundingClientRect(), goal = Math.max(0, Math.min(1, -at.top / (at.height - h)))
+      const at = placeOf(el), goal = Math.max(0, Math.min(1, -at.top / (at.height - h)))
       const dt = Math.min(0.05, (time - last) / 1000)
       last = time
       // a little behind the scrolling, so the steps of a mouse wheel become one smooth walk
       now = now < 0 || Math.abs(goal - now) > 0.4 ? goal : now + (goal - now) * (1 - Math.exp(-9 * dt))
-      const x = now * (first + w * (worlds.length - 1)), step = x - before
+      const x = now * (first + w * (worlds.length - 1)), step = (x - before) / Math.max(dt * 60, 0.1) // per 1/60 second, whatever the screen does
       before = x
       belt.style.transform = `translate3d(${-x}px,0,0)`
       stops.forEach((s, i) => {
         const off = (first + i * w - x) / w // 0 when this world fills the window
-        s.style.visibility = off > -1 && off < 1 + WAVE ? "visible" : "hidden"
+        const shown = off > -1 && off < 1 + WAVE
+        s.style.visibility = shown ? "visible" : "hidden"
+        play(s, shown)
         words[i].style.transform = `translate3d(${off * w * 0.12}px,0,0)`
       })
       const spot = w * (0.3 + 0.35 * now)
       if (Math.abs(step) > 0.4) face = Math.sign(step)
-      lean += (Math.max(-13, Math.min(13, step * 0.5)) - lean) * 0.2
+      lean += (Math.max(-13, Math.min(13, step * 0.5)) - lean) * (1 - Math.exp(-13 * dt))
       const hop = Math.abs(Math.sin((x + spot) / 34)) * Math.min(18, Math.abs(step) * 1.6)
       person.style.transform = `translate3d(${spot}px,${high(x + spot) - hop}px,0) rotate(${lean}deg) scaleX(${face})`
-    })
+    }, () => stops.forEach((s) => play(s, false)))
     return () => { stop(); observer.disconnect() }
   }, [])
 
@@ -87,7 +97,7 @@ export function IndustriesSection() {
             <p className="mt-6 max-w-md leading-relaxed lg:text-lg">UniqueHire supports organizations across various technology domains with specialized talent and solutions.</p>
           </div>
           {worlds.map((w, i) => (
-            <article key={w.title} style={{ background: w.back, color: w.ink }} className="tp-world relative w-[var(--w,100vw)] shrink-0">
+            <article key={w.title} data-rest="" style={{ background: w.back, color: w.ink }} className="tp-world relative w-[var(--w,100vw)] shrink-0">
               <svg aria-hidden viewBox="0 0 100 1000" preserveAspectRatio="none" style={{ width: `calc(var(--w,100vw) * ${WAVE})` }} className="absolute right-[calc(100%-1px)] top-0 h-full"><path d="M100 0H60C0 120 90 210 50 340S-10 560 55 680S20 880 70 1000H100Z" fill={w.back} /></svg>
               <div data-picture className="absolute inset-0"><div className={`absolute inset-x-[7%] top-[13%] h-[35%] ${places[i].picture}`}><w.Picture /></div></div>
               <div data-words className={`absolute inset-x-[7%] top-[51%] wide:right-auto ${places[i].words}`}>

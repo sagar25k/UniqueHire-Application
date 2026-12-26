@@ -30,7 +30,6 @@ const nextConfig = {
     optimizePackageImports: [
       'framer-motion',
       'lucide-react',
-      '@radix-ui/react-dropdown-menu',
     ],
   },
 }
