@@ -1,4 +1,6 @@
 import * as THREE from "three"
+import { placeOf } from "@/lib/place"
+import { whenCalm } from "@/lib/when-calm"
 import { openStudio } from "./studio"
 
 /*
@@ -63,6 +65,7 @@ function letters(el: HTMLElement, wide: number, high: number) {
 export async function startRibbon(canvas: HTMLCanvasElement, section: HTMLElement, strengths: string[]) {
   const steps = window.innerWidth < 1024 ? 260 : 560 // pieces of ribbon; a phone screen needs fewer
   await document.fonts.ready
+  await whenCalm()
   const { renderer, scene, close } = await openStudio(canvas, 0.55)
   renderer.toneMapping = THREE.NoToneMapping // keeps the brand colours exact
   renderer.shadowMap.enabled = true
@@ -195,10 +198,17 @@ export async function startRibbon(canvas: HTMLCanvasElement, section: HTMLElemen
     timer = setTimeout(lay, 120)
   }
   const observer = new ResizeObserver(resized)
-  observer.observe(section)
-  window.addEventListener("resize", resized)
+  await whenCalm()
   lay()
   await renderer.compileAsync(scene, camera).catch(() => {})
+  // pictures one by one, then one drawing nobody sees: nothing is left to prepare when it scrolls into view
+  for (const m of [toRight, toLeft, ...words]) {
+    if (m.material.map) renderer.initTexture(m.material.map)
+    await whenCalm(500)
+  }
+  renderer.render(scene, camera)
+  observer.observe(section)
+  window.addEventListener("resize", resized)
 
   const mouse = { x: -9999, y: -9999, on: 0 }, listeners = new AbortController()
   window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = 1 }, { passive: true, signal: listeners.signal })
@@ -214,7 +224,7 @@ export async function startRibbon(canvas: HTMLCanvasElement, section: HTMLElemen
       const dt = Math.min((now - last) / 1000, 0.05)
       last = now
       t += dt
-      const box = section.getBoundingClientRect(), seen = window.innerHeight
+      const box = { ...placeOf(section), left: section.offsetLeft }, seen = window.innerHeight
 
       // scrolling pulls the ribbon through the words and speeds up the print
       const goal = THREE.MathUtils.clamp((seen * 0.95 - box.top) / (H * 0.98), 0, 1)

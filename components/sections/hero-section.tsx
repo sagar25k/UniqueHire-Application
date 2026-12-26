@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { Reveal } from "@/components/reveal"
 import { ArrowRight, Play } from "lucide-react"
 import { Globe } from "@/components/ui/globe"
 import { Loop } from "@/components/ui/loop"
@@ -41,16 +42,12 @@ export function HeroSection({ live }: { live: boolean }) {
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-9rem)] max-w-7xl flex-col items-center justify-center gap-8 px-4 lg:flex-row lg:gap-16 lg:px-8">
         {/* Left Content */}
         <div className="flex-1 text-center lg:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#043b73]/20 bg-white/60 px-4 py-2 text-sm font-medium text-[#043b73] backdrop-blur-sm">
+          <Reveal now y={20}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#043b73]/20 bg-white/80 px-4 py-2 text-sm font-medium text-[#043b73]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#FF6B00]" />
               Established 2014 • Global Presence
             </span>
-          </motion.div>
+          </Reveal>
 
           <div className="mt-8 mb-4 w-full text-center lg:text-left">
             <WordReveal
@@ -60,21 +57,11 @@ export function HeroSection({ live }: { live: boolean }) {
             />
           </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:text-xl"
-          >
+          <Reveal as="p" now y={20} delay={0.6} duration={0.8} className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:text-xl">
             We provide cutting-edge IT consulting and professional services to global clients. Build strong teams, scale globally, and compete in modern markets.
-          </motion.p>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="mt-10 flex flex-col items-center gap-4 sm:flex-row lg:justify-start"
-          >
+          <Reveal now y={20} delay={0.7} duration={0.8} className="mt-10 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
             <MagneticButton href="/contact" variant="primary">
               Get Started
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -83,7 +70,7 @@ export function HeroSection({ live }: { live: boolean }) {
               <Play className="h-4 w-4 text-[#FF6B00] transition-transform group-hover:scale-110" />
               Learn More
             </MagneticButton>
-          </motion.div>
+          </Reveal>
 
           {/* Floating glass stat chips */}
           <motion.div
@@ -92,13 +79,12 @@ export function HeroSection({ live }: { live: boolean }) {
             transition={{ duration: 1, delay: 0.9, ease: "easeOut" }}
             className="mt-14 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
           >
-            {stats.map((s, i) => (
+            {stats.map((s) => (
               <motion.div
                 key={s.label}
                 whileHover={{ y: -4, scale: 1.03 }}
                 transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                className="flex flex-col items-center rounded-2xl border border-white/50 bg-white/55 px-5 py-3 shadow-[0_8px_24px_rgba(2,23,53,0.08)] backdrop-blur-xl lg:items-start"
-                style={{ animationDelay: `${i * 0.1}s` }}
+                className="flex flex-col items-center rounded-2xl border border-white/50 bg-white/80 px-5 py-3 shadow-[0_8px_24px_rgba(2,23,53,0.08)] lg:items-start"
               >
                 <p className="text-2xl font-extrabold sm:text-3xl" style={{ color: s.accent }}>
                   {s.value}
@@ -112,23 +98,13 @@ export function HeroSection({ live }: { live: boolean }) {
         </div>
 
         {/* Right — 3D Globe */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="h-[380px] w-full lg:flex-1 lg:h-[600px] lg:-translate-y-[90px]"
-        >
+        <Reveal now x={50} delay={0.2} duration={0.8} className="h-[380px] w-full lg:flex-1 lg:h-[600px] lg:-translate-y-[90px]">
           <Globe live={live} />
-        </motion.div>
+        </Reveal>
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 lg:block"
-      >
+      <Reveal now delay={1} className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 lg:block">
         <Loop
           y={[0, 10, 0]}
           duration={1.5}
@@ -143,7 +119,7 @@ export function HeroSection({ live }: { live: boolean }) {
             />
           </div>
         </Loop>
-      </motion.div>
+      </Reveal>
     </section>
   )
 }

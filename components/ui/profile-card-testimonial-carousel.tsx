@@ -1,140 +1,71 @@
-"use client";
+"use client"
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Github,
-  Linkedin,
-  Mail,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { useEffect, useState } from "react"
+import Image from "next/image"
+import { AnimatePresence, motion } from "framer-motion"
+import { ChevronLeft, ChevronRight, Github, Linkedin, Mail } from "lucide-react"
 
-export interface CarouselItem {
-  name: string;
-  title: string;
-  description: string;
-  imageUrl: string;
-  githubUrl?: string;
-  linkedinUrl?: string;
-  mailUrl?: string;
+interface Item {
+  name: string
+  title: string
+  description: string
+  imageUrl: string
+  githubUrl?: string
+  linkedinUrl?: string
+  mailUrl?: string
 }
 
-export interface TestimonialCarouselProps {
-  items: CarouselItem[];
-  className?: string;
-}
+const swap = { duration: 0.4, ease: "easeInOut" } as const
+const arrow = "flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-gray-100 text-gray-700 shadow-md transition-[scale,background-color] hover:scale-105 hover:bg-gray-200"
 
-export function TestimonialCarousel({ items, className }: TestimonialCarouselProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const reduce = useReducedMotion();
-
-  const count = items?.length ?? 0;
+/** One person at a time, changing by itself until someone points at it. */
+export function TestimonialCarousel({ items }: { items: Item[] }) {
+  const [at, setAt] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const count = items.length
 
   useEffect(() => {
-    if (count === 0 || paused || reduce) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % count);
-    }, 4500);
-    return () => clearInterval(interval);
-  }, [count, paused, reduce]);
+    if (paused) return
+    const timer = setInterval(() => setAt((i) => (i + 1) % count), 4500)
+    return () => clearInterval(timer)
+  }, [count, paused])
 
-  // Fallback if empty (after hooks to preserve hook order)
-  if (count === 0) return null;
-
-  const handleNext = () =>
-    setCurrentIndex((index) => (index + 1) % items.length);
-  const handlePrevious = () =>
-    setCurrentIndex(
-      (index) => (index - 1 + items.length) % items.length
-    );
-
-  const currentTestimonial = items[currentIndex];
-
-  const socialIcons = [
-    { icon: Linkedin, url: currentTestimonial.linkedinUrl, label: "LinkedIn" },
-    { icon: Github, url: currentTestimonial.githubUrl, label: "GitHub" },
-    { icon: Mail, url: currentTestimonial.mailUrl, label: "Email" },
-  ];
+  const person = items[at]
+  const links = [
+    { icon: Linkedin, url: person.linkedinUrl, label: "LinkedIn" },
+    { icon: Github, url: person.githubUrl, label: "GitHub" },
+    { icon: Mail, url: person.mailUrl, label: "Email" },
+  ]
 
   return (
     <div
-      className={cn("w-full max-w-5xl mx-auto px-4", className)}
+      className="mx-auto w-full max-w-5xl px-4"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* Desktop layout */}
-      <div className='hidden md:flex relative items-center justify-center min-h-[470px] mt-10'>
-        {/* Avatar */}
-        <div className='w-[470px] h-[470px] rounded-3xl overflow-hidden bg-gray-200 dark:bg-neutral-800 flex-shrink-0 shadow-2xl relative z-0'>
-          <AnimatePresence mode='wait'>
-            <motion.div
-              key={currentTestimonial.imageUrl}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className='w-full h-full'
-            >
-              <Image
-                src={currentTestimonial.imageUrl}
-                alt={currentTestimonial.name}
-                width={470}
-                height={470}
-                className='w-full h-full object-cover'
-                draggable={false}
-                priority
-              />
+      <div className="relative mx-auto mt-10 flex max-w-sm flex-col items-center justify-center text-center md:min-h-[470px] md:max-w-none md:flex-row md:text-left">
+        <div className="mb-8 aspect-square w-full shrink-0 overflow-hidden rounded-3xl bg-gray-200 shadow-xl md:mb-0 md:w-[470px] md:shadow-2xl">
+          <AnimatePresence mode="wait">
+            <motion.div key={person.imageUrl} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={swap} className="h-full w-full">
+              <Image src={person.imageUrl} alt={person.name} width={470} height={470} className="h-full w-full object-cover" draggable={false} priority />
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Card */}
-        <div className='bg-white dark:bg-card rounded-3xl shadow-xl border border-border/50 p-10 ml-[-120px] z-10 max-w-xl flex-1'>
-          <AnimatePresence mode='wait'>
-            <motion.div
-              key={currentTestimonial.name}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-            >
-              <div className='mb-6'>
-                <h2 className='text-3xl font-extrabold text-gray-900 dark:text-white mb-2 tracking-tight'>
-                  {currentTestimonial.name}
-                </h2>
-
-                <p className='text-sm font-semibold tracking-widest uppercase text-brand-orange-ink mb-2'>
-                  {currentTestimonial.title}
-                </p>
-                <div className="w-12 h-1 bg-[#043b73]/30 rounded-full" />
-              </div>
-
-              <p className='text-black dark:text-gray-300 text-lg leading-relaxed mb-8'>
-                {currentTestimonial.description}
-              </p>
-
-              <div className='mt-8 pt-6 border-t border-border/40 flex justify-end space-x-4'>
-                {socialIcons.map(({ icon: IconComponent, url, label }) => (
-                  url ? (
-                    <Link
-                      key={label}
-                      href={url}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='w-12 h-12 bg-gray-900 dark:bg-white/10 rounded-full flex items-center justify-center transition-colors hover:bg-[#043b73] dark:hover:bg-[#043b73] hover:scale-105 cursor-pointer'
-                      aria-label={label}
-                    >
-                      <IconComponent className='w-5 h-5 text-white dark:text-white' />
-                    </Link>
-                  ) : null
+        <div className="z-10 px-4 md:-ml-[120px] md:max-w-xl md:flex-1 md:rounded-3xl md:border md:border-border/50 md:bg-white md:p-10 md:shadow-xl">
+          <AnimatePresence mode="wait">
+            <motion.div key={person.name} initial={{ opacity: 0, transform: "translateX(20px)" }} animate={{ opacity: 1, transform: "translateX(0px)" }} exit={{ opacity: 0, transform: "translateX(-20px)" }} transition={swap}>
+              <h2 className="mb-2 text-2xl font-bold text-gray-900 md:text-3xl md:font-extrabold md:tracking-tight">{person.name}</h2>
+              <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-orange-ink md:mb-2 md:text-sm md:font-semibold">{person.title}</p>
+              <div className="mb-6 hidden h-1 w-12 rounded-full bg-[#043b73]/30 md:block" />
+              <p className="mb-8 text-base leading-relaxed text-black md:text-lg">{person.description}</p>
+              <div className="mt-8 flex justify-end space-x-4 border-t border-border/40 pt-6">
+                {links.map(({ icon: Icon, url, label }) => url && (
+                  <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-900 text-white transition-[scale,background-color] hover:scale-105 hover:bg-[#043b73]">
+                    <Icon className="h-5 w-5" />
+                  </a>
                 ))}
               </div>
             </motion.div>
@@ -142,113 +73,23 @@ export function TestimonialCarousel({ items, className }: TestimonialCarouselPro
         </div>
       </div>
 
-      {/* Mobile layout */}
-      <div className='md:hidden max-w-sm mx-auto text-center bg-transparent mt-10'>
-        {/* Avatar */}
-        <div className='w-full aspect-square bg-gray-200 dark:bg-gray-800 rounded-3xl overflow-hidden mb-8 shadow-xl'>
-          <AnimatePresence mode='wait'>
-            <motion.div
-              key={currentTestimonial.imageUrl}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className='w-full h-full'
-            >
-              <Image
-                src={currentTestimonial.imageUrl}
-                alt={currentTestimonial.name}
-                width={400}
-                height={400}
-                className='w-full h-full object-cover'
-                draggable={false}
-                priority
-              />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Card content */}
-        <div className='px-4'>
-          <AnimatePresence mode='wait'>
-            <motion.div
-              key={currentTestimonial.name}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-            >
-              <h2 className='text-2xl font-bold text-gray-900 dark:text-white mb-2'>
-                {currentTestimonial.name}
-              </h2>
-              
-              <p className='text-xs font-bold tracking-widest uppercase text-brand-orange-ink mb-4'>
-                {currentTestimonial.title}
-              </p>
-              
-              <p className='text-black dark:text-gray-300 text-base leading-relaxed mb-8'>
-                {currentTestimonial.description}
-              </p>
-              
-              <div className='mt-8 pt-6 border-t border-border/40 flex justify-end space-x-4'>
-                {socialIcons.map(({ icon: IconComponent, url, label }) => (
-                  url ? (
-                    <Link
-                      key={label}
-                      href={url}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='w-12 h-12 bg-gray-900 dark:bg-white/10 rounded-full flex items-center justify-center transition-colors hover:bg-[#043b73] dark:hover:bg-[#043b73] hover:scale-105 cursor-pointer'
-                      aria-label={label}
-                    >
-                      <IconComponent className='w-5 h-5 text-white dark:text-white' />
-                    </Link>
-                  ) : null
-                ))}
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
-
-      {/* Bottom navigation */}
-      <div className='flex justify-center items-center gap-6 mt-12 mb-8'>
-        {/* Previous */}
-        <button suppressHydrationWarning
-          onClick={handlePrevious}
-          aria-label='Previous team member'
-          className='w-12 h-12 rounded-full bg-gray-100 dark:bg-card border border-gray-300 dark:border-white/10 shadow-md flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-all cursor-pointer hover:scale-105'
-        >
-          <ChevronLeft className='w-6 h-6 text-gray-700 dark:text-white' />
-        </button>
-
-        {/* Dots */}
-        <div className='flex gap-3'>
-          {items.map((_, index) => (
-            <button suppressHydrationWarning
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={cn(
-                "relative w-3 h-3 rounded-full transition-all duration-300 cursor-pointer after:absolute after:-inset-1.5",
-                index === currentIndex
-                  ? "bg-[#043b73] scale-125 md:w-8"
-                  : "bg-gray-400 dark:bg-gray-600 hover:bg-gray-500"
-              )}
-              aria-label={`Show ${items[index].name}`}
-              aria-current={index === currentIndex}
+      <div className="mb-8 mt-12 flex items-center justify-center gap-6">
+        <button suppressHydrationWarning type="button" onClick={() => setAt((at - 1 + count) % count)} aria-label="Previous team member" className={arrow}><ChevronLeft className="h-6 w-6" /></button>
+        <div className="flex gap-3">
+          {items.map((item, i) => (
+            <button
+              suppressHydrationWarning
+              key={item.name}
+              type="button"
+              onClick={() => setAt(i)}
+              aria-label={`Show ${item.name}`}
+              aria-current={i === at}
+              className={`relative h-3 w-3 cursor-pointer rounded-full transition-[width,scale,background-color] duration-300 after:absolute after:-inset-1.5 ${i === at ? "scale-125 bg-[#043b73] md:w-8" : "bg-gray-400 hover:bg-gray-500"}`}
             />
           ))}
         </div>
-
-        {/* Next */}
-        <button suppressHydrationWarning
-          onClick={handleNext}
-          aria-label='Next team member'
-          className='w-12 h-12 rounded-full bg-gray-100 dark:bg-card border border-gray-300 dark:border-white/10 shadow-md flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-all cursor-pointer hover:scale-105'
-        >
-          <ChevronRight className='w-6 h-6 text-gray-700 dark:text-white' />
-        </button>
+        <button suppressHydrationWarning type="button" onClick={() => setAt((at + 1) % count)} aria-label="Next team member" className={arrow}><ChevronRight className="h-6 w-6" /></button>
       </div>
     </div>
-  );
+  )
 }

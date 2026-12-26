@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { Loop } from "@/components/ui/loop"
-import { motion } from "framer-motion"
+import { Reveal } from "@/components/reveal"
 
 const partners = [
   { name: "TCS", logo: "/images/partners/tcs.png" },
@@ -24,13 +24,7 @@ export function PartnersSection() {
     <section data-nav="Trusted Partners" className="py-16 md:py-24 overflow-hidden bg-muted/30">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
+        <Reveal y={20} className="text-center mb-12">
           <span className="inline-block rounded-full bg-[#043b73]/10 px-4 py-1.5 text-sm font-medium text-[#043b73] mb-4">
             Trusted Partners
           </span>
@@ -40,7 +34,7 @@ export function PartnersSection() {
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
             We proudly collaborate with industry-leading organizations to deliver exceptional results
           </p>
-        </motion.div>
+        </Reveal>
       </div>
 
       {/* Infinite Scroll Container */}
@@ -64,13 +58,13 @@ export function PartnersSection() {
                 key={`${partner.name}-${index}`}
                 className="group flex-shrink-0"
               >
-                <div className="relative flex h-24 w-44 items-center justify-center rounded-2xl border border-white/50 bg-white/60 px-6 shadow-[0_8px_24px_rgba(2,23,53,0.07)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(2,23,53,0.16)]">
+                <div className="relative flex h-24 w-44 items-center justify-center rounded-2xl border border-white/50 bg-white/85 px-6 shadow-[0_8px_24px_rgba(2,23,53,0.07)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(2,23,53,0.16)]">
                   <div className="relative h-12 w-32">
                     <Image
                       src={partner.logo}
                       alt={partner.name}
                       fill
-                      className="object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+                      className="object-contain opacity-80 grayscale transition-[opacity,filter] duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                       sizes="128px"
                     />
                   </div>
@@ -82,13 +76,7 @@ export function PartnersSection() {
       </div>
 
       {/* Stats below partners */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mt-16"
-      >
+      <Reveal y={20} delay={0.2} className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mt-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div>
             <p className="text-3xl font-bold text-[#043b73]">12+</p>
@@ -107,7 +95,7 @@ export function PartnersSection() {
             <p className="text-sm text-muted-foreground mt-1">Client Retention</p>
           </div>
         </div>
-      </motion.div>
+      </Reveal>
     </section>
   )
 }

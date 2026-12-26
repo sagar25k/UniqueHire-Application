@@ -102,7 +102,7 @@ function Hearts() {
     <div ref={box} className="absolute left-1/2 top-1/2 grid aspect-square h-[88%] max-w-full -translate-x-1/2 -translate-y-1/2 grid-cols-10 place-items-center">
       {Array.from({ length: 100 }, (_, i) => (
         <span key={i} className="grid h-full w-full place-items-center transition-[scale,rotate] duration-500 ease-out hover:rotate-12 hover:scale-[1.7] hover:duration-75">
-          <Heart className="h-[70%] w-[70%] transition-all" strokeWidth={2.2} style={{ color: i < 98 ? "#fff" : "#a9cdfb", fill: seen && i < 98 ? (i % 7 === 3 ? "#ff7a1a" : "#fff") : "transparent", stroke: i < 98 && i % 7 === 3 ? "#ff7a1a" : undefined, scale: seen ? "1" : "0.2", transitionDuration: "500ms", transitionDelay: seen ? `${i * 14}ms` : "0ms" }} />
+          <Heart className="h-[70%] w-[70%] transition-[scale,fill]" strokeWidth={2.2} style={{ color: i < 98 ? "#fff" : "#a9cdfb", fill: seen && i < 98 ? (i % 7 === 3 ? "#ff7a1a" : "#fff") : "transparent", stroke: i < 98 && i % 7 === 3 ? "#ff7a1a" : undefined, scale: seen ? "1" : "0.2", transitionDuration: "500ms", transitionDelay: seen ? `${i * 14}ms` : "0ms" }} />
         </span>
       ))}
     </div>

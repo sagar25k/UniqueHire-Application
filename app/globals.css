@@ -7,19 +7,14 @@
     @slot;
   }
 }
-@custom-variant dark (&:is(.dark *));
 
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.15 0.01 250);
   --card: oklch(0.99 0 0);
   --card-foreground: oklch(0.15 0.01 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 250);
   --primary: oklch(0.52 0.18 250);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.97 0.01 250);
-  --secondary-foreground: oklch(0.15 0.01 250);
   --muted: oklch(0.96 0.005 250);
   /* small text is dark: it often sits on the coloured tiles, not on white */
   --muted-foreground: #3d4650;
@@ -27,63 +22,13 @@
   --accent: oklch(0.65 0.2 45);
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.92 0.005 250);
-  --input: oklch(0.92 0.005 250);
   --ring: oklch(0.52 0.18 250);
-  --chart-1: oklch(0.52 0.18 250);
-  --chart-2: oklch(0.65 0.2 45);
-  --chart-3: oklch(0.6 0.15 250);
-  --chart-4: oklch(0.7 0.15 45);
-  --chart-5: oklch(0.45 0.15 250);
   --radius: 0.75rem;
-  --sidebar: oklch(0.99 0 0);
-  --sidebar-foreground: oklch(0.15 0.01 250);
-  --sidebar-primary: oklch(0.52 0.18 250);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.97 0.01 250);
-  --sidebar-accent-foreground: oklch(0.15 0.01 250);
-  --sidebar-border: oklch(0.92 0.005 250);
-  --sidebar-ring: oklch(0.52 0.18 250);
-}
-
-.dark {
-  --background: oklch(0.12 0.01 250);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.15 0.01 250);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.15 0.01 250);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.58 0.2 250);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.22 0.01 250);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.22 0.01 250);
-  --muted-foreground: oklch(0.7 0.01 250);
-  --accent: oklch(0.65 0.2 45);
-  --accent-foreground: oklch(1 0 0);
-  --destructive: oklch(0.5 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.25 0.01 250);
-  --input: oklch(0.25 0.01 250);
-  --ring: oklch(0.58 0.2 250);
-  --chart-1: oklch(0.58 0.2 250);
-  --chart-2: oklch(0.65 0.2 45);
-  --chart-3: oklch(0.5 0.15 250);
-  --chart-4: oklch(0.7 0.15 45);
-  --chart-5: oklch(0.55 0.18 250);
-  --sidebar: oklch(0.15 0.01 250);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.58 0.2 250);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.22 0.01 250);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.25 0.01 250);
-  --sidebar-ring: oklch(0.58 0.2 250);
 }
 
 @theme inline {
-  --font-sans: 'Inter', 'Geist', sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
   --font-mono: 'Geist Mono', monospace;
   /* Darker shades of the brand orange (#FF6B00) for readable text on light
      backgrounds: "strong" for large headings, "ink" for normal-size text. */
@@ -93,38 +38,19 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 @layer base {
@@ -133,32 +59,6 @@
   }
   body {
     @apply bg-background text-foreground;
-  }
-  
-  /* Adds a fixed subtle background and dots texture */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background-color: var(--background);
-    background-image: radial-gradient(var(--border) 1.5px, transparent 1.5px);
-    background-size: 32px 32px;
-    background-position: center;
-    mask-image: radial-gradient(circle at center, white 40%, transparent 100%);
-    -webkit-mask-image: radial-gradient(circle at center, white 40%, transparent 100%);
-  }
-
-  /* Adds some dynamic subtle glow effects to the background */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -3;
-    background: 
-      radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--primary) 15%, transparent) 0%, transparent 40%),
-      radial-gradient(circle at 85% 85%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 40%);
-    pointer-events: none;
   }
 
   html {
@@ -171,23 +71,6 @@
     overflow-x: clip;
   }
 }
-
-/* ─── Performance hints ─────────────────────────────────────────────────────
-   Promote animated elements to their own GPU compositor layer so the browser
-   doesn't repaint the whole page on every animation frame.                   */
-
-/* Canvas elements used by the globe and OGL particle renderer */
-canvas {
-  will-change: transform;
-}
-
-/* Framer Motion / CSS-animated wrappers — promote only while animating */
-[data-framer-motion],
-.motion-safe\:will-change-transform {
-  will-change: transform, opacity;
-}
-
-/* ─────────────────────────────────────────────────────────────────────────── */
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
@@ -223,7 +106,10 @@ canvas {
 }
 
 /* Moving highlight in the hero headline */
-.animate-text-shimmer {
+.text-shimmer {
+  background: linear-gradient(110deg, #043b73 0%, #043b73 30%, #FF6B00 50%, #043b73 70%, #043b73 100%) 0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
   animation: text-shimmer 6s linear infinite;
 }
 
@@ -242,9 +128,10 @@ canvas {
   97.5% { transform: scaleY(0.1); }
 }
 
-
 /* Pictures in Technology Expertise */
 .tp-world [class*="tp-"] { transform-box: fill-box; transform-origin: center; }
+/* they rest while their world is out of sight (industries-section.tsx) */
+.tp-world[data-rest] [class*="tp-"] { animation-play-state: paused !important; }
 .tp-bob { animation: tp-bob 4s ease-in-out infinite alternate; }
 .tp-beat { animation: tp-beat 2.4s ease-in-out infinite; }
 .tp-lift { animation: tp-lift 6s linear infinite; }

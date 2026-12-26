@@ -1,25 +1,26 @@
 import * as THREE from "three"
+import type { Part } from "@/lib/scene-thread"
 import { landPoints } from "./globe-land"
+import { places } from "./globe-places"
 import { breathe, openStudio } from "./studio"
+import { loadTexture } from "./texture"
 
-/* The five countries we work in (lib/site.ts). Light runs from India to the others. */
-const places = [
-  { name: "India", lon: 78, lat: 15.5 },
-  { name: "UAE", lon: 54.5, lat: 24.2 },
-  { name: "USA", lon: -98, lat: 39 },
-  { name: "Canada", lon: -106, lat: 55 },
-  { name: "Australia", lon: 134, lat: -25 },
-]
 const on = (lon: number, lat: number, r = 1) => {
   const a = THREE.MathUtils.degToRad(lon), b = THREE.MathUtils.degToRad(lat)
   return new THREE.Vector3(Math.cos(b) * Math.sin(a) * r, Math.sin(b) * r, Math.cos(b) * Math.cos(a) * r)
 }
 const UP = new THREE.Vector3(0, 1, 0)
 
-/** Draws the globe on `canvas` and puts the country names into `labels`. The globe builds itself after `wait` ms. */
-export async function startGlobe(canvas: HTMLCanvasElement, labels: HTMLElement, wait: number) {
-  let begin = performance.now() + wait, shown = false
-  const { renderer, scene, close } = await openStudio(canvas, 0.7)
+/** `at`: when the globe may build itself, from Date.now(). `ratio`: screen pixels per CSS pixel. */
+export type GlobeData = { at: number; ratio: number; logo: string }
+export type GlobeIn = { size: [width: number, height: number] } | { held: boolean } | { drag: [x: number, y: number] } | { aim: [x: number, y: number] }
+/** For each country name: strength and place in pixels. */
+export type GlobeOut = { names: [opacity: number, x: number, y: number][] }
+
+/** Draws the globe on `canvas`. It knows nothing of the page, so it can run in a worker (globe-worker.ts). */
+export async function startGlobe(canvas: HTMLCanvasElement | OffscreenCanvas, { at, ratio, logo }: GlobeData, say: (message: GlobeOut) => void): Promise<Part<GlobeIn>> {
+  let begin = performance.now() + at - Date.now(), shown = false
+  const { renderer, scene, close } = await openStudio(canvas, 0.7, ratio)
   const sun = new THREE.DirectionalLight("#ffffff", 2)
   sun.position.set(-3, 4, 4)
   const warm = new THREE.DirectionalLight("#ffd2ad", 0.6)
@@ -47,7 +48,7 @@ export async function startGlobe(canvas: HTMLCanvasElement, labels: HTMLElement,
   const spots = landPoints(2.35), home = on(places[0].lon, places[0].lat)
   const pebble = new THREE.CylinderGeometry(0.0135, 0.0165, 0.012, 14)
   pebble.translate(0, 0.006, 0)
-  const pebbles = new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.4, clearcoat: 0.6 })
+  const pebbles = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.35 })
   pebbles.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = time
     shader.uniforms.uGrow = grow
@@ -75,8 +76,8 @@ export async function startGlobe(canvas: HTMLCanvasElement, labels: HTMLElement,
   await breathe()
 
   /* Countries */
-  const orange = new THREE.MeshPhysicalMaterial({ color: "#ff7600", roughness: 0.25, clearcoat: 1, emissive: "#ff5a00", emissiveIntensity: 0.35 })
-  const white = new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.3, clearcoat: 1 })
+  const orange = new THREE.MeshStandardMaterial({ color: "#ff7600", roughness: 0.2, emissive: "#ff5a00", emissiveIntensity: 0.35 })
+  const white = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.25 })
   const head = new THREE.SphereGeometry(0.036, 24, 16), stem = new THREE.CylinderGeometry(0.007, 0.007, 0.11, 8), ripple = new THREE.RingGeometry(0.88, 1, 48)
   const pins = places.map((place, i) => {
     const p = on(place.lon, place.lat), pin = new THREE.Group()
@@ -95,11 +96,7 @@ export async function startGlobe(canvas: HTMLCanvasElement, labels: HTMLElement,
       return { wave, off }
     })
     world.add(pin)
-    const label = document.createElement("span")
-    label.textContent = place.name
-    label.style.cssText = `position:absolute;left:0;top:0;padding:5px 12px;border-radius:99px;font:700 13px/1.2 inherit;font-size:13px;font-weight:700;white-space:nowrap;opacity:0;will-change:transform;box-shadow:0 8px 20px rgb(6 38 74/.28);${i ? "background:#fff;color:#06264a" : "background:#ff7a1a;color:#06264a"}`
-    labels.append(label)
-    return { pin, waves, label, tip: p.clone().multiplyScalar(1.13), normal: p }
+    return { pin, waves, tip: p.clone().multiplyScalar(1.13), normal: p }
   })
 
   /* Routes from India, each with a light running along it */
@@ -137,49 +134,35 @@ export async function startGlobe(canvas: HTMLCanvasElement, labels: HTMLElement,
   disc.rotation.x = Math.PI / 2
   coin.add(disc)
   const face = new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false })
-  new THREE.TextureLoader().load("/images/uh-logo-512.webp", (t) => {
-    t.colorSpace = THREE.SRGBColorSpace
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(0.385, 0.385), face)
+  await loadTexture(logo).then((t) => {
     t.anisotropy = 8
     face.map = t
-    face.needsUpdate = true
-    const front = new THREE.Mesh(new THREE.PlaneGeometry(0.385, 0.385), face)
     front.position.z = 0.027
     coin.add(front)
-  })
+  }).catch(() => {}) // a plain coin then
   const beads = [orange, white].map((m) => { const bead = new THREE.Mesh(new THREE.SphereGeometry(0.04, 24, 16), m); orbit.add(bead); return bead })
   orbit.add(track)
   scene.add(coin)
 
   /* Turning by hand */
   const turn = { y: -1.45, x: 0.3, vy: 0, vx: 0 }, aim = { x: 0, y: 0, sx: 0, sy: 0 }
-  let drag: { x: number; y: number } | null = null
-  const stopper = new AbortController(), { signal } = stopper
-  canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId) }, { signal })
-  canvas.addEventListener("pointermove", (e) => {
-    if (!drag) return
-    turn.vy = (e.clientX - drag.x) * 0.006
-    turn.vx = (e.clientY - drag.y) * 0.004
-    drag = { x: e.clientX, y: e.clientY }
-  }, { signal })
-  for (const type of ["pointerup", "pointercancel"] as const) canvas.addEventListener(type, () => { drag = null }, { signal })
-  window.addEventListener("pointermove", (e) => {
-    aim.x = e.clientX / window.innerWidth - 0.5
-    aim.y = e.clientY / window.innerHeight - 0.5
-  }, { signal, passive: true })
-
-  let w = 0, h = 0
-  const fit = () => {
-    w = canvas.clientWidth
-    h = canvas.clientHeight
-    if (!w || !h) return
-    renderer.setSize(w, h, false)
-    camera.aspect = w / h
-    camera.fov = w < h ? THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(14)) * (h / w))) : 28
-    camera.updateProjectionMatrix()
+  let held = false, w = 0, h = 0
+  const tell = (m: GlobeIn) => {
+    if ("held" in m) held = m.held
+    else if ("aim" in m) [aim.x, aim.y] = m.aim
+    else if ("drag" in m) {
+      turn.vy = m.drag[0] * 0.006
+      turn.vx = m.drag[1] * 0.004
+    } else {
+      [w, h] = m.size
+      if (!w || !h) return
+      renderer.setSize(w, h, false)
+      camera.aspect = w / h
+      camera.fov = w < h ? THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(14)) * (h / w))) : 28
+      camera.updateProjectionMatrix()
+    }
   }
-  const observer = new ResizeObserver(fit)
-  observer.observe(canvas)
-  fit()
 
   // prepare the drawing programs in the background, so nothing stutters when the globe appears
   let ready = false
@@ -187,6 +170,7 @@ export async function startGlobe(canvas: HTMLCanvasElement, labels: HTMLElement,
   const point = new THREE.Vector3(), normal = new THREE.Vector3(), eye = new THREE.Vector3()
   let last = 0
   return {
+    tell,
     frame(now: number) {
       if (now < begin || !w || !ready) return
       if (!shown) {
@@ -200,14 +184,16 @@ export async function startGlobe(canvas: HTMLCanvasElement, labels: HTMLElement,
       const pop = 1 - Math.pow(1 - Math.min(1, t / 1.3), 4)
       scene.scale.setScalar(0.55 + 0.45 * pop)
 
-      if (!drag) turn.y += dt * 0.17
-      turn.y += turn.vy + (1 - pop) * dt * 2.2
-      turn.x = THREE.MathUtils.clamp(turn.x + turn.vx, -0.7, 0.9)
-      turn.vy *= 0.93
-      turn.vx *= 0.9
-      if (!drag) turn.x += (0.3 - turn.x) * 0.02
-      aim.sx += (aim.x - aim.sx) * 0.06
-      aim.sy += (aim.y - aim.sy) * 0.06
+      if (!held) turn.y += dt * 0.17
+      const f = dt * 60 // 1 on a 60 Hz screen: the same speed on every screen
+      const slow = (part: number) => 1 - Math.pow(1 - part, f)
+      turn.y += turn.vy * f + (1 - pop) * dt * 2.2
+      turn.x = THREE.MathUtils.clamp(turn.x + turn.vx * f, -0.7, 0.9)
+      turn.vy *= Math.pow(0.93, f)
+      turn.vx *= Math.pow(0.9, f)
+      if (!held) turn.x += (0.3 - turn.x) * slow(0.02)
+      aim.sx += (aim.x - aim.sx) * slow(0.06)
+      aim.sy += (aim.y - aim.sy) * slow(0.06)
       tilt.rotation.set(turn.x + aim.sy * 0.25, aim.sx * 0.35, -0.12)
       world.rotation.y = turn.y
       orbit.rotation.set(0.42 + aim.sy * 0.2, 0, -0.32 + aim.sx * 0.15)
@@ -228,7 +214,7 @@ export async function startGlobe(canvas: HTMLCanvasElement, labels: HTMLElement,
 
       scene.updateMatrixWorld()
       camera.getWorldPosition(eye)
-      pins.forEach(({ waves, label, tip, normal: n, pin }, i) => {
+      const names = pins.map(({ waves, tip, normal: n, pin }, i): [number, number, number] => {
         pin.scale.setScalar(Math.max(0.001, Math.min(1, (grow.value - 0.4 - i * 0.08) * 4)))
         waves.forEach(({ wave, off }) => {
           const k = (t * 0.55 + off + i * 0.2) % 1
@@ -239,15 +225,12 @@ export async function startGlobe(canvas: HTMLCanvasElement, labels: HTMLElement,
         world.localToWorld(normal.copy(n))
         const facing = normal.clone().normalize().dot(eye.clone().sub(normal).normalize())
         point.project(camera)
-        label.style.opacity = String(THREE.MathUtils.smoothstep(facing, 0.04, 0.2) * THREE.MathUtils.smoothstep(t, 1.8, 2.4))
-        label.style.transform = `translate(${((point.x + 1) / 2) * w + 12}px, ${((1 - point.y) / 2) * h - 14}px)`
+        return [THREE.MathUtils.smoothstep(facing, 0.04, 0.2) * THREE.MathUtils.smoothstep(t, 1.8, 2.4), ((point.x + 1) / 2) * w + 12, ((1 - point.y) / 2) * h - 14]
       })
       renderer.render(scene, camera)
+      say({ names })
     },
     stop() {
-      stopper.abort()
-      observer.disconnect()
-      labels.replaceChildren()
       face.map?.dispose()
       close()
     },

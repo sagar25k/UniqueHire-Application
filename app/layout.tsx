@@ -1,15 +1,19 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
-import { ThemeProvider } from '@/components/theme-provider'
+import { Navbar } from '@/components/navbar'
+import { Footer } from '@/components/footer'
+import { ScrollToTop } from '@/components/scroll-to-top'
 import { InnerPagesBackground } from '@/components/ui/tile-background'
-import ClickSpark from '@/components/ui/ClickSpark'
+import { ClickSpark } from '@/components/ui/click-spark'
 import { siteUrl } from '@/lib/site'
 import './globals.css'
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter"
+// Inter, latin letters, all weights. Kept in the project so that building never depends on Google Fonts.
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
 })
 
 export const metadata: Metadata = {
@@ -35,10 +39,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#043b73' },
-  ],
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
 }
@@ -48,9 +49,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  // Light is the only active theme (no toggle UI). Keeping the layout static —
-  // instead of reading a cookie — lets every route prerender and be fully
-  // prefetched, which makes client-side navigation near-instant.
+  // The menu, the background and the footer live here, so moving between pages never rebuilds them.
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
@@ -60,11 +59,12 @@ export default function RootLayout({
         </noscript>
       </head>
       <body className={`${inter.variable} font-sans antialiased`}>
-        <ThemeProvider defaultTheme="light" enableSystem>
-          <InnerPagesBackground />
-          <ClickSpark sparkColor="#FF6B00" sparkSize={10} sparkRadius={15} sparkCount={8} duration={400} />
-          {children}
-        </ThemeProvider>
+        <InnerPagesBackground />
+        <Navbar />
+        {children}
+        <Footer />
+        <ScrollToTop />
+        <ClickSpark />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

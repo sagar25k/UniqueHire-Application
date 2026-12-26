@@ -6,17 +6,10 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { motion } from "framer-motion"
 import { ArrowRight, ChevronDown } from "lucide-react"
+import { placeOf } from "@/lib/place"
 import { serviceMenuItems } from "@/lib/services"
+import { legalPages, pages as links } from "@/lib/site"
 
-const links = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Careers", href: "/careers" },
-  { name: "Team", href: "/team" },
-  { name: "Contact", href: "/contact" },
-]
-const others: Record<string, string> = { "/privacy": "Privacy Policy", "/terms": "Terms of Service", "/developers": "Developer Team" }
 const isHere = (href: string, path: string) => path === href || (href !== "/" && path.startsWith(`${href}/`))
 /*
  * The bar always keeps its full layout. Its small shape is only a window cut into it (clip-path) and the two ends
@@ -114,31 +107,35 @@ export function Navbar() {
   const [small, setSmall] = useState(false)
   const [used, setUsed] = useState(false) // under the cursor or has the keyboard focus
   const [panel, setPanel] = useState<"services" | "menu" | null>(null)
-  const page = serviceMenuItems.find((s) => s.href === path)?.name ?? links.find((l) => isHere(l.href, path))?.name ?? others[path] ?? "UniqueHire"
+  const page = serviceMenuItems.find((s) => s.href === path)?.name ?? [...links, ...legalPages].find((l) => isHere(l.href, path))?.name ?? "UniqueHire"
   const [place, setPlace] = useState<string | null>(null)
   const compact = small && !used && !panel
   const close = () => setPanel(null)
 
   useEffect(() => {
-    let last = window.scrollY
+    let last = window.scrollY, end = 0
+    let parts: HTMLElement[] = []
+    const find = () => { parts = [...document.querySelectorAll<HTMLElement>("[data-nav]")] }
+    // the page is only measured when its size changes
+    const length = new ResizeObserver(() => { find(); end = document.documentElement.scrollHeight - window.innerHeight; read() })
     const read = () => {
-      const y = window.scrollY, end = document.documentElement.scrollHeight - window.innerHeight
+      const y = window.scrollY, middle = window.innerHeight / 2
+      const section = parts.find((s) => { const r = placeOf(s); return r.top <= middle && r.bottom > middle })
       ring.current?.style.setProperty("stroke-dashoffset", String(RING * (1 - (end > 0 ? Math.min(1, y / end) : 0))))
       if (y < 120) setSmall(false)
       else if (y < last - 2 || y > last + 6) setSmall(y > last)
       if (y < last - 2 || y > last + 6 || y < 120) last = y
-      const middle = window.innerHeight / 2
-      const section = [...document.querySelectorAll<HTMLElement>("[data-nav]")].find((s) => { const r = s.getBoundingClientRect(); return r.top <= middle && r.bottom > middle })
       setPlace(section?.dataset.nav ?? null)
     }
-    read() // the page may load already scrolled (reload, #anchor)
+    length.observe(document.body) // also reads once now: the page may load already scrolled (reload, #anchor); a new page has other sections
     window.addEventListener("scroll", read, { passive: true })
     window.addEventListener("resize", read)
     return () => {
+      length.disconnect()
       window.removeEventListener("scroll", read)
       window.removeEventListener("resize", read)
     }
-  }, [])
+  }, [path])
 
   useEffect(() => {
     if (!panel) return
@@ -212,8 +209,8 @@ export function Navbar() {
               className={`grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-full bg-[#ff7a1a] outline-none transition-transform focus-visible:ring-2 focus-visible:ring-[#1466d8] lg:hidden ${MOVE}`}
             >
               <span aria-hidden className="relative h-3 w-5">
-                <span className={`absolute left-0 h-[2.5px] w-full rounded bg-[#06264a] transition-all duration-500 ${panel ? "top-[5px] rotate-45" : "top-0"}`} />
-                <span className={`absolute left-0 h-[2.5px] rounded bg-[#06264a] transition-all duration-500 ${panel ? "top-[5px] w-full -rotate-45" : "top-[10px] w-3/5"}`} />
+                <span className={`absolute left-0 top-0 h-[2.5px] w-full rounded bg-[#06264a] transition-[translate,rotate] duration-500 ${panel ? "translate-y-[5px] rotate-45" : ""}`} />
+                <span className={`absolute left-0 top-[10px] h-[2.5px] rounded bg-[#06264a] transition-[translate,rotate,width] duration-500 ${panel ? "w-full -translate-y-[5px] -rotate-45" : "w-3/5"}`} />
               </span>
             </button>
           </div>

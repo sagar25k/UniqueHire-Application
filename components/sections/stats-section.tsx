@@ -41,15 +41,16 @@ function startDots(canvas: HTMLCanvasElement, step: { current: number }) {
   }
   window.addEventListener("pointermove", move, { passive: true })
 
-  const stop = runWhileVisible(canvas, (now) => {
-    if (!w || now - last < 14) return
+  const draw = (now: number) => {
+    if (!w) return
+    const f = Math.min(3, (now - last) / 16.7) // 1 on a 60 Hz screen, less on faster ones: the same speed everywhere
     last = now
     const t = now / 1000, wide = w > 940 || w > h * 1.25, s = step.current
     // beside the text, or in the space between the text and the buttons
     const above = w > 600 ? 465 : h < 640 ? 284 : 306, below = h - 90
     const cx = wide ? w * 0.73 : w / 2, cy = wide ? h * 0.52 : (above + below) / 2
     const R = wide ? Math.min(w * 0.235, h * 0.4) : Math.min(w * 0.43, (below - above) * 0.48)
-    links += ((s === 3 ? 1 : 0) - links) * 0.05
+    links += ((s === 3 ? 1 : 0) - links) * 0.05 * f
     ctx.clearRect(0, 0, w, h)
 
     if (links > 0.02) {
@@ -122,11 +123,11 @@ function startDots(canvas: HTMLCanvasElement, step: { current: number }) {
       if (!placed) { d.x = cx + (d.x - 0.5) * w; d.y = cy + (d.y - 0.5) * h }
       // a little sideways pull makes the crowd swirl instead of sliding straight
       const dx = tx - d.x, dy = ty - d.y
-      d.x += (dx - dy * 0.55) * d.speed
-      d.y += (dy + dx * 0.55) * d.speed
-      d.r += (r - d.r) * 0.08
-      d.person += (person - d.person) * 0.07
-      for (let k = 0; k < 3; k++) d.c[k] += (c[k] - d.c[k]) * 0.07
+      d.x += (dx - dy * 0.55) * d.speed * f
+      d.y += (dy + dx * 0.55) * d.speed * f
+      d.r += (r - d.r) * 0.08 * f
+      d.person += (person - d.person) * 0.07 * f
+      for (let k = 0; k < 3; k++) d.c[k] += (c[k] - d.c[k]) * 0.07 * f
       ctx.fillStyle = `rgb(${d.c[0] | 0} ${d.c[1] | 0} ${d.c[2] | 0})`
       ctx.beginPath()
       ctx.arc(d.x, d.y - d.person * d.r * 0.9, d.r * (1 - d.person * 0.28), 0, TAU)
@@ -138,8 +139,12 @@ function startDots(canvas: HTMLCanvasElement, step: { current: number }) {
       ctx.fill()
     }
     placed = true
-  })
+  }
+  // the first drawing takes longest: do it before the section is scrolled into view
+  const early = setTimeout(() => draw(performance.now()), 4000)
+  const stop = runWhileVisible(canvas, draw)
   return () => {
+    clearTimeout(early)
     stop()
     observer.disconnect()
     window.removeEventListener("pointermove", move)
@@ -198,7 +203,7 @@ export function StatsSection() {
           </div>
           <div className="absolute bottom-6 left-5 flex gap-1.5 sm:left-12 sm:gap-2 lg:left-20">
             {stats.map((s, i) => (
-              <button suppressHydrationWarning key={s.label} type="button" aria-label={`Show ${s.label}`} aria-current={i === step} onClick={() => jump(i)} className={`min-h-11 cursor-pointer min-w-9 rounded-full px-3 font-bold max-[359px]:px-2 max-[359px]:text-sm transition-all duration-500 sm:px-6 ${i === step ? "bg-[#1466d8] text-white" : "bg-[#e6f0fc] text-[#06264a] hover:bg-[#cfe4ff]"}`}>{s.value}</button>
+              <button suppressHydrationWarning key={s.label} type="button" aria-label={`Show ${s.label}`} aria-current={i === step} onClick={() => jump(i)} className={`min-h-11 cursor-pointer min-w-9 rounded-full px-3 font-bold max-[359px]:px-2 max-[359px]:text-sm transition-colors duration-500 sm:px-6 ${i === step ? "bg-[#1466d8] text-white" : "bg-[#e6f0fc] text-[#06264a] hover:bg-[#cfe4ff]"}`}>{s.value}</button>
             ))}
           </div>
         </div>

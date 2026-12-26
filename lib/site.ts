@@ -29,3 +29,19 @@ export const locations: { city: string; country?: string; address?: string; phon
 
 /** tel: link for a phone number written with spaces or dashes. */
 export const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
+
+/** Main pages, in the order of the menu and the footer. */
+export const pages = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Services', href: '/services' },
+  { name: 'Careers', href: '/careers' },
+  { name: 'Team', href: '/team' },
+  { name: 'Contact', href: '/contact' },
+]
+
+export const legalPages = [
+  { name: 'Developer Team', href: '/developers' },
+  { name: 'Privacy Policy', href: '/privacy' },
+  { name: 'Terms of Service', href: '/terms' },
+]

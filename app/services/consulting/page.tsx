@@ -1,23 +1,14 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { 
-  Briefcase, 
-  Target, 
-  TrendingUp,
-  Users,
-  Database,
-  Smartphone,
-  Cloud,
-  BarChart3,
-  CheckCircle,
-  Award
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
+import type { Metadata } from "next"
+import { Reveal } from "@/components/reveal"
+import { SectionTitle, ServiceCta, ServiceHero, SpotCard, StatsBand } from "@/components/page-parts"
+import { Briefcase, Target, TrendingUp, Users, Database, Smartphone, Cloud, BarChart3, CheckCircle, Award } from "lucide-react"
 import Image from "next/image"
+
+export const metadata: Metadata = {
+  title: "Professional Consulting",
+  description:
+    "Professional consulting and staffing services built on industry experience, process expertise and shared outcomes.",
+}
 
 const valuePropositions = [
   {
@@ -77,279 +68,124 @@ const clientBenefits = [
   },
 ]
 
+const stats = [
+  { value: "10+", label: "Years Experience" },
+  { value: "1:3", label: "Profile to Selection" },
+  { value: "75%+", label: "Offer to Joining" },
+  { value: "100%", label: "Compliance" },
+]
+
 export default function ConsultingPage() {
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen pt-20">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden py-24 min-h-[600px] flex items-center">
-          <div className="relative z-10 mx-auto max-w-7xl px-4 lg:px-8 w-full">
-            <div className="grid gap-12 lg:grid-cols-2 items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="max-w-3xl lg:max-w-none"
-              >
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#e6ebf1] px-4 py-2">
-                <Briefcase className="h-5 w-5 text-[#043b73]" />
-                <span className="text-sm font-medium text-[#043b73]">Professional Consulting</span>
-              </div>
-              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                Professional <span className="text-[#043b73]">Consulting</span> Services
-              </h1>
-              <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-                UniqueHire delivers value to clients through our deep industry experience, process expertise, 
-                and commitment to shared business outcomes. We partner with you to drive meaningful results.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button asChild size="lg" className="bg-[#043b73] text-white hover:bg-[#043b73]/90">
-                  <Link href="/contact">
-                    Start Consulting
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/services">
-                    View All Services
-                  </Link>
-                </Button>
-              </div>
-            </motion.div>
+    <main className="min-h-screen pt-20">
+      {/* Hero Section */}
+      <ServiceHero
+        icon={Briefcase}
+        label="Professional Consulting"
+        title={<>Professional <span className="text-[#043b73]">Consulting</span> Services</>}
+        action="Start Consulting"
+        other="View All Services"
+        picture={
+          <Reveal now scale={0.95} delay={0.2} className="relative w-full h-64 sm:h-80 md:h-96 lg:h-[450px]">
+            <Image 
+              src="/images/png11.png" 
+              alt="Consulting Services Graphic"
+              fill
+              sizes="(max-width: 1024px) 100vw, 600px"
+              className="object-contain drop-shadow-2xl"
+              priority
+            />
+          </Reveal>
+        }
+      >
+        UniqueHire delivers value to clients through our deep industry experience, process expertise, and commitment to shared business outcomes. We partner with you to drive meaningful results.
+      </ServiceHero>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative w-full h-64 sm:h-80 md:h-96 lg:h-[450px]"
-            >
-              <Image 
-                src="/images/png11.png" 
-                alt="Consulting Services Graphic"
-                fill
-                sizes="(max-width: 1024px) 100vw, 600px"
-                className="object-contain drop-shadow-2xl"
-                priority
-              />
-            </motion.div>
+      {/* Value Propositions */}
+      <section className="py-24">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <SectionTitle title={<>How We Deliver <span className="text-[#043b73]">Value</span></>} text="UniqueHire delivers value to clients by:" />
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {valuePropositions.map((prop, index) => (
+              <SpotCard key={prop.title} index={index} className="p-6 text-center hover:border-[#043b73]/30">
+                <div className="relative">
+                  <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e6ebf1]">
+                    <prop.icon className="h-7 w-7 text-[#043b73]" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{prop.title}</h3>
+                  <p className="text-sm text-muted-foreground">{prop.description}</p>
+                </div>
+              </SpotCard>
+            ))}
           </div>
         </div>
       </section>
 
-        {/* Value Propositions */}
-        <section className="py-24">
-          <div className="mx-auto max-w-7xl px-4 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-3xl font-bold sm:text-4xl">
-                How We Deliver <span className="text-[#043b73]">Value</span>
+      {/* Staffing Section */}
+      <section className="py-24">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-2 items-center">
+            <Reveal x={-20} className="soft-glow">
+              <h2 className="text-3xl font-bold sm:text-4xl mb-6">
+                Staffing <span className="text-brand-orange-strong">Excellence</span>
               </h2>
-              <p className="mt-4 text-lg text-muted-foreground">
-                UniqueHire delivers value to clients by:
-              </p>
-            </motion.div>
-
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {valuePropositions.map((prop, index) => (
-                <motion.div
-                  key={prop.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group relative overflow-hidden rounded-2xl border bg-card p-6 text-center transition-all hover:shadow-xl hover:border-[#043b73]/30"
-                >
-                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-[#f2f5f8] transition-transform group-hover:scale-150" />
-                  <div className="relative">
-                    <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e6ebf1]">
-                      <prop.icon className="h-7 w-7 text-[#043b73]" />
-                    </div>
-                    <h3 className="text-lg font-semibold mb-2">{prop.title}</h3>
-                    <p className="text-sm text-muted-foreground">{prop.description}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Staffing Section */}
-        <section className="py-24">
-          <div className="mx-auto max-w-7xl px-4 lg:px-8">
-            <div className="grid gap-12 lg:grid-cols-2 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="soft-glow"
-              >
-                <h2 className="text-3xl font-bold sm:text-4xl mb-6">
-                  Staffing <span className="text-brand-orange-strong">Excellence</span>
-                </h2>
-                <div className="space-y-4">
-                  {staffingHighlights.map((highlight, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex items-start gap-3"
-                    >
-                      <CheckCircle className="h-5 w-5 text-[#FF6B00] flex-shrink-0 mt-0.5" />
-                      <p className="text-muted-foreground">{highlight}</p>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="grid grid-cols-2 gap-4"
-              >
-                {technologies.map((tech, index) => (
-                  <motion.div
-                    key={tech.name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    whileHover={{ scale: 1.05 }}
-                    className="rounded-2xl border bg-card p-6 text-center transition-all hover:shadow-lg"
-                  >
-                    <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e6ebf1]">
-                      <tech.icon className="h-6 w-6 text-[#043b73]" />
-                    </div>
-                    <p className="font-semibold">{tech.name}</p>
-                  </motion.div>
+              <div className="space-y-4">
+                {staffingHighlights.map((highlight, index) => (
+                  <Reveal key={index} x={-10} delay={index * 0.1} className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-[#FF6B00] flex-shrink-0 mt-0.5" />
+                    <p className="text-muted-foreground">{highlight}</p>
+                  </Reveal>
                 ))}
-              </motion.div>
-            </div>
+              </div>
+            </Reveal>
+
+            <Reveal x={20} className="grid grid-cols-2 gap-4">
+              {technologies.map((tech, index) => (
+                <Reveal key={tech.name} scale={0.9} delay={index * 0.1} className="rounded-2xl border bg-card p-6 text-center transition-[translate,scale,box-shadow,border-color] duration-300 hover:shadow-lg hover:scale-105">
+                  <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e6ebf1]">
+                    <tech.icon className="h-6 w-6 text-[#043b73]" />
+                  </div>
+                  <p className="font-semibold">{tech.name}</p>
+                </Reveal>
+              ))}
+            </Reveal>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Client Benefits */}
-        <section className="py-24">
-          <div className="mx-auto max-w-7xl px-4 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-3xl font-bold sm:text-4xl">
-                Benefits to <span className="text-[#043b73]">Clients</span>
-              </h2>
-            </motion.div>
+      {/* Client Benefits */}
+      <section className="py-24">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <SectionTitle title={<>Benefits to <span className="text-[#043b73]">Clients</span></>} />
 
-            <div className="grid gap-6 md:grid-cols-2">
-              {clientBenefits.map((benefit, index) => (
-                <motion.div
-                  key={benefit.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group relative overflow-hidden rounded-2xl border bg-card p-8 transition-all hover:shadow-xl"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e6ebf1]">
-                        <CheckCircle className="h-6 w-6 text-[#043b73]" />
-                      </div>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold mb-2">{benefit.title}</h3>
-                      <p className="text-muted-foreground">{benefit.description}</p>
+          <div className="grid gap-6 md:grid-cols-2">
+            {clientBenefits.map((benefit, index) => (
+              <Reveal key={benefit.title} y={20} delay={index * 0.1} className="group relative overflow-hidden rounded-2xl border bg-card p-8 transition-[translate,scale,box-shadow,border-color] duration-300 hover:shadow-xl">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e6ebf1]">
+                      <CheckCircle className="h-6 w-6 text-[#043b73]" />
                     </div>
                   </div>
-                </motion.div>
-              ))}
-            </div>
+                  <div>
+                    <h3 className="text-xl font-semibold mb-2">{benefit.title}</h3>
+                    <p className="text-muted-foreground">{benefit.description}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Stats Banner */}
-        <section className="py-16 bg-[#043b73]">
-          <div className="mx-auto max-w-7xl px-4 lg:px-8">
-            <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-center text-white"
-              >
-                <p className="text-4xl font-bold">10+</p>
-                <p className="mt-2 text-sm opacity-90">Years Experience</p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="text-center text-white"
-              >
-                <p className="text-4xl font-bold">1:3</p>
-                <p className="mt-2 text-sm opacity-90">Profile to Selection</p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="text-center text-white"
-              >
-                <p className="text-4xl font-bold">75%+</p>
-                <p className="mt-2 text-sm opacity-90">Offer to Joining</p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="text-center text-white"
-              >
-                <p className="text-4xl font-bold">100%</p>
-                <p className="mt-2 text-sm opacity-90">Compliance</p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+      {/* Stats Banner */}
+      <StatsBand stats={stats} />
 
-        {/* CTA Section */}
-        <section className="py-24">
-          <div className="mx-auto max-w-4xl px-4 text-center lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="rounded-3xl bg-gradient-to-br from-[#043b73] to-[#366296] p-12"
-            >
-              <Briefcase className="mx-auto h-16 w-16 text-white/80 mb-6" />
-              <h2 className="text-3xl font-bold text-white sm:text-4xl">
-                Ready to Partner With Us?
-              </h2>
-              <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto">
-                Let UniqueHire be your trusted consulting partner for all your staffing and business transformation needs.
-              </p>
-              <div className="mt-8">
-                <Button asChild size="lg" className="bg-white text-[#043b73] hover:bg-white/90">
-                  <Link href="/contact">
-                    Contact Us Today
-                  </Link>
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+      {/* CTA Section */}
+      <ServiceCta icon={Briefcase} title="Ready to Partner With Us?" action="Contact Us Today" card>
+        Let UniqueHire be your trusted consulting partner for all your staffing and business transformation needs.
+      </ServiceCta>
+    </main>
   )
 }

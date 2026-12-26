@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useState, type RefObject } from "react"
-import { motion, useInView, useMotionValue, useTransform, type MotionValue } from "framer-motion"
+import { useEffect, useRef, useState } from "react"
+import { motion, useInView, useTransform, type MotionValue } from "framer-motion"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { mountScene } from "@/lib/mount-scene"
+import { useScrollValue } from "@/lib/use-progress"
 
 /** Printed on the ribbon (ribbon-scene.ts). */
 const strengths = ["Digital Transformation Experts", "Global Talent Network", "AI-Driven Solutions", "Agile Methodologies"]
@@ -18,28 +19,11 @@ function Word({ children, from, to, lit }: { children: string; from: number; to:
   return <motion.span style={{ opacity }}>{children} </motion.span>
 }
 
-/** 0 when the top of `ref` enters the lower part of the window, 1 when it is a little above the middle. */
-function useLit(ref: RefObject<HTMLElement | null>) {
-  const lit = useMotionValue(0)
-  useEffect(() => {
-    const read = () => {
-      if (ref.current) lit.set(Math.max(0, Math.min(1, (window.innerHeight * 0.88 - ref.current.getBoundingClientRect().top) / (window.innerHeight * 0.42))))
-    }
-    read()
-    window.addEventListener("scroll", read, { passive: true })
-    window.addEventListener("resize", read)
-    return () => {
-      window.removeEventListener("scroll", read)
-      window.removeEventListener("resize", read)
-    }
-  }, [ref, lit])
-  return lit
-}
-
 /** The words light up one after the other as the page scrolls. */
 function Story() {
   const ref = useRef<HTMLDivElement>(null)
-  const lit = useLit(ref)
+  // 0 when the text enters the lower part of the window, 1 when it is a little above the middle
+  const lit = useScrollValue(ref, (box) => (window.innerHeight * 0.88 - box.top) / (window.innerHeight * 0.42))
   const total = text.join(" ").split(" ").length
   return (
     <div ref={ref} className="max-w-xl space-y-5 text-lg font-medium leading-relaxed text-[#06264a] sm:text-xl sm:leading-relaxed">
@@ -58,16 +42,23 @@ export function AboutSection() {
   const section = useRef<HTMLElement>(null)
   const box = useRef<HTMLDivElement>(null)
   const near = useInView(section, { margin: "700px", once: true })
+  const [early, setEarly] = useState(false)
+  useEffect(() => {
+    // made while the visitor looks at the hero, not while the page scrolls
+    const timer = setTimeout(() => setEarly(true), 5500)
+    return () => clearTimeout(timer)
+  }, [])
+  const start = near || early
   // "page": the words of the page show; "ribbon": the 3D scene draws them; "plain": no 3D on this device
   const [look, setLook] = useState<"page" | "ribbon" | "plain">("page")
   useEffect(() => {
     const el = section.current
-    if (!near || !el || !box.current) return
+    if (!start || !el || !box.current) return
     return mountScene(box.current, async (canvas) => (await import("@/components/ui/ribbon-scene")).startRibbon(canvas, el, strengths), {
       ready: () => setLook("ribbon"),
       failed: () => setLook("plain"),
     })
-  }, [near])
+  }, [start])
   const ink = look === "ribbon" ? "opacity-0" : ""
 
   return (

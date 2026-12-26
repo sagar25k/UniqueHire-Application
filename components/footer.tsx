@@ -1,29 +1,17 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { ArrowUp, Check, Copy, Facebook, Linkedin, Twitter } from "lucide-react"
 import { HiredWordmark } from "@/components/ui/hired-wordmark"
-import { contactEmail, contactPhone, locations, socialLinks, telHref } from "@/lib/site"
+import { contactEmail, contactPhone, legalPages, locations, pages, socialLinks, telHref } from "@/lib/site"
+import { useCopy } from "@/lib/use-copy"
 
-const quickLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Careers", href: "/careers" },
-  { name: "Team", href: "/team" },
-  { name: "Contact", href: "/contact" },
-]
 const services = [
   { name: "Product Development", href: "/services#product-development" },
   { name: "Application Management", href: "/services#application-management" },
   { name: "Infrastructure Services", href: "/services#infrastructure-services" },
   { name: "Staffing Solutions", href: "/services#staffing-solutions" },
-]
-const legal = [
-  { name: "Developer Team", href: "/developers" },
-  { name: "Privacy Policy", href: "/privacy" },
-  { name: "Terms of Service", href: "/terms" },
 ]
 const socials = [
   { label: "UniqueHire on LinkedIn", href: socialLinks.linkedin, icon: Linkedin },
@@ -53,14 +41,7 @@ function Column({ title, items }: { title: string; items: { name: string; href: 
 }
 
 function Email() {
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(contactEmail)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {} // the address itself is still a link
-  }
+  const { copied, copy } = useCopy(contactEmail)
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
       <a href={`mailto:${contactEmail}`} className={`rounded-lg bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_5px] bg-[position:0_100%] bg-no-repeat pb-1 text-[clamp(1.6rem,8.4vw,6rem)] lg:text-[clamp(4rem,6.1vw,6.4rem)] font-extrabold leading-none tracking-[-0.055em] transition-[background-size] duration-700 ease-[cubic-bezier(0.2,0.9,0.2,1)] hover:bg-[length:100%_5px] ${focus}`}>
@@ -75,6 +56,7 @@ function Email() {
 }
 
 export function Footer() {
+  const path = usePathname()
   return (
     <footer className="relative overflow-hidden bg-[#ff7a1a] text-[#06264a]">
       <div className="relative z-10 mx-auto max-w-[1560px] px-6 pt-16 sm:px-10 lg:px-16 lg:pt-24">
@@ -92,7 +74,7 @@ export function Footer() {
               </div>
             )}
           </div>
-          <Column title="Quick Links" items={quickLinks} />
+          <Column title="Quick Links" items={pages} />
           <Column title="Services" items={services} />
           <div>
             <h2 className="font-semibold">Contact</h2>
@@ -105,11 +87,11 @@ export function Footer() {
         <div className="mt-14 flex flex-wrap items-center gap-x-7 gap-y-2 font-medium lg:mt-20">
           {/* pages are prerendered, so the year in the HTML can lag behind the browser */}
           <p suppressHydrationWarning className="w-full lg:mr-auto lg:w-auto">© {new Date().getFullYear()} UniqueHire. All rights reserved.</p>
-          {legal.map((l) => <Link key={l.href} href={l.href} className={`rounded py-1.5 underline-offset-4 hover:underline ${focus}`}>{l.name}</Link>)}
+          {legalPages.map((l) => <Link key={l.href} href={l.href} className={`rounded py-1.5 underline-offset-4 hover:underline ${focus}`}>{l.name}</Link>)}
           <button suppressHydrationWarning type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className={`ml-auto grid h-12 w-12 cursor-pointer place-items-center rounded-full bg-[#06264a] text-white lg:ml-0 transition-colors duration-300 hover:bg-white hover:text-[#06264a] ${focus}`}><ArrowUp aria-hidden className="h-5 w-5" /></button>
         </div>
       </div>
-      <div className="mx-auto mt-10 max-w-[1800px] px-4 lg:mt-14"><HiredWordmark /></div>
+      <div className="mx-auto mt-10 max-w-[1800px] px-4 lg:mt-14"><HiredWordmark key={path} />{/* a new key plays its entrance again on every page */}</div>
     </footer>
   )
 }

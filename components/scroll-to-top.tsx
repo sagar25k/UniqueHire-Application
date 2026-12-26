@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowUp } from "lucide-react"
+import { placeOf } from "@/lib/place"
 import { Button } from "@/components/ui/button"
 
 export function ScrollToTop() {
@@ -12,7 +13,7 @@ export function ScrollToTop() {
     const toggleVisibility = () => {
       // the footer has its own button
       const footer = document.querySelector("footer")
-      setIsVisible(window.scrollY > 300 && (!footer || footer.getBoundingClientRect().top > window.innerHeight - 90))
+      setIsVisible(window.scrollY > 300 && (!footer || placeOf(footer).top > window.innerHeight - 90))
     }
 
     toggleVisibility()
@@ -31,16 +32,16 @@ export function ScrollToTop() {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
+          initial={{ opacity: 0, transform: "scale(0.5)" }}
+          animate={{ opacity: 1, transform: "scale(1)" }}
+          exit={{ opacity: 0, transform: "scale(0.5)" }}
           transition={{ duration: 0.3 }}
           className="fixed bottom-8 right-8 z-50"
         >
           <Button
             onClick={scrollToTop}
             size="icon"
-            className="h-12 w-12 rounded-full bg-[#043b73] shadow-lg transition-all hover:bg-[#043b73]/90 hover:shadow-xl"
+            className="h-12 w-12 rounded-full bg-[#043b73] shadow-lg hover:bg-[#043b73]/90 hover:shadow-xl"
           >
             <ArrowUp className="h-5 w-5 text-white" />
             <span className="sr-only">Scroll to top</span>

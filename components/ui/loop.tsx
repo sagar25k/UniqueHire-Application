@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 type Values = readonly (number | string)[]
 
@@ -71,13 +70,12 @@ export function Loop({
   style, ...rest
 }: LoopProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
   const tracks: Tracks = { x, y, scale, rotate, rotateX, rotateY, opacity }
   const tracksKey = JSON.stringify(tracks)
 
   useEffect(() => {
     const el = ref.current
-    if (!el || reduce) return
+    if (!el) return
     const parsed: Tracks = JSON.parse(tracksKey)
     const stops = new Set<number>()
     for (const values of Object.values(parsed)) {
@@ -98,7 +96,7 @@ export function Loop({
       fill: "backwards",
     })
     return () => animation.cancel()
-  }, [tracksKey, duration, delay, pause, ease, alternate, reduce])
+  }, [tracksKey, duration, delay, pause, ease, alternate])
 
   return <div ref={ref} style={{ ...frameAt(tracks, 0), ...style }} {...rest} />
 }
